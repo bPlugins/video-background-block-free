@@ -1,4 +1,3 @@
-import img from "../../../assets/feature.png";
 
 const slug = "video-background-block";
 
@@ -19,7 +18,7 @@ export const dashboardInfo = (info) => {
     media: {
       logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `${img}`,
+      thumbnail: `https://ps.w.org/video-background-block/assets/icon.svg?rev=3623383`,
       isYoutube: false,
     },
     pages: {
@@ -166,6 +165,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    { version: "2.0.3", type: "new", list: ["<strong>New:</strong> Audio Support.", "<strong>New:</strong> Display Condition.", ], },
     {
       version: "2.0.2",
       type: "update",

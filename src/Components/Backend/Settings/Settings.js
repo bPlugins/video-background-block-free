@@ -157,6 +157,15 @@
 
 										
 									</PanelBody>
+									<PanelBody  className='bPlPanelBody' title={__('Audio', 'video-background')} initialOpen={false}>
+									<AdvertiseCard planLink="/wp-admin/admin.php?page=video-background-block-dashboard#/pricing" />
+
+									</PanelBody>
+									<PanelBody  className='bPlPanelBody' title={__('Display Conditions', 'video-background')} initialOpen={false}>
+									<AdvertiseCard planLink="/wp-admin/admin.php?page=video-background-block-dashboard#/pricing" />
+
+									</PanelBody>
+
 
 									<AdvertiseCard planLink="/wp-admin/admin.php?page=video-background-block-dashboard#/pricing" />
 									

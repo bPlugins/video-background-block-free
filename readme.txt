@@ -3,8 +3,8 @@ Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://gum.co/wpdonate/
 Tags: video background, background video, video, block, gutenberg
 Requires at least: 6.5
-Tested up to: 7.0
-Stable tag: 2.0.2
+Tested up to: 7.1
+Stable tag: 2.0.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -52,6 +52,8 @@ The free version includes everything you need to get started with video backgrou
 - **Video Fit Options** – Choose Cover, Contain, or Fill based on your layout.
 - **Segment Loop** – Play only a selected portion of the video by setting start and end times.
 - **Playback Speed Control** – Adjust the video playback speed to match your design.
+- **Audio Support** – Add background music to your videos for a more immersive experience.
+- **Display Conditions** – Control where the video background appears on your site.
 
 [Try the Pro Version](https://bplugins.com/products/video-background-block/pricing/) – Unlock all premium features today!
 
@@ -152,6 +154,10 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 8. Playback speed set to 2x
 
 == Changelog ==
+
+= 2.0.3 - 5 September 2026 =
+* New: Audio support to add background music to videos
+* New: Display conditions to control where the video background appears
 
 = 2.0.2 – 9 July 2026 =
 * Improved: Separated Free and Pro codebases for better performance and maintainability.
