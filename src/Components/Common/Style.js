@@ -1,7 +1,17 @@
 import { getBackgroundCSS, getSpaceCSS } from '../../../../bpl-tools/utils/getCSS';
 
+// Mirrors the sanitizers in includes/GetCSS.php: a valid value is returned unchanged, otherwise the fallback.
+const isEmpty = v => v === '' || v === null || v === undefined;
+const sanitizeValue = (v, d) => isEmpty(v) ? v : (('string' === typeof v || 'number' === typeof v) && /^[a-z0-9#%.,\s()+\-*/_!]+$/i.test(String(v)) && !/(url|expression)\s*\(/i.test(String(v)) && String(v).split('(').length === String(v).split(')').length) ? v : d;
+const sanitizeColor = (v, d) => { const s = sanitizeValue(v, d); return isEmpty(s) || /^(#[0-9a-f]{3,8}|[a-z]+|[a-z-]+\(.*\))$/is.test(String(s)) ? s : d; };
+const sanitizeLength = (v, d) => { const s = sanitizeValue(v, d); return isEmpty(s) || /^(-?(\d+|\d*\.\d+)(px|em|rem|%|vh|vw|vmin|vmax|svh|lvh|dvh|svw|lvw|dvw|ch|ex|pt|pc|cm|mm|in|q)?|auto|none|inherit|initial|unset|revert|fit-content|min-content|max-content|(calc|min|max|clamp|var)\(.*\))$/is.test(String(s)) ? s : d; };
+const sanitizeKeyword = (v, d) => isEmpty(v) || ('string' === typeof v && /^[a-z-]+$/i.test(v)) ? v : d;
+const sanitizeUrl = v => isEmpty(v) || ('string' === typeof v && !/[\s()'"\\<>{}]/.test(v) && (!/^[a-z][a-z0-9+.-]*:/i.test(v) || /^https?:/i.test(v))) ? v : '';
+const sanitizeSpace = space => space && 'object' === typeof space ? { ...space, ...Object.fromEntries(['vertical', 'horizontal', 'top', 'right', 'bottom', 'left'].map(k => [k, sanitizeLength(space[k], undefined)])) } : space;
+const sanitizeBg = bg => bg && 'object' === typeof bg ? { ...bg, color: sanitizeColor(bg.color, undefined), gradient: sanitizeColor(bg.gradient, undefined), overlayColor: sanitizeColor(bg.overlayColor, undefined), position: sanitizeValue(bg.position, undefined), size: sanitizeValue(bg.size, undefined), repeat: sanitizeValue(bg.repeat, undefined), attachment: sanitizeValue(bg.attachment, undefined) } : bg;
+
 const Style = ({ attributes, id }) => {
-	const {
+	let {
 		verticalAlign,
 		textAlign,
 		bgOverlay,
@@ -17,7 +27,7 @@ const Style = ({ attributes, id }) => {
 		poster,
 		posterOptions
 	} = attributes;
-	const {
+	let {
 		overlayOpacity,
 		overlayBlendMode,
 		overlayPattern,
@@ -27,10 +37,24 @@ const Style = ({ attributes, id }) => {
 		overlayVignette
 	} = attributes;
 
+	verticalAlign = sanitizeKeyword(verticalAlign, 'center');
+	textAlign = sanitizeKeyword(textAlign, 'center');
+	bgOverlay = sanitizeBg(bgOverlay);
+	minHeight = sanitizeLength(minHeight, '700px');
+	minHeightTablet = sanitizeLength(minHeightTablet, minHeight);
+	minHeightMobile = sanitizeLength(minHeightMobile, minHeight);
+	padding = sanitizeSpace(padding);
+	paddingTablet = sanitizeSpace(paddingTablet);
+	paddingMobile = sanitizeSpace(paddingMobile);
+	videoFit = sanitizeKeyword(videoFit, 'cover');
+	overlayOpacity = sanitizeLength(overlayOpacity, 1);
+	overlayBlendMode = sanitizeKeyword(overlayBlendMode, 'normal');
+	overlayPatternOpacity = sanitizeLength(overlayPatternOpacity, 0.2);
+
 	const mainSl = `#${id}`;
-	const posterDesktop = posterSources?.desktop?.url || poster?.url || '';
-	const posterTablet = posterSources?.tablet?.url || '';
-	const posterMobile = posterSources?.mobile?.url || '';
+	const posterDesktop = sanitizeUrl(posterSources?.desktop?.url || poster?.url || '');
+	const posterTablet = sanitizeUrl(posterSources?.tablet?.url || '');
+	const posterMobile = sanitizeUrl(posterSources?.mobile?.url || '');
 
 	const hasSpaceValue = space => {
 		if (!space) return false;
@@ -44,11 +68,11 @@ const Style = ({ attributes, id }) => {
 	const resolvedMinHeightTablet = minHeightTablet || minHeight;
 	const resolvedMinHeightMobile = minHeightMobile || minHeight;
 
-	const posterBlur = posterOptions?.blur ? `${posterOptions?.blurAmount ?? 12}px` : '0px';
+	const posterBlur = posterOptions?.blur ? `${sanitizeLength(posterOptions?.blurAmount ?? 12, 12)}px` : '0px';
 	const posterDisplay = posterOptions?.show === false ? 'none' : 'block';
-	const posterColor = posterOptions?.dominantColor || '#000000';
-	const focusX = focusPoint?.x ?? 50;
-	const focusY = focusPoint?.y ?? 50;
+	const posterColor = sanitizeColor(posterOptions?.dominantColor || '#000000', '#000000');
+	const focusX = sanitizeLength(focusPoint?.x ?? 50, 50);
+	const focusY = sanitizeLength(focusPoint?.y ?? 50, 50);
 	const pattern = overlayPattern || 'none';
 	const patternCss = pattern === 'dots'
 		? 'radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)'
