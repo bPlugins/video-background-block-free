@@ -165,7 +165,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
-
+    {
+      version: "2.0.5",
+      type: "update",
+      list: [
+        "<strong>Update</strong>: Added Black Friday & Cyber Monday (BFCM) promotional banner.",
+      ],
+    },
     { version: "2.0.4", type: "update", list: ["<strong>Security:</strong> Fixed a stored XSS issue and improved sanitization of block style attributes."], },
     { version: "2.0.3", type: "new", list: ["<strong>New:</strong> Audio Support.", "<strong>New:</strong> Display Condition.", ], },
     {
