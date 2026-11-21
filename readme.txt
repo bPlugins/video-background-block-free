@@ -168,6 +168,72 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 6. Animated overlay effect
 7. Cinematic vignette effect
 8. Playback speed set to 2x
+9. Mobile App Launch
+10. Wearable Health Tracker
+11. Showroom Performance GT Collection
+12. Electric Vehicle Charging
+13. Motorcycle Tours Custom Bikes
+14. General Contractor Builders
+15. Global Company Introduction
+16. Executive Leadership Culture
+17. Product Launch Countdown
+18. Grand Opening Celebration
+19. General Contractor Builders 2
+20. Manufacturing Metal Fabrication
+21. Studio Brand Type Design
+22. Fine Artist Painter
+23. Keynote Speaker Coach
+24. Full Service Studio
+25. Performance Marketing
+26. Seasonal Online Sale
+27. Fine Jewelry Collection
+28. Luxury Watch Product Launch
+29. Online Courses Learn Without Limits
+30. University Admissions
+31. Kids STEM Coding Camp
+32. Podcast Show New Episodes
+33. Film Production Company
+34. eSports Gaming Community
+35. Business Leadership Summit
+36. Music Festival Line-Up
+37. Lifestyle New Season Collection
+38. Runway Collection Launch
+39. Clean Beauty Skincare Brand
+40. Wealth Investment Management
+41. Crypto Exchange Fintech App
+42. Accounting Tax Advisory
+43. Gym Strength and Conditioning Club
+44. Yoga Meditation Studio
+45. Boxing Combat Club
+46. Day Spa Skin Clinic
+47. Family Medical Clinic
+48. Medical Research Laboratory
+49. Specialist Hospital Imaging
+50. Boutique Hotel Suites
+51. Beach Resort Spa
+52. Renewable Solar Energy
+53. Forest Conservation Trust
+54. Ocean Reef Protection
+55. Mental Health Charity
+56. Community Food Bank Donation
+57. Portrait Fashion Studio
+58. Wedding Brand Film
+59. Luxury Property Showcase
+60. Luxury Villa Listing
+61. Design Planning Studio
+62. Elegant Fine Dining
+63. Specialty Coffee House
+64. Artisan Bakery Patisserie
+65. Wine Bar Tasting Room
+66. SaaS AI Analytics Platform
+67. Cloud Platform Showcase
+68. Cybersecurity Solutions
+69. Idea to Launch Studio
+70. Discover the Mediterranean
+71. Deep Tech Innovation Lab
+72. Tropical Island Escape
+73. Adventure Trekking Tours
+74. Luxury Wedding Planning
 
 == Changelog ==
 
