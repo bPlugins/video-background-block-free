@@ -1,0 +1,40 @@
+/* Theme vars for the shared bpl-tools TemplateLibrary (VBB brand blue); keep each `-rgb` triplet in step with its hex. */
+:root {
+	--bpl-template-primary-color: #146ef5;
+	--bpl-template-primary-color-rgb: 20, 110, 245;
+	--bpl-template-primary-dark-color: #0b53c7;
+}
+
+/* The button sits in the editor header; keep the block icon small there. */
+.vbbTemplateLibrary .bPlTemplatesButton .bPlBlockIcon {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}
+
+/* Free plugin: a "PRO" label on locked Pro templates (bpl-tools marks their button `.isPro`). */
+.bPlTemplatesGallery .template:has(.templateImportBtn.isPro) .templatePreview {
+	position: relative;
+
+	&::after {
+		content: "PRO";
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		z-index: 7;
+		padding: 3px 9px;
+		border-radius: 4px;
+		background: linear-gradient(135deg, #ff9f1c, #ff6b00);
+		color: #fff;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		line-height: 1.4;
+		pointer-events: none;
+	}
+}
+
+/* AdvertiseCard popup opened from a Pro template. */
+.vbbTemplateProModal .bPlAdvertiseCard {
+	margin: 0;
+}

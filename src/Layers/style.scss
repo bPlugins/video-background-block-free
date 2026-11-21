@@ -1,0 +1,333 @@
+/*
+ * Layer styles for blocks inside a Video Background section (frontend + editor canvas).
+ * Values arrive as inline custom properties from Layers/layerProps.js.
+ * Breakpoints are VBB's own: desktop >= 1025px, tablet 768–1024px, mobile <= 767px.
+ */
+
+/* Rules that must not hide or move things on the editor canvas. */
+$vbb-site: 'body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-styles-wrapper)';
+
+/* ---------- Timing ---------- */
+
+/* Entry duration via animate.css's own variable, so its per-effect ratios still apply. */
+.vbb-layer {
+	--animate-duration: var(--vbb-anim-duration, 1s);
+}
+
+.vbb-layer.animate__animated:not(.vbb-loop) {
+	animation-delay: var(--vbb-anim-delay, 0s);
+}
+
+/* Repeat runs after the first skip the initial delay. */
+.vbb-layer.vbb-anim-again.animate__animated:not(.vbb-loop) {
+	animation-delay: 0s;
+}
+
+/* Loop: its own speed and count, no delay. */
+.vbb-layer.vbb-loop {
+	--animate-duration: var(--vbb-loop-duration, 2s);
+}
+
+.vbb-layer.vbb-loop.animate__animated {
+	animation-delay: 0s;
+	animation-iteration-count: var(--vbb-loop-count, infinite);
+}
+
+/* Hidden only while the runtime is in charge, so visitors without JavaScript see every block. */
+.vbb-anim-ready .vbb-layer.vbb-anim-pending {
+	opacity: 0;
+}
+
+/* Word by word: `--i` is the word's index, written at save time. */
+.vbb-words .vbb-word {
+	display: inline-block;
+	animation-fill-mode: both !important;
+	animation-delay: calc(var(--vbb-anim-delay, 0s) + (var(--i, 0) * var(--vbb-word-offset, 0.06s)));
+}
+
+.vbb-words.vbb-anim-again .vbb-word {
+	animation-delay: calc(var(--i, 0) * var(--vbb-word-offset, 0.06s));
+}
+
+/* ---------- Keyframes (namespaced so themes cannot override; travel via --vbb-anim-distance) ---------- */
+
+@keyframes vbbFadeInRight {
+	from { opacity: 0; transform: translate3d(var(--vbb-anim-distance, 100%), 0, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbFadeInLeft {
+	from { opacity: 0; transform: translate3d(calc(-1 * var(--vbb-anim-distance, 100%)), 0, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbFadeInUp {
+	from { opacity: 0; transform: translate3d(0, var(--vbb-anim-distance, 100%), 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbFadeInDown {
+	from { opacity: 0; transform: translate3d(0, calc(-1 * var(--vbb-anim-distance, 100%)), 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbSlideInLeft {
+	from { transform: translate3d(calc(-1 * var(--vbb-anim-distance, 100%)), 0, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbSlideInRight {
+	from { transform: translate3d(var(--vbb-anim-distance, 100%), 0, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbSlideInUp {
+	from { transform: translate3d(0, var(--vbb-anim-distance, 100%), 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vbbSlideInDown {
+	from { transform: translate3d(0, calc(-1 * var(--vbb-anim-distance, 100%)), 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+$vbb-directional: (
+	fadeInRight: vbbFadeInRight,
+	fadeInLeft: vbbFadeInLeft,
+	fadeInUp: vbbFadeInUp,
+	fadeInDown: vbbFadeInDown,
+	slideInLeft: vbbSlideInLeft,
+	slideInRight: vbbSlideInRight,
+	slideInUp: vbbSlideInUp,
+	slideInDown: vbbSlideInDown
+);
+
+@each $effect, $keyframes in $vbb-directional {
+	.vbb-layer.animate__#{$effect},
+	.vbb-word.animate__#{$effect} {
+		animation-name: $keyframes !important;
+	}
+}
+
+/* Loop: gentle drift that animate.css lacks. */
+@keyframes vbbFloat {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-10px); }
+}
+
+.animate__vbbFloat {
+	animation-name: vbbFloat;
+	animation-timing-function: ease-in-out;
+}
+
+/* Subtle hinge entries. */
+@keyframes vbbRotateInTopLeft {
+	from { opacity: 0; transform: translateY(-20px) rotateZ(-3deg); }
+	to { opacity: 1; transform: translateY(0) rotateZ(0); }
+}
+
+@keyframes vbbRotateInTopRight {
+	from { opacity: 0; transform: translateY(-20px) rotateZ(3deg); }
+	to { opacity: 1; transform: translateY(0) rotateZ(0); }
+}
+
+@keyframes vbbRotateInBottomLeft {
+	from { opacity: 0; transform: translateY(20px) rotateZ(3deg); }
+	to { opacity: 1; transform: translateY(0) rotateZ(0); }
+}
+
+@keyframes vbbRotateInBottomRight {
+	from { opacity: 0; transform: translateY(20px) rotateZ(-3deg); }
+	to { opacity: 1; transform: translateY(0) rotateZ(0); }
+}
+
+@keyframes vbbSpinInUp {
+	from { opacity: 0; transform: translate3d(0, var(--vbb-anim-distance, 50px), 0) rotateZ(180deg); }
+	to { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0); }
+}
+
+@keyframes vbbFlipInRight {
+	from { opacity: 0; transform: perspective(1200px) rotateY(90deg); }
+	to { opacity: 1; transform: perspective(1200px) rotateY(0); }
+}
+
+$vbb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+.animate__vbbRotateInTopLeft { animation-name: vbbRotateInTopLeft; animation-timing-function: $vbb-ease; transform-origin: top left; }
+.animate__vbbRotateInTopRight { animation-name: vbbRotateInTopRight; animation-timing-function: $vbb-ease; transform-origin: top right; }
+.animate__vbbRotateInBottomLeft { animation-name: vbbRotateInBottomLeft; animation-timing-function: $vbb-ease; transform-origin: bottom left; }
+.animate__vbbRotateInBottomRight { animation-name: vbbRotateInBottomRight; animation-timing-function: $vbb-ease; transform-origin: bottom right; }
+.animate__vbbSpinInUp { animation-name: vbbSpinInUp; animation-timing-function: $vbb-ease; }
+.animate__vbbFlipInRight { animation-name: vbbFlipInRight; animation-timing-function: $vbb-ease; transform-origin: 100% 50%; backface-visibility: hidden; }
+
+/* ---------- Hover (pointer devices only; taps leave :hover stuck) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+	.vbb-hover--scale,
+	.vbb-hover--lift,
+	.vbb-hover--fade {
+		transition: transform var(--vbb-hover-speed, 0.3s) ease, opacity var(--vbb-hover-speed, 0.3s) ease, box-shadow var(--vbb-hover-speed, 0.3s) ease;
+	}
+
+	.vbb-hover--scale:hover,
+	.vbb-hover--scale:focus-within {
+		transform: scale(var(--vbb-hover-amount, 1.05));
+	}
+
+	.vbb-hover--lift:hover,
+	.vbb-hover--lift:focus-within {
+		transform: translateY(calc(var(--vbb-hover-amount, 6) * -1px));
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+	}
+
+	.vbb-hover--fade:hover,
+	.vbb-hover--fade:focus-within {
+		opacity: var(--vbb-hover-amount, 0.7);
+	}
+
+	$vbb-btn-link: '.wp-block-button__link, .wp-element-button';
+	$vbb-btn-wrap: '.wp-block-button, .wp-block-buttons';
+
+	.vbb-hover--colour,
+	.vbb-hover--colour :where(#{$vbb-btn-link}) {
+		transition: color var(--vbb-hover-speed, 0.3s) ease, background-color var(--vbb-hover-speed, 0.3s) ease, background-image var(--vbb-hover-speed, 0.3s) ease;
+	}
+
+	.vbb-hover--has-color:not(#{$vbb-btn-wrap}):hover {
+		color: var(--vbb-hover-color) !important;
+	}
+
+	.vbb-hover--has-color :where(#{$vbb-btn-link}):hover,
+	.vbb-hover--has-color:hover :where(#{$vbb-btn-link}) {
+		color: var(--vbb-hover-color) !important;
+	}
+
+	.vbb-hover--has-bg:not(#{$vbb-btn-wrap}):hover {
+		background-color: var(--vbb-hover-bg, transparent) !important;
+		background-image: var(--vbb-hover-bg-image, none) !important;
+	}
+
+	.vbb-hover--has-bg :where(#{$vbb-btn-link}):hover,
+	.vbb-hover--has-bg:hover :where(#{$vbb-btn-link}) {
+		background-color: var(--vbb-hover-bg, transparent) !important;
+		background-image: var(--vbb-hover-bg-image, none) !important;
+	}
+}
+
+.vbb-click {
+	cursor: pointer;
+}
+
+/* ---------- Layout & position ---------- */
+
+/* Hugs its content and stays on its own line. Side margins come from the section's text alignment
+   (--vbb-fit-ml / --vbb-fit-mr, set on .vbbVideoContent by render.php and Style.js), so it lines up the same in
+   the flex column, inside groups/columns and on the editor canvas. !important beats constrained-layout auto margins. */
+.vbb-layer.vbb-fit-content {
+	width: fit-content !important;
+	max-width: 100%;
+}
+
+/* Not on a Button: it sits in the Buttons row, where auto side margins would shove its neighbours. */
+.vbb-layer.vbb-fit-content:not(.wp-block-button) {
+	margin-left: var(--vbb-fit-ml, auto) !important;
+	margin-right: var(--vbb-fit-mr, auto) !important;
+}
+
+/* Placed against the section, which is position: relative. */
+.wp-block-vbb-video-bg .vbb-layer.vbb-pos-abs {
+	position: absolute !important;
+	left: var(--vbb-pos-x, 0);
+	top: var(--vbb-pos-y, 0);
+	z-index: var(--vbb-pos-z, 11) !important;
+	margin: 0 !important;
+	max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+	.wp-block-vbb-video-bg .vbb-layer.vbb-pos-abs {
+		left: var(--vbb-pos-x-t, var(--vbb-pos-x, 0));
+		top: var(--vbb-pos-y-t, var(--vbb-pos-y, 0));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-block-vbb-video-bg .vbb-layer.vbb-pos-abs {
+		left: var(--vbb-pos-x-m, var(--vbb-pos-x-t, var(--vbb-pos-x, 0)));
+		top: var(--vbb-pos-y-m, var(--vbb-pos-y-t, var(--vbb-pos-y, 0)));
+	}
+}
+
+/* ---------- Typography on a Button: the styles sit on the wrapper, the visible text is the link ----------
+   Only properties the author actually set are handed down, so untouched theme button styles stay. */
+.wp-block-button.vbb-layer[style*="font-family"] > :is(.wp-block-button__link, .wp-element-button) { font-family: inherit !important; }
+.wp-block-button.vbb-layer[style*="font-weight"] > :is(.wp-block-button__link, .wp-element-button) { font-weight: inherit !important; }
+.wp-block-button.vbb-layer[style*="font-size"] > :is(.wp-block-button__link, .wp-element-button) { font-size: inherit !important; }
+.wp-block-button.vbb-layer[style*="font-style"] > :is(.wp-block-button__link, .wp-element-button) { font-style: inherit !important; }
+.wp-block-button.vbb-layer[style*="line-height"] > :is(.wp-block-button__link, .wp-element-button) { line-height: inherit !important; }
+.wp-block-button.vbb-layer[style*="letter-spacing"] > :is(.wp-block-button__link, .wp-element-button) { letter-spacing: inherit !important; }
+.wp-block-button.vbb-layer[style*="text-transform"] > :is(.wp-block-button__link, .wp-element-button) { text-transform: inherit !important; }
+.wp-block-button.vbb-layer[style*="text-decoration"] > :is(.wp-block-button__link, .wp-element-button) { text-decoration: inherit !important; }
+
+/* ---------- Typography: smaller screens beat the inline desktop size ---------- */
+
+@media (max-width: 1024px) {
+	.vbb-layer-typo[style*="--vbb-font-size-tablet"] {
+		font-size: var(--vbb-font-size-tablet) !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.vbb-layer-typo[style*="--vbb-font-size-mobile"] {
+		font-size: var(--vbb-font-size-mobile) !important;
+	}
+}
+
+/* ---------- Responsive: hide (site only) and still, per device band ---------- */
+
+@media (min-width: 1025px) {
+	#{$vbb-site} .vbb-layer.vbb-hide-desktop { display: none !important; }
+
+	.vbb-layer.vbb-still-desktop,
+	.vbb-layer.vbb-still-desktop .vbb-word {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	#{$vbb-site} .vbb-layer.vbb-hide-tablet { display: none !important; }
+
+	.vbb-layer.vbb-still-tablet,
+	.vbb-layer.vbb-still-tablet .vbb-word {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	#{$vbb-site} .vbb-layer.vbb-hide-mobile { display: none !important; }
+
+	.vbb-layer.vbb-still-mobile,
+	.vbb-layer.vbb-still-mobile .vbb-word {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.vbb-hover--scale:hover,
+	.vbb-hover--scale:focus-within,
+	.vbb-hover--lift:hover,
+	.vbb-hover--lift:focus-within {
+		transform: none;
+	}
+
+	.vbb-layer.animate__animated,
+	.vbb-layer .vbb-word {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}

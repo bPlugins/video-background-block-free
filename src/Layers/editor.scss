@@ -1,0 +1,91 @@
+/* Editor-only layer styles (built into index.css). */
+
+/* Panel badges: "NEW" for licensed users; the Pro badge node for free users. */
+.vbbLayerPanel {
+	.vbbPanelBadge {
+		display: inline-block;
+		margin-left: 8px;
+		padding: 1px 6px;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1.6;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+		vertical-align: middle;
+		color: #e86a00;
+		background: #fff4e5;
+		border: 1px solid #ffcf99;
+		border-radius: 3px;
+	}
+
+	.vbbPanelBadgeNode {
+		display: inline-flex;
+		margin-left: 8px;
+		vertical-align: middle;
+	}
+
+	.vbbHint {
+		margin: 10px 0 0;
+	}
+}
+
+/* Nothing moves on the canvas so blocks stay editable; "Preview animation" lifts this for one run. */
+.editor-styles-wrapper .vbb-layer:not(.vbb-previewing),
+.editor-styles-wrapper .vbb-layer .vbb-word {
+	animation: none !important;
+	transition: none !important;
+}
+
+.editor-styles-wrapper .vbb-layer:is(.vbb-hover--scale, .vbb-hover--lift):is(:hover, :focus-within) {
+	transform: none !important;
+}
+
+.editor-styles-wrapper .vbb-layer.vbb-hover--fade:is(:hover, :focus-within) {
+	opacity: 1;
+}
+
+/* Hidden-on-device blocks are faded and labelled on the canvas, not hidden. */
+.editor-styles-wrapper .vbb-layer[class*="vbb-hide-"] {
+	position: relative;
+	opacity: 0.45;
+	outline: 1px dashed #b26200;
+	outline-offset: 2px;
+
+	&::after {
+		content: attr(data-vbb-hidden-on);
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 12;
+		padding: 1px 6px;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1.6;
+		color: #8a4b00;
+		background: #fff4e5;
+		pointer-events: none;
+	}
+}
+
+/* Position: on the site an absolute block is placed against the section. In the editor, core's block wrappers
+   (position: relative) would become its frame instead, so they are made static, only where they contain one. */
+.editor-styles-wrapper .wp-block-vbb-video-bg :is(.block-editor-inner-blocks, .block-editor-block-list__layout, .block-editor-block-list__block:not(.wp-block-vbb-video-bg)):has(.vbb-pos-abs) {
+	position: static !important;
+}
+
+/* The inner-blocks wrapper is a flex item of the content column; without this it would box in the layer order. */
+.editor-styles-wrapper .wp-block-vbb-video-bg .vbbVideoContent > .block-editor-inner-blocks:has(.vbb-pos-abs) {
+	z-index: auto !important;
+}
+
+/* On the site a group/columns inside the section is a flex item with z-index 10 (src/style.scss), so a positioned
+   block inside it can never drop below the content level. The editor's wrappers don't form that context, so the
+   same floor is applied here. Groups holding a nested section are skipped: that section stacks on its own. */
+.editor-styles-wrapper .wp-block-vbb-video-bg .block-editor-block-list__block:not(.wp-block-vbb-video-bg):not(:has(.wp-block-vbb-video-bg)) .vbb-layer.vbb-pos-abs {
+	z-index: max(10, var(--vbb-pos-z, 11)) !important;
+}
+
+/* Absolutely positioned blocks keep their place even with the hidden label. */
+.editor-styles-wrapper .vbb-layer.vbb-pos-abs[class*="vbb-hide-"] {
+	position: absolute !important;
+}

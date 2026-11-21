@@ -166,6 +166,20 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "3.0.0",
+      type: "new",
+      list: [
+        "<strong>New:</strong> Template Library — import ready-made video background sections from the editor header (Free & Pro templates).",
+        "<strong>New:</strong> Layer system — style and animate any block inside a Video Background section.",
+        "<strong>New:</strong> Entry animations with \"Start after\" delay presets and live preview.",
+        "<strong>New:</strong> Loop animations (Pulse, Bounce) with speed control.",
+        "<strong>New:</strong> Hover effects (Grow, Lift, Fade) and click actions (open a link, scroll to a section).",
+        "<strong>New:</strong> Layer Typography with Google Fonts, Fit to Content, Absolute Position and z-index controls.",
+        "<strong>New:</strong> Responsive layer options — hide or disable animation per device.",
+        "<strong>New (Pro):</strong> Advanced entry/loop effects, fine-tune timing, Word by Word animation, Number Counter, hover colors and repeat play modes.",
+      ],
+    },
+    {
       version: "2.0.5",
       type: "update",
       list: [
@@ -217,6 +231,15 @@ export const welcomeInfo = (adminUrl = "") => ({
     "Video fit options: cover, contain, fill",
     "Segment loop control (start/end)",
     "Playback speed control",
+    "Template Library: 66 ready-made templates, including 36 Pro designs",
+    "Layer controls for blocks inside a section: typography, hover & click, position, fit to content, responsive hide",
+    "18 entry animations, including rotate, spin and flip effects",
+    "Replay animations every time they scroll into view, or repeat with count and pause",
+    "Fine-tune animation timing: exact delay, duration and distance",
+    "Loop animations: float, flash, shake and swing, with loop count",
+    "Word by Word text animation",
+    "Number Counter with optional progress ring",
+    "Hover colour change: text, background or gradient",
   ],
 });
 
@@ -270,6 +293,352 @@ export const demoInfo = {
       category: "",
       type: "iframe",
       url: "https://bblockswp.com/demo/video-background-playback/",
+    },
+    {
+      icon: "",
+      title: "Essential Collection",
+      description: "",
+      category: "",
+      children: [
+        {
+          title: "Event & Wedding – Luxury Wedding Planning",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-event-wedding-luxury-wedding-planning/",
+        },
+        {
+          title: "Travel – Tropical Island Escape",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-travel-tropical-island-escape/",
+        },
+        {
+          title: "Travel & Tourism – Discover the Mediterranean",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-travel-tourism-discover-the-mediterranean/",
+        },
+        {
+          title: "Startup – Deep-Tech Innovation Lab",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-startup-deep-tech-innovation-lab/",
+        },
+        {
+          title: "Startup – Idea to Launch Studio",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-startup-idea-to-launch-studio/",
+        },
+        {
+          title: "Technology & SaaS – AI Analytics Platform",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-technology-saas-ai-analytics-platform/",
+        },
+        {
+          title: "Restaurant – Wine Bar & Tasting Room",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-restaurant-wine-bar-tasting-room/",
+        },
+        {
+          title: "Restaurant – Artisan Bakery & Patisserie",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-restaurant-artisan-bakery-patisserie/",
+        },
+        {
+          title: "Restaurant – Elegant Fine Dining",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-restaurant-elegant-fine-dining/",
+        },
+        {
+          title: "Photography – Portrait & Fashion Studio",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-photography-portrait-fashion-studio/",
+        },
+        {
+          title: "Environment – Ocean & Reef Protection",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-environment-ocean-reef-protection/",
+        },
+        {
+          title: "Environment – Forest Conservation Trust",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-environment-forest-conservation-trust/",
+        },
+        {
+          title: "Hospitality – Boutique Hotel Suites",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-hospitality-boutique-hotel-suites/",
+        },
+        {
+          title: "Healthcare – Medical Research Laboratory",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-healthcare-medical-research-laboratory/",
+        },
+        {
+          title: "Wellness – Yoga & Meditation Studio",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-wellness-yoga-meditation-studio/",
+        },
+        {
+          title: "Fashion – Clean Beauty & Skincare Brand",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-fashion-clean-beauty-skincare-brand/",
+        },
+        {
+          title: "Fashion – Runway Collection Launch",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-fashion-runway-collection-launch/",
+        },
+        {
+          title: "Fashion & Lifestyle – New Season Collection",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-fashion-lifestyle-new-season-collection/",
+        },
+        {
+          title: "Events – Music Festival Line-Up",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-events-music-festival-line-up/",
+        },
+        {
+          title: "Media – Film Production Company",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-media-film-production-company/",
+        },
+        {
+          title: "eCommerce – Fine Jewelry Collection",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-ecommerce-fine-jewelry-collection/",
+        },
+        {
+          title: "eCommerce – Seasonal Online Sale",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-ecommerce-seasonal-online-sale/",
+        },
+        {
+          title: "Portfolio – Fine Artist & Painter",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-portfolio-fine-artist-painter/",
+        },
+        {
+          title: "Creative Studio – Brand & Type Design",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-creative-studio-brand-type-design/",
+        },
+        {
+          title: "Coming Soon – Grand Opening Celebration",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-coming-soon-grand-opening-celebration/",
+        },
+        {
+          title: "Business – Executive Leadership & Culture",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-business-executive-leadership-culture/",
+        },
+        {
+          title: "Construction – General Contractor & Builders",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-construction-general-contractor-builders/",
+        },
+        {
+          title: "Automotive – Motorcycle Tours & Custom Bikes",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-automotive-motorcycle-tours-custom-bikes/",
+        },
+        {
+          title: "Automotive – Electric Vehicle & Charging",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-automotive-electric-vehicle-charging/",
+        },
+        {
+          title: "App – Wearable Health Tracker",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-app-wearable-health-tracker/",
+        },
+      ],
+    },
+    {
+      icon: "",
+      title: "Premium Collection",
+      description: "",
+      category: "",
+      children: [
+        {
+          title: "Travel – Adventure & Trekking Tours",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-travel-adventure-trekking-tours/",
+        },
+        {
+          title: "SaaS & Technology – Cybersecurity Solutions",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-saas-technology-cybersecurity-solutions/",
+        },
+        {
+          title: "SaaS & Technology – Cloud Platform Showcase",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-saas-technology-cloud-platform-showcase/",
+        },
+        {
+          title: "Restaurant – Specialty Coffee House",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-restaurant-specialty-coffee-house/",
+        },
+        {
+          title: "Architecture – Design & Planning Studio",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-architecture-design-planning-studio/",
+        },
+        {
+          title: "Real Estate – Luxury Villa Listing",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-real-estate-luxury-villa-listing/",
+        },
+        {
+          title: "Real Estate – Luxury Property Showcase",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-real-estate-luxury-property-showcase/",
+        },
+        {
+          title: "Videography – Wedding & Brand Film",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-videography-wedding-brand-film/",
+        },
+        {
+          title: "Nonprofit – Community Food Bank Donation",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-nonprofit-community-food-bank-donation/",
+        },
+        {
+          title: "Nonprofit – Mental Health Charity",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-nonprofit-mental-health-charity/",
+        },
+        {
+          title: "Environment – Renewable Solar Energy",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-environment-renewable-solar-energy/",
+        },
+        {
+          title: "Hospitality – Beach Resort & Spa",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-hospitality-beach-resort-spa/",
+        },
+        {
+          title: "Healthcare – Specialist Hospital & Imaging",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-healthcare-specialist-hospital-imaging/",
+        },
+        {
+          title: "Healthcare – Family Medical Clinic",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-healthcare-family-medical-clinic/",
+        },
+        {
+          title: "Wellness – Day Spa & Skin Clinic",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-wellness-day-spa-skin-clinic/",
+        },
+        {
+          title: "Fitness – Boxing & Combat Club",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-fitness-boxing-combat-club/",
+        },
+        {
+          title: "Fitness & Gym – Strength and Conditioning Club",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-fitness-gym-strength-and-conditioning-club/",
+        },
+        {
+          title: "Finance – Accounting & Tax Advisory",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-finance-accounting-tax-advisory/",
+        },
+        {
+          title: "Finance – Crypto Exchange & Fintech App",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-finance-crypto-exchange-fintech-app/",
+        },
+        {
+          title: "Finance – Wealth & Investment Management",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-finance-wealth-investment-management/",
+        },
+        {
+          title: "Events – Business & Leadership Summit",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-events-business-leadership-summit/",
+        },
+        {
+          title: "Media – Esports & Gaming Community",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-media-esports-gaming-community/",
+        },
+        {
+          title: "Media – Podcast Show & New Episodes",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-media-podcast-show-new-episodes/",
+        },
+        {
+          title: "Education – Kids STEM & Coding Camp",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-education-kids-stem-coding-camp/",
+        },
+        {
+          title: "Education – University Admissions",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-education-university-admissions/",
+        },
+        {
+          title: "Education & Online Courses – Learn Without Limits",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-education-online-courses-learn-without-limits/",
+        },
+        {
+          title: "eCommerce – Luxury Watch Product Launch",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-ecommerce-luxury-watch-product-launch/",
+        },
+        {
+          title: "Digital Agency – Performance Marketing",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-digital-agency-performance-marketing/",
+        },
+        {
+          title: "Digital Agency – Full-Service Studio",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-digital-agency-full-service-studio/",
+        },
+        {
+          title: "Personal Brand – Keynote Speaker & Coach",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-personal-brand-keynote-speaker-coach/",
+        },
+        {
+          title: "Industrial – Manufacturing & Metal Fabrication",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-industrial-manufacturing-metal-fabrication/",
+        },
+        {
+          title: "Construction – General Contractor & Builders",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-construction-general-contractor-builders-2/",
+        },
+        {
+          title: "Coming Soon – Product Launch Countdown",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-coming-soon-product-launch-countdown/",
+        },
+        {
+          title: "Business – Global Company Introduction",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-business-global-company-introduction/",
+        },
+        {
+          title: "Automotive Showroom – Performance GT Collection",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-automotive-showroom-performance-gt-collection/",
+        },
+        {
+          title: "App – Mobile App Launch",
+          type: "iframe",
+          url: "https://bblockswp.com/demo/video-background-block-app-mobile-app-launch/",
+        },
+      ],
     },
   ],
 };

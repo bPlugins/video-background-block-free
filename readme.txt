@@ -4,7 +4,7 @@ Donate link: https://gum.co/wpdonate/
 Tags: video background, background video, video, block, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.0.5
+Stable tag: 3.0.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -31,6 +31,14 @@ The free version includes everything you need to get started with video backgrou
 - **Overlay Color** – Add a color overlay to improve text readability.
 - **Custom Height** – Set the section height to fit your design.
 - **Padding Controls** – Adjust the spacing around your content.
+- **Template Library** – Import ready-made video background sections with one click (free templates included).
+- **Layer Entry Animations** – Animate any block inside the section with basic entry effects and "Start after" delay presets.
+- **Loop Animations** – Add Pulse or Bounce loops with Slow, Normal, or Fast speed.
+- **Hover Effects** – Grow, Lift, or Fade blocks on hover with adjustable amount and speed.
+- **Click Actions** – Open a link or smoothly scroll to a section when a block is clicked.
+- **Layer Typography** – Pick Google Fonts for blocks inside the section.
+- **Fit to Content & Absolute Position** – Size layers to their content or place them freely with X/Y offsets and z-index.
+- **Responsive Layer Controls** – Hide layers or turn off animations on desktop, tablet, or mobile.
 
 === Video Background Block Pro – Unlock Premium Features ===
 
@@ -54,6 +62,14 @@ The free version includes everything you need to get started with video backgrou
 - **Playback Speed Control** – Adjust the video playback speed to match your design.
 - **Audio Support** – Add background music to your videos for a more immersive experience.
 - **Display Conditions** – Control where the video background appears on your site.
+- **Pro Templates** – Access the full collection of premium video background templates.
+- **Advanced Entry Effects** – Rotate-in, Spin-in, Flip-in, and more entry animations.
+- **Advanced Loop Effects** – Float, Flash, Shake, and Swing loops with loop count control.
+- **Fine-tune Timing** – Set exact animation delay, duration, and distance.
+- **Replay Modes** – Play animations every time they scroll into view, or repeat them.
+- **Word by Word Animation** – Reveal headings and text one word at a time.
+- **Number Counter** – Animate numbers counting up when they come into view.
+- **Hover Colors** – Change text and background colors on hover.
 
 [Try the Pro Version](https://bplugins.com/products/video-background-block/pricing/) – Unlock all premium features today!
 
@@ -155,6 +171,16 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 
 == Changelog ==
 
+= 3.0.0 - 19 November 2026 =
+* New: Template Library – import ready-made video background sections from the editor header (Free & Pro templates).
+* New: Layer system – style and animate any block inside a Video Background section.
+* New: Entry animations with "Start after" delay presets and live preview.
+* New: Loop animations (Pulse, Bounce) with speed control.
+* New: Hover effects (Grow, Lift, Fade) and click actions (open a link, scroll to a section).
+* New: Layer Typography with Google Fonts, Fit to Content, Absolute Position and z-index controls.
+* New: Responsive layer options – hide layers or disable animations per device.
+* New (Pro): Advanced entry/loop effects, fine-tune timing, Word by Word animation, Number Counter, hover colors and replay modes.
+
 = 2.0.5 =
 * Added Black Friday & Cyber Monday (BFCM) promotional banner.
 
@@ -196,6 +222,9 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Major update introducing the Template Library and a new layer system for animating and styling blocks inside video background sections. Recommended for all users.
 
 = 2.0.2 =
 Free and Pro code has been separated for better performance. No action needed — your existing settings are preserved.

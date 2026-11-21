@@ -1,4 +1,7 @@
+import "animate.css";
 import "./style.scss";
+import "./Layers/style.scss";
+import "./Layers/runtime";
 const getDevice = () => {
   const width = window.innerWidth || document.documentElement.clientWidth;
   if (width <= 767) return "mobile";

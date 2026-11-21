@@ -39,6 +39,8 @@ const Style = ({ attributes, id }) => {
 
 	verticalAlign = sanitizeKeyword(verticalAlign, 'center');
 	textAlign = sanitizeKeyword(textAlign, 'center');
+	// Side margins that line a layer "Fit to Content" block up with the text alignment (src/Layers/style.scss).
+	const [fitMl, fitMr] = { left: ['0', 'auto'], right: ['auto', '0'] }[textAlign] || ['auto', 'auto'];
 	bgOverlay = sanitizeBg(bgOverlay);
 	minHeight = sanitizeLength(minHeight, '700px');
 	minHeightTablet = sanitizeLength(minHeightTablet, minHeight);
@@ -111,6 +113,8 @@ const Style = ({ attributes, id }) => {
 		${mainSl} .vbbVideoContent{
 			justify-content: ${verticalAlign};
 			text-align: ${textAlign};
+			--vbb-fit-ml: ${fitMl};
+			--vbb-fit-mr: ${fitMr};
 			min-height: ${minHeight};
 			padding: ${getSpaceCSS(padding)};
 		}
