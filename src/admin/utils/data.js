@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 
 const slug = "video-background-block";
 
@@ -40,6 +41,55 @@ export const dashboardInfo = (info) => {
       title: "Video Background Block",
       content: "<!-- wp:vbb/video-bg /-->",
     },
+  };
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (VBB\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Video Background Block',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'video-background'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock YouTube & Vimeo backgrounds, responsive video sources and cinematic overlay effects.', 'video-background')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('YouTube & Vimeo Backgrounds', 'video-background'), description: __('Play YouTube or Vimeo videos behind any section', 'video-background') },
+          { title: __('Responsive Video Sources', 'video-background'), description: __('Different videos for desktop, tablet and mobile', 'video-background') },
+          { title: __('Overlay Color & Gradient', 'video-background'), description: __('Colour or gradient overlays with opacity and blend', 'video-background') },
+          { title: __('Cinematic Overlay Effects', 'video-background'), description: __('Animated overlays, noise texture and vignette', 'video-background') },
+          { title: __('Video Segment Loop Control', 'video-background'), description: __('Loop just part of a video with start and end times', 'video-background') },
+          { title: __('Playback Speed Adjustment', 'video-background'), description: __('Slow down or speed up the background video', 'video-background') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'video-background'),
+        endDate
+      )
+    }
   };
 };
 
@@ -165,6 +215,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "3.0.1",
+      type: "new",
+      list: [
+        "<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+      ],
+    },
     {
       version: "3.0.0",
       type: "new",
