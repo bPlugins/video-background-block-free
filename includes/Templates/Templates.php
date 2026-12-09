@@ -16,12 +16,46 @@ class Templates {
 
 	const TIMEOUT = 8;
 
+	/**
+	 * The plugin's options array. Its `template_consent` flag records that an administrator connected the Template
+	 * Library; until then nothing is requested from the template server (WordPress.org guideline 7).
+	 */
+	const OPTIONS_KEY = 'vbbOptions';
+
 	public function __construct() {
 		add_action( 'wp_ajax_vbb_templates_main', [ $this, 'templatesMain' ] );
 		add_action( 'wp_ajax_vbb_templates', [ $this, 'templates' ] );
 		add_action( 'wp_ajax_vbb_template_import', [ $this, 'templateImport' ] );
 		add_action( 'wp_ajax_vbb_template_counts', [ $this, 'templateCounts' ] );
 		add_action( 'wp_ajax_vbb_template_favorites', [ $this, 'templateFavorites' ] );
+		add_action( 'wp_ajax_vbb_template_consent', [ $this, 'templateConsent' ] );
+	}
+
+	/** Whether an administrator connected the Template Library on this site. A missing key means "not connected". */
+	public static function has_consent() {
+		return ! empty( ( (array) get_option( self::OPTIONS_KEY, [] ) )['template_consent'] );
+	}
+
+	/** Connect (allow=1) or disconnect (allow=0) the Template Library. Administrators only. */
+	public function templateConsent() {
+		if ( ! check_ajax_referer( 'vbb_template', '_wpnonce', false ) ) {
+			wp_send_json_error( __( 'Invalid Request', 'video-background' ) );
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Only an administrator can connect the Template Library.', 'video-background' ) );
+		}
+
+		$options = (array) get_option( self::OPTIONS_KEY, [] );
+		$options['template_consent'] = '1' === sanitize_text_field( wp_unslash( $_POST['allow'] ?? '' ) );
+		update_option( self::OPTIONS_KEY, $options );
+
+		wp_send_json_success( [ 'granted' => self::has_consent() ] );
+	}
+
+	/** The user agent of every request to the template server: WordPress's default one contains the site URL. */
+	public static function userAgent() {
+		return 'VideoBackgroundBlock/' . VBB_VERSION;
 	}
 
 	const MAX_PER_PAGE = 50;
@@ -31,7 +65,8 @@ class Templates {
 	/** Per-category template counts for VBB only, filled by pluginCategories(). */
 	private static $catCounts = [];
 
-	private static function guard() {
+	/** @param bool $remote The handler contacts the template server, so it refuses until the library is connected. */
+	private static function guard( $remote = false ) {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
 		if ( ! wp_verify_nonce( $nonce, 'vbb_template' ) ) {
@@ -40,6 +75,10 @@ class Templates {
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( 'Insufficient Permissions' );
+		}
+
+		if ( $remote && ! self::has_consent() ) {
+			wp_send_json_error( 'The Template Library is not connected.' );
 		}
 	}
 
@@ -77,6 +116,10 @@ class Templates {
 	}
 
 	private static function get( $path, $query = [] ) {
+		if ( ! self::has_consent() ) {
+			return new \WP_Error( 'vbb_template_consent', 'The Template Library is not connected.' );
+		}
+
 		$api  = self::api();
 		$rest = untrailingslashit( rest_url() );
 
@@ -93,7 +136,10 @@ class Templates {
 			return json_decode( wp_json_encode( rest_get_server()->response_to_data( $response, false ) ) );
 		}
 
-		$response = wp_remote_get( add_query_arg( $query, $api . $path ), [ 'timeout' => self::TIMEOUT ] );
+		$response = wp_remote_get( add_query_arg( $query, $api . $path ), [
+			'timeout'    => self::TIMEOUT,
+			'user-agent' => self::userAgent(),
+		] );
 
 		if ( is_wp_error( $response ) ) {
 			return $response;
@@ -103,7 +149,7 @@ class Templates {
 	}
 
 	public function templatesMain() {
-		self::guard();
+		self::guard( true );
 
 		$type       = self::type();
 		$typeFilter = 'patterns' === $type ? 'patterns-category' : 'pages-category';
@@ -179,7 +225,7 @@ class Templates {
 	}
 
 	public function templates() {
-		self::guard();
+		self::guard( true );
 
 		$type       = self::type();
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in guard().
@@ -264,7 +310,7 @@ class Templates {
 	}
 
 	public function templateImport() {
-		self::guard();
+		self::guard( true ); // copies the template's images from the template host into the media library
 
 		try {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks above.
@@ -279,7 +325,7 @@ class Templates {
 	}
 
 	public function templateCounts() {
-		self::guard();
+		self::guard( true );
 
 		$type   = self::type();
 		$plugin = self::PLUGIN_SLUG;

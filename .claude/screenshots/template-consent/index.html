@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Template Library: Connect first – final report</title>
+<style>
+body{font:15px/1.55 system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 16px;color:#1d2327}
+h1{font-size:25px;margin-bottom:4px}h2{font-size:19px;margin-top:38px;border-top:1px solid #ddd;padding-top:16px}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f6f7f7}
+.ok{color:#0a7a33;font-weight:600}.box{background:#f0f6fc;border-left:4px solid #2271b1;padding:10px 14px;margin:12px 0}
+.warn{background:#fcf9e8;border-left:4px solid #dba617;padding:10px 14px;margin:12px 0}
+code{background:#f0f0f1;padding:1px 4px;border-radius:3px}img{max-width:100%;border:1px solid #ccc;display:block;margin:6px 0 16px}
+</style></head><body>
+<h1>Template Library: Connect first, then load</h1>
+<p>Video Background Block (free) · follows the "Template Library" row of the bpl-tools 2.0 Developer Guide · tested on plugins.local (WordPress 7.2) · 2026-12-09</p>
+
+<div class="box"><b>Result:</b> the Template Library sends nothing to templates.bplugins.com until an administrator clicks <b>Connect</b>, and the PHP refuses every template request until then. Old users' pages, styles, frontend, editor and the block UI are unchanged: the block's build files are byte-identical, and 15 old-user pages × 3 devices + editor matched the previous round.</div>
+
+<h2>What changed: only the Template Library</h2>
+<table>
+<tr><th>Guide step</th><th>Done in</th></tr>
+<tr><td>Pass <code>consent</code> (granted, canGrant, ajaxAction, host, termsUrl, privacyUrl)</td><td><code>src/template-library/TemplateLibrary.js</code></td></tr>
+<tr><td>Print the state with the nonce: granted from <code>has_consent()</code>, canGrant from <code>manage_options</code></td><td><code>index.php</code> → <code>enqueueTemplateLibrary()</code> prints <code>window.vbbTemplateLibrary</code> next to the existing nonce</td></tr>
+<tr><td>One flag <code>template_consent</code>, saved by <code>vbb_template_consent</code>, administrators only</td><td><code>includes/Templates/Templates.php</code> → <code>templateConsent()</code>, <code>has_consent()</code></td></tr>
+<tr><td>Refuse first: templates_main, templates, template_counts</td><td><code>guard( true )</code> answers "The Template Library is not connected." before anything else; also <code>template_import</code>, which copies images from the template host. <code>get()</code> also refuses on its own.</td></tr>
+<tr><td>Own user-agent on every request</td><td><code>VideoBackgroundBlock/{version}</code> on template requests, and on the image download during import (<code>Image.php</code>)</td></tr>
+<tr><td>Free build: remove Pro content</td><td>Already in place (<code>lockPro()</code> empties <code>original_content</code>); unchanged</td></tr>
+<tr><td>Usage events only when connected and tracking is allowed</td><td>Nothing to do: VBB sends no usage events</td></tr>
+<tr><td>Uninstall deletes the options array</td><td><code>VBBPlugin::onUninstall()</code> also deletes <code>vbbOptions</code> when "Delete data on uninstall" is on</td></tr>
+<tr><td>Readme: External services entry (Required)</td><td><code>readme.txt</code>: new <code>== External services ==</code> section with the Template Library entry</td></tr>
+</table>
+<p><b>One decision:</b> the guide says to store the flag in "the options array the plugin already has". VBB has no options array, only <code>vbbFavoritesTemplates</code> and <code>vbbDeleteDataOnUninstall</code>, so the flag lives in one new array, <code>vbbOptions</code>, as <code>['template_consent' =&gt; bool]</code>. Later settings can go into the same array.</p>
+<p>Build: the running <code>npm start</code> rebuilt only <code>build/template-library.js</code> (plus its asset file and map). <code>index.js</code>, <code>view.js</code>, <code>render.php</code>, <code>block.json</code> and all CSS are byte-identical to the committed ones.</p>
+
+<h2>Template Library tests</h2>
+<table>
+<tr><th>Check (from the guide)</th><th>Result</th></tr>
+<tr><td>Fresh site: the library shows Connect and nothing is requested, in the browser or on the server</td><td class="ok">Connect screen; 0 browser requests to templates.bplugins.com or bblockswp.com; 0 AJAX calls; PHP made 0 HTTP requests</td></tr>
+<tr><td>Calling the AJAX handlers directly before connecting</td><td class="ok">templates_main, templates, template_counts and template_import all answer "The Template Library is not connected."</td></tr>
+<tr><td>An editor sees "Only an administrator can connect"</td><td class="ok">Shown, with no Connect button; a direct consent request from an editor is refused</td></tr>
+<tr><td>An administrator connects: templates load, <code>template_consent</code> is true</td><td class="ok">9 templates load; after reloading the editor the library opens directly (<code>granted: true</code>)</td></tr>
+<tr><td>Import after connecting</td><td class="ok">Template inserted as a Video Background block</td></tr>
+<tr><td>Disconnect brings the Connect screen back</td><td class="ok">Connect screen returns; only the disconnect call was made; handlers refuse again</td></tr>
+<tr><td>User-agent</td><td class="ok">Template requests and the image download send <code>VideoBackgroundBlock/3.0.1</code> instead of <code>WordPress/7.2; http://plugins.local</code>; other requests keep WordPress's default</td></tr>
+<tr><td>Uninstall</td><td class="ok">Toggle off: the connection is kept. Toggle on: <code>vbbOptions</code> is deleted with the other plugin options</td></tr>
+<tr><td>Header button</td><td class="ok">Still has <code>data-toolbar-item</code>; no new editor warnings</td></tr>
+</table>
+
+<h2>Old users: style, functionality, UI</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Block build files (editor script, frontend script, CSS, render.php, block.json)</td><td class="ok">Byte-identical to HEAD; the change cannot reach block output</td></tr>
+<tr><td>15 old-user pages (1.x, 2.x strings, Pro self-hosted/YouTube/Vimeo, layers, nested, embeds, hostile values, tablet-only, shortcode, existing page 21) × desktop, tablet, mobile</td><td class="ok">HTML, computed CSS of every element, videos, iframes and console all identical to the previous round</td></tr>
+<tr><td>Editor: block validity, unsaved-changes state, console</td><td class="ok">Identical. Two editor measurements first differed only because the editor's Settings sidebar had been left open; with it closed they match exactly</td></tr>
+</table>
+
+<h2>Screenshots</h2>
+<p>1. Administrator, not connected</p><img src="1-admin-connect-screen.jpg">
+<p>2. After Connect: templates load, Disconnect at the bottom of the sidebar</p><img src="2-admin-connected.jpg">
+<p>3. After Disconnect</p><img src="3-admin-disconnected.jpg">
+<p>4. Editor role</p><img src="4-editor-role.jpg">
+
+<h2>Before releasing</h2>
+<div class="warn"><b>Build with bpl-tools v2.0.0 or newer.</b> The <code>consent</code> prop was added to bpl-tools on 4 Dec (<code>f78e119</code>). 3.0.1 on wordpress.org was built with <code>4f63ee3</code> (2 Dec), which doesn't have it. Built with that version, the Connect screen would never appear while the PHP refuses requests, so the library would stay empty. The local bpl-tools (<code>a82a330</code>, v2.0.2) has it.</div>
+<div class="warn"><b>Template images on this computer:</b> bblockswp.com answers this computer's IP with a SiteGround captcha (<code>SG-Captcha: challenge</code>), whatever the user agent, even a normal Chrome one. So locally the poster stays on bblockswp.com, the same fallback as before: the import itself works. On the TasteWP test the poster was copied, but that test ran before this change (with WordPress's default user agent). Importing one template there once would confirm the new user agent.</div>
+<p>Nothing is committed. Changed files: <code>src/template-library/TemplateLibrary.js</code>, <code>includes/Templates/Templates.php</code>, <code>includes/Templates/Image.php</code>, <code>index.php</code>, <code>readme.txt</code>, and the rebuilt <code>build/template-library.*</code>.</p>
+</body></html>

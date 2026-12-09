@@ -113,6 +113,18 @@ Have a feature request, found a bug, or just want to say hello? [Send us your fe
 * [3D Viewer](https://bplugins.com/products/3d-viewer/) – Embed interactive 3D models and products.
 * [Advanced Post Block](https://bplugins.com/products/advanced-post-block/) – Display posts and custom post types in flexible layouts.
 
+== External services ==
+
+This plugin can connect to the service below. It is contacted only after the action described for it, and never just because the plugin is installed and active.
+
+= bPlugins Template Library (templates.bplugins.com) =
+Loads ready-made Video Background sections into the "Video Background Templates" library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
+
+* **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails load from the same server in your browser without a referrer. When you import a template, its images are downloaded from bPlugins' template hosts (bplugins.com, bblockswp.com) into your Media Library; its videos stay on bblockswp.com and are loaded by your visitors' browsers.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
 == Installation ==
 
 = Option 1: From the Gutenberg Editor =

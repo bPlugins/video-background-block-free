@@ -147,6 +147,7 @@ if ( function_exists( 'bvbb_fs' ) ) {
 					}
 					if ( get_option( 'vbbDeleteDataOnUninstall', false ) ) {
 						delete_option( 'vbbFavoritesTemplates' );
+						delete_option( 'vbbOptions' ); // Template Library connection (template_consent)
 						delete_option( 'vbbDeleteDataOnUninstall' );
 					}
 					if ( $siteId ) {
@@ -191,9 +192,16 @@ if ( function_exists( 'bvbb_fs' ) ) {
 
 				wp_set_script_translations( 'vbb-template-library', 'video-background', VBB_DIR_PATH . 'languages' );
 
+				// The nonce, and the Template Library's connection state (nothing is requested from the template server
+				// until an administrator clicks Connect; see includes/Templates/Templates.php).
 				wp_add_inline_script(
 					'vbb-template-library',
-					'const vbbtemplatenonce = "' . esc_js( wp_create_nonce( 'vbb_template' ) ) . '";',
+					'const vbbtemplatenonce = "' . esc_js( wp_create_nonce( 'vbb_template' ) ) . '"; window.vbbTemplateLibrary = ' . wp_json_encode( [
+						'consent' => [
+							'granted'  => \VBB\Templates\Templates::has_consent(),
+							'canGrant' => current_user_can( 'manage_options' ),
+						],
+					] ) . ';',
 					'before'
 				);
 			}

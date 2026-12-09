@@ -3782,6 +3782,10 @@ const TemplateLibrary = () => {
 const Library = () => {
   // eslint-disable-next-line no-undef
   const nonce = 'undefined' !== typeof vbbtemplatenonce ? vbbtemplatenonce : '';
+  // Printed by VBBPlugin::enqueueTemplateLibrary(): is the library connected, and may this user connect it?
+  const {
+    consent = {}
+  } = window.vbbTemplateLibrary || {};
   const ref = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useRef)();
   const [showAd, setShowAd] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useLayoutEffect)(() => {
@@ -3822,6 +3826,17 @@ const Library = () => {
       ajaxActionCounts: "vbb_template_counts",
       nonce: nonce,
       isPremium: false
+
+      // Connect screen: nothing is requested from the template server until an administrator connects.
+      ,
+      consent: {
+        granted: !!consent.granted,
+        canGrant: !!consent.canGrant,
+        ajaxAction: 'vbb_template_consent',
+        host: 'templates.bplugins.com',
+        termsUrl: 'https://bplugins.com/terms-of-service/',
+        privacyUrl: 'https://bplugins.com/privacy-policy/'
+      }
     }), showAd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Modal, {
       className: "vbbTemplateProModal",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Pro Template', 'video-background'),

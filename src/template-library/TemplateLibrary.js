@@ -35,6 +35,8 @@ const TemplateLibrary = () => {
 const Library = () => {
 	// eslint-disable-next-line no-undef
 	const nonce = 'undefined' !== typeof vbbtemplatenonce ? vbbtemplatenonce : '';
+	// Printed by VBBPlugin::enqueueTemplateLibrary(): is the library connected, and may this user connect it?
+	const { consent = {} } = window.vbbTemplateLibrary || {};
 	const ref = useRef();
 	const [showAd, setShowAd] = useState(false);
 
@@ -77,6 +79,16 @@ const Library = () => {
 
 			nonce={nonce}
 			isPremium={false}
+
+			// Connect screen: nothing is requested from the template server until an administrator connects.
+			consent={{
+				granted: !!consent.granted,
+				canGrant: !!consent.canGrant,
+				ajaxAction: 'vbb_template_consent',
+				host: 'templates.bplugins.com',
+				termsUrl: 'https://bplugins.com/terms-of-service/',
+				privacyUrl: 'https://bplugins.com/privacy-policy/'
+			}}
 		/>
 
 		{showAd && <Modal

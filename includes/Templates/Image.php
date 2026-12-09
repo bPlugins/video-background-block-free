@@ -117,7 +117,16 @@ class Image {
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
+		// Same user agent as the template requests: WordPress's default one contains the site URL.
+		$userAgent = function ( $args, $url ) use ( $attachment ) {
+			if ( $url === $attachment['url'] ) {
+				$args['user-agent'] = Templates::userAgent();
+			}
+			return $args;
+		};
+		add_filter( 'http_request_args', $userAgent, 10, 2 );
 		$tmp = download_url( $attachment['url'], 30 );
+		remove_filter( 'http_request_args', $userAgent, 10 );
 
 		if ( is_wp_error( $tmp ) ) {
 			return $attachment;
