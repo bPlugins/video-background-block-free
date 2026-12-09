@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Video Background Block – fixed version tested on a live site (TasteWP)</title>
+<style>
+body{font:15px/1.55 system-ui,sans-serif;max-width:1300px;margin:24px auto;padding:0 16px;color:#1d2327}
+h1{font-size:25px;margin-bottom:4px}h2{font-size:19px;margin-top:40px;border-top:1px solid #ddd;padding-top:18px}h3{font-size:16px;margin:24px 0 6px}
+img{max-width:100%;border:1px solid #ccc;display:block;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f6f7f7}
+.ok{color:#0a7a33;font-weight:600}.bad{color:#b32d2e;font-weight:600}.chg{color:#8a6100;font-weight:600}
+.box{background:#f0f6fc;border-left:4px solid #2271b1;padding:10px 14px;margin:12px 0}
+.warn{background:#fcf9e8;border-left:4px solid #dba617;padding:10px 14px;margin:12px 0}
+code{background:#f0f0f1;padding:1px 4px;border-radius:3px}
+details summary{cursor:pointer;font-weight:600;margin:8px 0}
+</style></head><body>
+<h1>Video Background Block – fixed version tested on a live site</h1>
+<p>Site: <code>curvyprison.s2-tastewp.com</code> (WordPress 7.2) · Date: 2026-12-09</p>
+
+<div class="box"><b>Result:</b> no problems found for old users. After the fixed version was uploaded over 3.0.1, every page built with 3.0.1 or with older or Pro data still opens in the editor with no block errors. Every page that should not change looks exactly the same. The only visible changes are the fixes you approved (#1, #2, #4, #8, #9). The fix-specific tests all pass.</div>
+
+<h2>What was done</h2>
+<table>
+<tr><th>#</th><th>Step</th></tr>
+<tr><td>1</td><td>Installed <b>Video Background Block 3.0.1 from wordpress.org</b> and activated it (the old-user state).</td></tr>
+<tr><td>2</td><td>Built pages with 3.0.1, the way a user would:
+ <ul>
+  <li><b>Agency Landing:</b> a self-hosted video hero with poster, heading and buttons, a YouTube section with columns, a Vimeo quote section, and a contact section.</li>
+  <li><b>Showcase with nested sections:</b> a section containing an image, a YouTube embed, a nested section and a search form.</li>
+  <li><b>Imported template:</b> imported through the plugin's own template library.</li>
+ </ul>
+ Also added 10 pages with content saved by older versions or the Pro version: 1.x attributes, 2.x string attributes, Pro self-hosted with every option, Pro YouTube/Vimeo, tablet-only values, empty block, layers, a legacy rgba layer, and a shortcode.</td></tr>
+<tr><td>3</td><td>Recorded a <b>baseline</b> of 13 pages: desktop 1440, tablet 900 and mobile 390, plus the editor. It includes HTML, computed CSS of every element, videos, iframes, console output, full-page screenshots, block validity and dirty state.</td></tr>
+<tr><td>4</td><td>Built the fixed code (commit <code>7eaf246</code>) as a production build, zipped it as <code>video-background-block</code>, and <b>uploaded it with "Replace current with uploaded"</b>. The plugin stayed active.</td></tr>
+<tr><td>5</td><td>Ran the same capture again and compared everything. Then ran the tests for each fix on both versions.</td></tr>
+</table>
+<p>The upload zip has the same 58 files as the wordpress.org zip. To make sure the zip differs from 3.0.1 <i>only</i> by the fixes, it was built with the same <code>bpl-tools</code> version that built 3.0.1 (<code>4f63ee3</code>). With that, the old code rebuilt gives a build identical to wordpress.org (only webpack module ids differ). See the note at the end.</p>
+
+<h2>Old-user results</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Editor: block validity on all 13 pages</td><td class="ok">Identical. No "This block contains unexpected or invalid content", no recovery prompt, and the unsaved-changes state is unchanged.</td></tr>
+<tr><td>Editor console</td><td class="ok">Nothing new. Two deprecation warnings disappeared (apiVersion 2, toolbar control).</td></tr>
+<tr><td>Frontend JavaScript errors</td><td class="ok">None before, none after</td></tr>
+<tr><td>Frontend console</td><td class="ok">Nothing new from the plugin. The only changes are YouTube/Vimeo's own player messages, which vary from load to load.</td></tr>
+<tr><td>Screenshots (52)</td><td>30 are pixel-identical. The rest differ only in:
+ <ul>
+  <li>the TasteWP "Temporary Access" countdown and the editor's "Last edited … minutes ago" text;</li>
+  <li>YouTube/Vimeo player content, which loads differently every time while the HTML/CSS is identical;</li>
+  <li>the approved fixes listed below.</li>
+ </ul></td></tr>
+</table>
+
+<table>
+<tr><th>Page (made with 3.0.1 / old data)</th><th>Desktop</th><th>Tablet</th><th>Mobile</th><th>Editor</th></tr>
+<tr><td>Agency Landing (design)</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Imported template (design)</td><td class="ok">same*</td><td class="ok">same*</td><td class="ok">same*</td><td class="ok">valid, same</td></tr>
+<tr><td>Showcase with nested sections (design)</td><td class="chg">fixed #1 #2</td><td class="chg">fixed #1 #2</td><td class="chg">fixed #1 #2</td><td class="ok">valid, same</td></tr>
+<tr><td>1.x attributes</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>2.x string attributes</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Pro self-hosted, every option</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Pro YouTube (desktop + mobile URL)</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="chg">Mobile preview uses mobile URL (#9)</td></tr>
+<tr><td>Pro Vimeo (desktop + tablet URL)</td><td class="ok">same</td><td class="ok">same</td><td class="chg">uses tablet URL (#4)</td><td class="chg">Mobile preview uses tablet URL (#9)</td></tr>
+<tr><td>Tablet-only values</td><td class="ok">same</td><td class="ok">same</td><td class="chg">uses tablet values (#4)</td><td class="chg">Mobile preview uses tablet height (#4)</td></tr>
+<tr><td>Empty block (defaults)</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Legacy rgba layer</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Layers (Pro data, animations)</td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+<tr><td>Shortcode <code>[vbb id]</code></td><td class="ok">same</td><td class="ok">same</td><td class="ok">same</td><td class="ok">valid, same</td></tr>
+</table>
+<p>* The section now carries <code>style="--vbb-poster-color:#000000"</code> (fix #6). Computed styles and the screenshot are identical.</p>
+
+<h2>Tests for each fix: 3.0.1 vs fixed, on this site</h2>
+<table>
+<tr><th>Issue</th><th>3.0.1 (wordpress.org)</th><th>Fixed upload</th></tr>
+<tr><td>#1 Nested section style</td><td class="bad">Inner section's own video never loaded; colour lost</td><td class="ok">Inner section plays its own video and keeps its style</td></tr>
+<tr><td>#2 Embeds/forms inside a section</td><td class="bad">YouTube embed stripped (height 0), search input removed</td><td class="ok">Embed and search form shown</td></tr>
+<tr><td>#3 Tablet/Mobile source note</td><td class="bad">No note</td><td class="ok">Note shown on Tablet and Mobile, hidden on Desktop</td></tr>
+<tr><td>#4 Phones use tablet settings</td><td class="bad">Phones skipped tablet values and used desktop</td><td class="ok">Phones use tablet height, padding, video, poster, YouTube/Vimeo URL</td></tr>
+<tr><td>#5 Background iframe reloads</td><td class="bad">6 reloads while scrolling/resizing</td><td class="ok">0 reloads</td></tr>
+<tr><td>#6 Poster colour fallback</td><td class="bad"><code>--vbb-poster-color</code> empty when the poster can't be read</td><td class="ok">Falls back to the saved colour (#000000)</td></tr>
+<tr><td>#9 Editor preview follows device</td><td class="bad">Mobile preview showed desktop URL</td><td class="ok">Mobile preview shows mobile/tablet URL</td></tr>
+<tr><td>#13 Template images</td><td class="bad">Poster stayed on bblockswp.com</td><td class="ok">Poster copied to this site's media library; video stays on bblockswp.com (as decided)</td></tr>
+<tr><td>#14 Editor deprecation warnings</td><td class="bad">3 warnings; header button has no <code>data-toolbar-item</code></td><td class="ok">Only the InnerBlocks one left (kept on purpose for WP &lt; 7.2); attribute present</td></tr>
+<tr><td>#15 Two "Align text" buttons</td><td class="bad">Toolbar: "Align text", "Align text"</td><td class="ok">Toolbar: "Vertical alignment", "Align text"; tooltip correct</td></tr>
+</table>
+<p>#11 (delete data on uninstall) was tested on the local site, not here, because it would mean deleting the plugin from this site. #19 and #20 are readme/package files and have no visible effect.</p>
+
+<h2>Screenshots: left = 3.0.1, right = fixed</h2>
+<h3>Approved changes</h3>
+<p>Nested sections + embed + search (#1, #2)</p><img src="designNested-desktop.jpg"><img src="designNested-mobile.jpg">
+<p>Tablet-only values on a phone (#4)</p><img src="tabletOnly-mobile.jpg">
+<p>Editor toolbar, note, tooltip (#3, #14, #15)</p>
+<img src="fix-editor-before.png" alt="3.0.1 editor"><img src="fix-editor-after.png" alt="fixed editor">
+
+<h3>Designs made with 3.0.1 (unchanged)</h3>
+<p>Agency Landing</p><img src="designLanding-desktop.jpg"><img src="designLanding-mobile.jpg"><img src="designLanding-editor.jpg">
+<p>Imported template</p><img src="designTemplate-desktop.jpg"><img src="designTemplate-mobile.jpg">
+
+<details><summary>Old-user / Pro data pages (unchanged): click to open</summary>
+<p>1.x attributes</p><img src="legacy1x-desktop.jpg" loading="lazy"><img src="legacy1x-mobile.jpg" loading="lazy">
+<p>2.x string attributes</p><img src="legacyString-desktop.jpg" loading="lazy">
+<p>Pro self-hosted, every option</p><img src="proSelfFull-desktop.jpg" loading="lazy"><img src="proSelfFull-mobile.jpg" loading="lazy">
+<p>Pro YouTube (the player's own loading state differs; HTML/CSS identical)</p><img src="proYoutube-desktop.jpg" loading="lazy">
+<p>Pro Vimeo</p><img src="proVimeo-desktop.jpg" loading="lazy"><img src="proVimeo-mobile.jpg" loading="lazy">
+<p>Empty block</p><img src="emptyBlock-desktop.jpg" loading="lazy">
+<p>Legacy rgba layer</p><img src="legacyRgbaLayer-desktop.jpg" loading="lazy">
+<p>Layers (Pro data)</p><img src="layersPro-desktop.jpg" loading="lazy"><img src="layersPro-editor.jpg" loading="lazy">
+<p>Shortcode</p><img src="shortcode-desktop.jpg" loading="lazy">
+</details>
+
+<h2>Important for the next release</h2>
+<div class="warn"><b>bpl-tools version:</b> 3.0.1 on wordpress.org was built with <code>bpl-tools</code> <code>4f63ee3</code> (2 Dec). The <code>bpl-tools</code> folder on this computer is now at <code>a82a330</code> (Release 2.0.2), and GitHub has a newer <code>30e4a07</code> (v2.1.0). A production build with the local bpl-tools produces a much smaller editor script (150 KB instead of 1.2 MB) and drops some editor styles, such as the colour palette tabs. So the editor's control panels would look different for reasons unrelated to these fixes. Check the editor UI with whichever bpl-tools version you release with. This test used 4f63ee3 so that only the fixes were measured.</div>
+
+<h2>State of the test site now</h2>
+<ul>
+<li>The <b>fixed version</b> is installed and active (version number still 3.0.1).</li>
+<li>Test pages remain: IDs 16, 19, 21, 25–34, 36, plus one draft scratch page, one <code>vbb</code> post and the uploaded test media.</li>
+</ul>
+</body></html>
