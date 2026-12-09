@@ -124,6 +124,11 @@
 											<Label>{__('OGG URL (optional)', 'video-background')}</Label>
 											<InlineMediaUpload value={getVideoUrl('desktop', 'ogg')} types={['video']} onChange={val => updateVideoSource('desktop', 'ogg', val)} placeholder={__('OGG URL', 'video-background')} />
 	</>}
+										{deviceT !== "desktop" && <p className='vbbDeviceSourceNote' style={{ marginTop: 0 }}>
+											{'tablet' === deviceT
+												? __('A separate tablet video is a Pro feature. Without one, tablets play the desktop video.', 'video-background')
+												: __('A separate mobile video is a Pro feature. Without one, phones play the tablet video, or the desktop video if there is no tablet video.', 'video-background')}
+										</p>}
 											
 									
 
@@ -174,7 +179,7 @@
 
 
 								<BlockControls>
-									<AlignmentToolbar value={verticalAlign} onChange={val => setAttributes({ verticalAlign: val })} describedBy={__('Vertical Alignment')} alignmentControls={[
+									<AlignmentToolbar value={verticalAlign} onChange={val => setAttributes({ verticalAlign: val })} label={__('Vertical alignment', 'video-background')} describedBy={__('Change vertical alignment', 'video-background')} alignmentControls={[
 										{ title: __('Content in top', 'video-background'), align: 'flex-start', icon: verticalTopIcon },
 										{ title: __('Content in center', 'video-background'), align: 'center', icon: verticalCenterIcon },
 										{ title: __('Content in bottom', 'video-background'), align: 'flex-end', icon: verticalBottomIcon }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Video Background Block 3.0.1 – fixes: before / after</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1300px;margin:24px auto;padding:0 16px;color:#1d2327}
+h1{font-size:24px}h2{font-size:18px;margin-top:36px;border-top:1px solid #ddd;padding-top:16px}
+img{max-width:100%;border:1px solid #ccc}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.chg{background:#fff3cd;color:#7a5b00}.same{background:#d1f2dc;color:#0a5c2a}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>Video Background Block – fixes, tested against old-user content</h1>
+<p>15 test pages built the way older plugin versions saved them (1.x, 2.x strings, Pro data, layers, nested sections, embeds, shortcode, plus the existing page 21), captured on desktop 1440, tablet 900, mobile 390 and in the editor, <b>before</b> and <b>after</b> the fixes. Left = before, right = after.</p>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Editor: block validity on all 15 pages</td><td>Identical — no “unexpected content”, no recovery prompts, dirty state unchanged</td></tr>
+<tr><td>Editor console</td><td>Two deprecation warnings gone (apiVersion 2, toolbar control); nothing new</td></tr>
+<tr><td>Frontend pages with no approved change (existing21, layersPro, legacy*, proSelfFull, emptyBlock, shortcode, …)</td><td>Computed styles identical; screenshots pixel-identical (YouTube/Vimeo players differ only in their own loading state)</td></tr>
+<tr><td>Intentional changes</td><td>#1 nested section style, #2 embeds/forms inside a section, #4 phones use tablet settings, #8 editor overlay matches frontend, #9 editor preview follows device</td></tr>
+</table>
+
+<h2>#1 Nested section keeps its own style <span class="tag chg">intended change</span></h2><img src="multiNested-desktop.png">
+<h2>#2 Embeds / forms inside a section are no longer stripped <span class="tag chg">intended change</span></h2><img src="kses-desktop.png">
+<h2>#4 Phones fall back to tablet settings (height, padding, video, poster) <span class="tag chg">intended change</span></h2><img src="tabletOnly-mobile.png"><img src="hostile-mobile.png">
+<h2>#4 Phones use the tablet YouTube / Vimeo URL <span class="tag chg">intended change</span></h2><img src="ytTablet-mobile.png"><img src="proVimeo-mobile.png">
+<h2>#8 Editor overlay matches the frontend <span class="tag chg">intended change</span></h2><img src="hostile-editor.png">
+<h2>#3 / #14 / #15 Editor: device note, toolbar fix, tooltip</h2><img src="editor-fixes.png">
+
+<h2>Old-user pages that must not change <span class="tag same">unchanged</span></h2>
+<p>existing21 (desktop + mobile)</p><img src="existing21-desktop.png"><img src="existing21-mobile.png">
+<p>Layers (Pro data)</p><img src="layersPro-desktop.png">
+<p>1.x block</p><img src="legacy1x-desktop.png">
+<p>2.x string attributes</p><img src="legacyString-desktop.png">
+<p>Pro self-hosted with all devices</p><img src="proSelfFull-desktop.png">
+<p>Empty block defaults</p><img src="emptyBlock-desktop.png">
+<p>Shortcode</p><img src="shortcode-desktop.png">
+</body></html>

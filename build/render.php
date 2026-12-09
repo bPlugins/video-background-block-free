@@ -141,10 +141,11 @@ $posterDesktop = $posterSources['desktop']['url'] ?? ( $poster['url'] ?? '' );
 $posterTablet = $posterSources['tablet']['url'] ?? '';
 $posterMobile = $posterSources['mobile']['url'] ?? '';
 
+// Each device falls back to the next larger one: mobile → tablet → desktop (same order as the poster rules below and view.js).
 $minHeightTablet = $minHeightTablet ?: $minHeight;
-$minHeightMobile = $minHeightMobile ?: $minHeight;
+$minHeightMobile = $minHeightMobile ?: $minHeightTablet;
 $resolvedPaddingTablet = vbb_resolve_space( $paddingTablet ?? [], $padding ?? [] );
-$resolvedPaddingMobile = vbb_resolve_space( $paddingMobile ?? [], $padding ?? [] );
+$resolvedPaddingMobile = vbb_resolve_space( $paddingMobile ?? [], $resolvedPaddingTablet );
 
 $posterBlur = ! empty( $posterOptions['blur'] ) ? (int) ( $posterOptions['blurAmount'] ?? 12 ) : 0;
 $posterDisplay = isset( $posterOptions['show'] ) && ! $posterOptions['show'] ? 'none' : 'block';
@@ -171,7 +172,7 @@ $audioOnClick = ! empty( $audioOnClick );
 // Sanitize values printed into the inline <style> and overlay style attribute.
 $minHeight = VBB\GetCSS::sanitizeLength( $minHeight, '700px' );
 $minHeightTablet = VBB\GetCSS::sanitizeLength( $minHeightTablet, $minHeight );
-$minHeightMobile = VBB\GetCSS::sanitizeLength( $minHeightMobile, $minHeight );
+$minHeightMobile = VBB\GetCSS::sanitizeLength( $minHeightMobile, $minHeightTablet );
 $videoFit = VBB\GetCSS::sanitizeKeyword( $videoFit, 'cover' );
 $overlayBlendMode = VBB\GetCSS::sanitizeKeyword( $overlayBlendMode, 'normal' );
 $verticalAlign = VBB\GetCSS::sanitizeKeyword( $verticalAlign, 'center' );
@@ -376,7 +377,12 @@ $ytNoCookie = ! empty( $ytNoCookie );
 	<div class='vbbVideoOverlay' style='<?php echo $overlayStyle; ?>'></div>
 
 	<div class='vbbVideoContent'>
-		<?php echo wp_kses_post( class_exists( 'VBB\Layers' ) ? VBB\Layers::prepareContent( $content ) : $content ); ?>
+		<?php
+		// $content is the rendered inner blocks. Their HTML was already filtered by WordPress when the post was saved
+		// (according to the author's unfiltered_html capability), so it is printed as-is, like core/group does.
+		// A second wp_kses_post() here removed the <style> of nested sections and embeds/forms (iframe, form, input, svg).
+		echo class_exists( 'VBB\Layers' ) ? VBB\Layers::prepareContent( $content ) : $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		?>
 	</div>
 </div>
 

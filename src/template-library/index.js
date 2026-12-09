@@ -1,7 +1,7 @@
 /**
  * Template Library: a header-toolbar button that opens the shared bpl-tools library modal
- * (same setup as B Slider's src/template-library/index.js). Imported for side effects by src/index.js,
- * so it ships in the block's editor script. Backend: includes/Templates/Templates.php.
+ * (same setup as B Slider's src/template-library/index.js). Built as its own webpack entry (build/template-library.js)
+ * and enqueued by VBBPlugin::enqueueTemplateLibrary() in index.php. Backend: includes/Templates/Templates.php.
  */
 import { subscribe } from '@wordpress/data';
 import domReady from '@wordpress/dom-ready';
@@ -52,6 +52,13 @@ const mountTemplateLibrary = () => {
 	const place = () => {
 		if (wrap.isConnected) return;
 
+		// The header toolbar is a WordPress "accessible toolbar": every focusable element in it must carry
+		// data-toolbar-item, otherwise WordPress logs a deprecation warning and turns off arrow-key navigation for
+		// the whole toolbar. WordPress checks only when elements are added, so the button is marked before insertion.
+		const button = wrap.querySelector('.bPlTemplatesButton');
+		if (!button) return;
+		button.setAttribute('data-toolbar-item', 'true');
+
 		for (const selector of TOOLBARS) {
 			const toolbar = document.querySelector(selector);
 			if (toolbar) {
@@ -62,6 +69,7 @@ const mountTemplateLibrary = () => {
 	};
 
 	new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
+	new MutationObserver(place).observe(wrap, { childList: true, subtree: true }); // the button is rendered while `wrap` is detached
 	subscribe(place);
 	place();
 };

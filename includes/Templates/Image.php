@@ -167,6 +167,8 @@ class Image {
 		if (
 			'bplugins.com' !== $host &&
 			'.bplugins.com' !== substr( $host, -13 ) &&
+			'bblockswp.com' !== $host && // template demo media (posters); videos are never imported, see the extension check below
+			'.bblockswp.com' !== substr( $host, -14 ) &&
 			$site_host !== $host &&
 			'video-background-new-features.local' !== $host
 		) {

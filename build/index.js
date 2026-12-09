@@ -61981,17 +61981,14 @@ const Edit = props => {
     endTime,
     playbackRate
   } = attributes;
-  const getDevice = () => {
-    if (typeof window === 'undefined') return 'desktop';
-    const width = window.innerWidth || document.documentElement.clientWidth;
-    if (width <= 767) return 'mobile';
-    if (width <= 1024) return 'tablet';
-    return 'desktop';
-  };
+
+  // The editor's preview device (Desktop / Tablet / Mobile), not the width of the admin window.
+  const previewDevice = ['tablet', 'mobile'].includes(device) ? device : 'desktop';
+
+  // Same fallback order as the site (view.js): mobile → tablet → desktop.
   const pickResponsiveUrl = (desktop, tablet, mobile) => {
-    const device = getDevice();
-    if (device === 'mobile' && mobile) return mobile;
-    if (device === 'tablet' && tablet) return tablet;
+    if (previewDevice === 'mobile' && mobile) return mobile;
+    if (previewDevice !== 'desktop' && tablet) return tablet;
     return desktop || '';
   };
   const shortcode = `[vbb id=${currentPostId}]`;
@@ -62386,8 +62383,8 @@ const Settings = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
             children: "Responsive Video URLs"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, {})]
-        }), sourceType === 'self' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-          children: deviceT === "desktop" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+        }), sourceType === 'self' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+          children: [deviceT === "desktop" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
               className: "vbb-field",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("label", {
@@ -62424,7 +62421,13 @@ const Settings = ({
               onChange: val => updateVideoSource('desktop', 'ogg', val),
               placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('OGG URL', 'video-background')
             })]
-          })
+          }), deviceT !== "desktop" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+            className: "vbbDeviceSourceNote",
+            style: {
+              marginTop: 0
+            },
+            children: 'tablet' === deviceT ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('A separate tablet video is a Pro feature. Without one, tablets play the desktop video.', 'video-background') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('A separate mobile video is a Pro feature. Without one, phones play the tablet video, or the desktop video if there is no tablet video.', 'video-background')
+          })]
         }), sourceType === 'youtube' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
           children: [deviceT === "desktop" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
             placeholder: "url...",
@@ -62515,7 +62518,8 @@ const Settings = ({
         onChange: val => setAttributes({
           verticalAlign: val
         }),
-        describedBy: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Vertical Alignment'),
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Vertical alignment', 'video-background'),
+        describedBy: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Change vertical alignment', 'video-background'),
         alignmentControls: [{
           title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Content in top', 'video-background'),
           align: 'flex-start',
@@ -62576,9 +62580,10 @@ const sanitizeSpace = space => space && 'object' === typeof space ? {
   ...space,
   ...Object.fromEntries(['vertical', 'horizontal', 'top', 'right', 'bottom', 'left'].map(k => [k, sanitizeLength(space[k], undefined)]))
 } : space;
+// Same fallbacks as GetCSS::getBackgroundCSS(): a missing or invalid colour becomes #000000b3 (the site shows that, so the editor must too).
 const sanitizeBg = bg => bg && 'object' === typeof bg ? {
   ...bg,
-  color: sanitizeColor(bg.color, undefined),
+  color: sanitizeColor(bg.color ?? '#000000b3', '#000000b3'),
   gradient: sanitizeColor(bg.gradient, undefined),
   overlayColor: sanitizeColor(bg.overlayColor, undefined),
   position: sanitizeValue(bg.position, undefined),
@@ -62625,7 +62630,7 @@ const Style = ({
   bgOverlay = sanitizeBg(bgOverlay);
   minHeight = sanitizeLength(minHeight, '700px');
   minHeightTablet = sanitizeLength(minHeightTablet, minHeight);
-  minHeightMobile = sanitizeLength(minHeightMobile, minHeight);
+  minHeightMobile = sanitizeLength(minHeightMobile, minHeightTablet || minHeight);
   padding = sanitizeSpace(padding);
   paddingTablet = sanitizeSpace(paddingTablet);
   paddingMobile = sanitizeSpace(paddingMobile);
@@ -62651,9 +62656,10 @@ const Style = ({
   };
   const resolveSpace = (space, fallback) => hasSpaceValue(space) ? space : fallback;
   const resolvedTabletPadding = resolveSpace(paddingTablet, padding);
-  const resolvedMobilePadding = resolveSpace(paddingMobile, padding);
+  // Mobile falls back to tablet, then desktop (same as render.php).
+  const resolvedMobilePadding = resolveSpace(paddingMobile, resolvedTabletPadding);
   const resolvedMinHeightTablet = minHeightTablet || minHeight;
-  const resolvedMinHeightMobile = minHeightMobile || minHeight;
+  const resolvedMinHeightMobile = minHeightMobile || resolvedMinHeightTablet;
   const posterBlur = posterOptions?.blur ? `${sanitizeLength(posterOptions?.blurAmount ?? 12, 12)}px` : '0px';
   const posterDisplay = posterOptions?.show === false ? 'none' : 'block';
   const posterColor = sanitizeColor(posterOptions?.dominantColor || '#000000', '#000000');
@@ -64377,7 +64383,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   cssColor: () => (/* binding */ cssColor),
 /* harmony export */   fontUrls: () => (/* binding */ fontUrls),
 /* harmony export */   isEffectName: () => (/* binding */ isEffectName),
-/* harmony export */   isPremiumActive: () => (/* binding */ isPremiumActive),
 /* harmony export */   num: () => (/* binding */ num),
 /* harmony export */   sanitizeHref: () => (/* binding */ sanitizeHref)
 /* harmony export */ });
@@ -64441,12 +64446,6 @@ const num = value => {
   if ('' === value || null === value || undefined === value) return undefined;
   const n = Number(value);
   return Number.isFinite(n) ? n : undefined;
-};
-
-/** The premium flag injected by index.php before the editor script. */
-const isPremiumActive = () => {
-  // eslint-disable-next-line no-undef
-  return 'undefined' !== typeof vbbpipecheck && Boolean(vbbpipecheck);
 };
 
 /***/ },
@@ -66403,7 +66402,7 @@ function castImmutable(value) {
 (module) {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"apiVersion":2,"name":"vbb/video-bg","title":"Video Background","description":"Use video as background in section.","category":"widgets","keywords":["video background","background","video"],"textdomain":"video-background","attributes":{"sourceType":{"type":"string","default":"self"},"ytNoCookie":{"type":"boolean","default":true},"videoSources":{"type":"object","default":{"desktop":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}},"tablet":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}},"mobile":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}}}},"posterSources":{"type":"object","default":{"desktop":{"id":null,"url":"","alt":"","title":""},"tablet":{"id":null,"url":"","alt":"","title":""},"mobile":{"id":null,"url":"","alt":"","title":""}}},"youtubeUrl":{"type":"string","default":""},"youtubeUrlTablet":{"type":"string","default":""},"youtubeUrlMobile":{"type":"string","default":""},"vimeoUrl":{"type":"string","default":""},"vimeoUrlTablet":{"type":"string","default":""},"vimeoUrlMobile":{"type":"string","default":""},"align":{"type":"string","default":"full"},"video":{"type":"object","default":{"id":null,"url":"","alt":"","title":""}},"poster":{"type":"object","default":{"id":null,"url":"","alt":"","title":""}},"verticalAlign":{"type":"string","default":"center"},"textAlign":{"type":"string","default":"center"},"bgOverlay":{"type":"object","default":{"color":"#000000b3"}},"overlayOpacity":{"type":"number","default":1},"overlayBlendMode":{"type":"string","default":"normal"},"overlayPattern":{"type":"string","default":"none"},"overlayPatternOpacity":{"type":"number","default":0.2},"overlayAnimate":{"type":"boolean","default":false},"overlayNoise":{"type":"boolean","default":false},"overlayVignette":{"type":"boolean","default":false},"posterOptions":{"type":"object","default":{"show":true,"blur":false,"blurAmount":12,"dominantColor":"#000000","dominantAuto":true}},"videoFit":{"type":"string","default":"cover"},"focusPoint":{"type":"object","default":{"x":50,"y":50}},"startTime":{"type":"number","default":0},"endTime":{"type":"number","default":0},"playbackRate":{"type":"number","default":1},"muted":{"type":"boolean","default":true},"volume":{"type":"number","default":1},"audioOnClick":{"type":"boolean","default":false},"minHeight":{"type":"string","default":"700px"},"minHeightTablet":{"type":"string","default":""},"minHeightMobile":{"type":"string","default":""},"padding":{"type":"object","default":{"vertical":"20px","horizontal":"30px"}},"paddingTablet":{"type":"object","default":{"vertical":"","horizontal":""}},"paddingMobile":{"type":"object","default":{"vertical":"","horizontal":""}}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{"preview":true}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"apiVersion":3,"name":"vbb/video-bg","version":"3.0.1","title":"Video Background","description":"Use video as background in section.","category":"widgets","keywords":["video background","background","video"],"textdomain":"video-background","attributes":{"sourceType":{"type":"string","default":"self"},"ytNoCookie":{"type":"boolean","default":true},"videoSources":{"type":"object","default":{"desktop":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}},"tablet":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}},"mobile":{"mp4":{"id":null,"url":"","alt":"","title":""},"webm":{"id":null,"url":"","alt":"","title":""},"ogg":{"id":null,"url":"","alt":"","title":""}}}},"posterSources":{"type":"object","default":{"desktop":{"id":null,"url":"","alt":"","title":""},"tablet":{"id":null,"url":"","alt":"","title":""},"mobile":{"id":null,"url":"","alt":"","title":""}}},"youtubeUrl":{"type":"string","default":""},"youtubeUrlTablet":{"type":"string","default":""},"youtubeUrlMobile":{"type":"string","default":""},"vimeoUrl":{"type":"string","default":""},"vimeoUrlTablet":{"type":"string","default":""},"vimeoUrlMobile":{"type":"string","default":""},"align":{"type":"string","default":"full"},"video":{"type":"object","default":{"id":null,"url":"","alt":"","title":""}},"poster":{"type":"object","default":{"id":null,"url":"","alt":"","title":""}},"verticalAlign":{"type":"string","default":"center"},"textAlign":{"type":"string","default":"center"},"bgOverlay":{"type":"object","default":{"color":"#000000b3"}},"overlayOpacity":{"type":"number","default":1},"overlayBlendMode":{"type":"string","default":"normal"},"overlayPattern":{"type":"string","default":"none"},"overlayPatternOpacity":{"type":"number","default":0.2},"overlayAnimate":{"type":"boolean","default":false},"overlayNoise":{"type":"boolean","default":false},"overlayVignette":{"type":"boolean","default":false},"posterOptions":{"type":"object","default":{"show":true,"blur":false,"blurAmount":12,"dominantColor":"#000000","dominantAuto":true}},"videoFit":{"type":"string","default":"cover"},"focusPoint":{"type":"object","default":{"x":50,"y":50}},"startTime":{"type":"number","default":0},"endTime":{"type":"number","default":0},"playbackRate":{"type":"number","default":1},"muted":{"type":"boolean","default":true},"volume":{"type":"number","default":1},"audioOnClick":{"type":"boolean","default":false},"minHeight":{"type":"string","default":"700px"},"minHeightTablet":{"type":"string","default":""},"minHeightMobile":{"type":"string","default":""},"padding":{"type":"object","default":{"vertical":"20px","horizontal":"30px"}},"paddingTablet":{"type":"object","default":{"vertical":"","horizontal":""}},"paddingMobile":{"type":"object","default":{"vertical":"","horizontal":""}}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{"preview":true}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }
 

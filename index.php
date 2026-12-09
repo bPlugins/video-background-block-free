@@ -116,6 +116,43 @@ if ( function_exists( 'bvbb_fs' ) ) {
 				add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
 			add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
 			add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
+
+				// "Delete data on uninstall" (dashboard → Settings). When a plugin is deleted, WordPress loads this file and
+				// fires uninstall_{basename}, so the cleanup listens to that action. No uninstall.php on purpose: WordPress
+				// would then skip the uninstall callback that the Freemius SDK registers for sites that opted in.
+				add_action( 'uninstall_' . plugin_basename( __FILE__ ), [ __CLASS__, 'onUninstall' ] );
+				add_action( 'admin_init', [ $this, 'registerUninstall' ] );
+			}
+
+			/**
+			 * WordPress fires the uninstall action only if the plugin has an uninstall callback. Register one when the admin
+			 * asked for data deletion and none exists yet; an existing callback (Freemius) is never replaced.
+			 */
+			public function registerUninstall() {
+				if ( ! get_option( 'vbbDeleteDataOnUninstall', false ) ) {
+					return;
+				}
+				$registered = (array) get_option( 'uninstall_plugins', [] );
+				if ( empty( $registered[ plugin_basename( __FILE__ ) ] ) ) {
+					register_uninstall_hook( __FILE__, [ __CLASS__, 'onUninstall' ] );
+				}
+			}
+
+			/** Removes only the plugin's own settings. Pages, posts, "Shortcodes" (vbb) posts and media are kept. */
+			public static function onUninstall() {
+				$sites = is_multisite() ? get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) : [ 0 ];
+				foreach ( $sites as $siteId ) {
+					if ( $siteId ) {
+						switch_to_blog( $siteId );
+					}
+					if ( get_option( 'vbbDeleteDataOnUninstall', false ) ) {
+						delete_option( 'vbbFavoritesTemplates' );
+						delete_option( 'vbbDeleteDataOnUninstall' );
+					}
+					if ( $siteId ) {
+						restore_current_blog();
+					}
+				}
 			}
 
 

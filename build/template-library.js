@@ -5540,8 +5540,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
 /**
  * Template Library: a header-toolbar button that opens the shared bpl-tools library modal
- * (same setup as B Slider's src/template-library/index.js). Imported for side effects by src/index.js,
- * so it ships in the block's editor script. Backend: includes/Templates/Templates.php.
+ * (same setup as B Slider's src/template-library/index.js). Built as its own webpack entry (build/template-library.js)
+ * and enqueued by VBBPlugin::enqueueTemplateLibrary() in index.php. Backend: includes/Templates/Templates.php.
  */
 
 
@@ -5579,6 +5579,13 @@ const mountTemplateLibrary = () => {
   whenAjaxReady(() => (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(wrap).render(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_TemplateLibrary__WEBPACK_IMPORTED_MODULE_4__["default"], {})));
   const place = () => {
     if (wrap.isConnected) return;
+
+    // The header toolbar is a WordPress "accessible toolbar": every focusable element in it must carry
+    // data-toolbar-item, otherwise WordPress logs a deprecation warning and turns off arrow-key navigation for
+    // the whole toolbar. WordPress checks only when elements are added, so the button is marked before insertion.
+    const button = wrap.querySelector('.bPlTemplatesButton');
+    if (!button) return;
+    button.setAttribute('data-toolbar-item', 'true');
     for (const selector of TOOLBARS) {
       const toolbar = document.querySelector(selector);
       if (toolbar) {
@@ -5591,6 +5598,10 @@ const mountTemplateLibrary = () => {
     childList: true,
     subtree: true
   });
+  new MutationObserver(place).observe(wrap, {
+    childList: true,
+    subtree: true
+  }); // the button is rendered while `wrap` is detached
   (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_0__.subscribe)(place);
   place();
 };

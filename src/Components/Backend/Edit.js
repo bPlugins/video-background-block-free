@@ -41,18 +41,13 @@ import ClipBoard from './ClipBoard';
 	
   
 
-		const getDevice = () => {
-			if (typeof window === 'undefined') return 'desktop';
-			const width = window.innerWidth || document.documentElement.clientWidth;
-			if (width <= 767) return 'mobile';
-			if (width <= 1024) return 'tablet';
-			return 'desktop';
-		};
+		// The editor's preview device (Desktop / Tablet / Mobile), not the width of the admin window.
+		const previewDevice = ['tablet', 'mobile'].includes(device) ? device : 'desktop';
 
+		// Same fallback order as the site (view.js): mobile → tablet → desktop.
 		const pickResponsiveUrl = (desktop, tablet, mobile) => {
-			const device = getDevice();
-			if (device === 'mobile' && mobile) return mobile;
-			if (device === 'tablet' && tablet) return tablet;
+			if (previewDevice === 'mobile' && mobile) return mobile;
+			if (previewDevice !== 'desktop' && tablet) return tablet;
 			return desktop || '';
 		};
 		const shortcode = `[vbb id=${currentPostId}]`;

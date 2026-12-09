@@ -9,6 +9,21 @@ const getDevice = () => {
   return "desktop";
 };
 
+// Fallback order for per-device values: mobile → tablet → desktop, tablet → desktop.
+const deviceChain = (device) =>
+  device === "mobile"
+    ? ["Mobile", "Tablet", "Desktop"]
+    : device === "tablet"
+      ? ["Tablet", "Desktop"]
+      : ["Desktop"];
+
+const pickForDevice = (dataset, prefix, device) => {
+  for (const d of deviceChain(device)) {
+    if (dataset[`${prefix}${d}`]) return dataset[`${prefix}${d}`];
+  }
+  return "";
+};
+
 const prefersReducedMotion = () => {
   return (
     window.matchMedia &&
@@ -57,16 +72,26 @@ const applyDominantColor = (block, posterUrl) => {
     if (color) block.style.setProperty("--vbb-poster-color", color);
     return;
   }
+  const setFallback = () => {
+    if (color) block.style.setProperty("--vbb-poster-color", color);
+  };
   const img = new Image();
   img.crossOrigin = "anonymous";
+  img.onerror = setFallback;
   img.onload = () => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     canvas.width = 16;
     canvas.height = 16;
-    ctx.drawImage(img, 0, 0, 16, 16);
-    const { data } = ctx.getImageData(0, 0, 16, 16);
+    let data;
+    try {
+      ctx.drawImage(img, 0, 0, 16, 16);
+      ({ data } = ctx.getImageData(0, 0, 16, 16));
+    } catch (e) {
+      setFallback();
+      return;
+    }
     let r = 0,
       g = 0,
       b = 0,
@@ -91,20 +116,16 @@ const applyResponsiveSources = (block) => {
     return;
   }
   const device = getDevice();
-  const posterUrl =
-    block.dataset[
-      `poster${device.charAt(0).toUpperCase() + device.slice(1)}`
-    ] ||
-    block.dataset.posterDesktop ||
-    "";
-  const posterLayer = block.querySelector(".vbbPosterLayer");
+  const posterUrl = pickForDevice(block.dataset, "poster", device);
+  // `:scope >` keeps a section to its own layers when another section is nested inside it.
+  const posterLayer = block.querySelector(":scope > .vbbPosterLayer");
 
   if (posterLayer && posterUrl) {
     posterLayer.style.backgroundImage = `url(${posterUrl})`;
   }
   applyDominantColor(block, posterUrl);
 
-  const video = block.querySelector("video.vbbVideoPlayer");
+  const video = block.querySelector(":scope > video.vbbVideoPlayer");
   if (video) {
     const rawPlaybackRate = parseFloat(block.dataset.playbackRate || "1");
     const playbackRate =
@@ -123,13 +144,11 @@ const applyResponsiveSources = (block) => {
     video.volume = Math.max(0, Math.min(1, volume));
 
     const sources = video.querySelectorAll("source[data-src-desktop]");
-    const deviceKey = `src${device.charAt(0).toUpperCase() + device.slice(1)}`;
     const lastDevice = video.dataset.vbbDevice || "";
     let didSourceChange = lastDevice !== device;
 
     sources.forEach((source) => {
-      const nextSrc =
-        source.dataset[deviceKey] || source.dataset.srcDesktop || "";
+      const nextSrc = pickForDevice(source.dataset, "src", device);
       const currentSrc = source.getAttribute("src") || "";
       if (nextSrc && nextSrc !== currentSrc) {
         source.src = nextSrc;
@@ -183,19 +202,15 @@ const applyResponsiveSources = (block) => {
     }
   }
 
-  const iframe = block.querySelector("iframe.vbbVideoEmbed");
+  const iframe = block.querySelector(":scope > iframe.vbbVideoEmbed");
   if (iframe) {
     const type = block.dataset.embedType;
     const noCookie = block.dataset.ytNoCookie === "1";
-    const url =
-      block.dataset[
-        `${type}Url${device.charAt(0).toUpperCase() + device.slice(1)}`
-      ] ||
-      block.dataset[`${type}UrlDesktop`] ||
-      "";
+    const url = pickForDevice(block.dataset, `${type}Url`, device);
     const embed =
       type === "youtube" ? getYouTubeEmbed(url, noCookie) : getVimeoEmbed(url);
-    if (embed) iframe.src = embed;
+    // Only when the URL really changes: assigning src (even the same URL) reloads the embed and restarts the video.
+    if (embed && iframe.getAttribute("src") !== embed) iframe.src = embed;
   }
 };
 
@@ -210,7 +225,7 @@ const initVideoBackgrounds = () => {
         if (entry.isIntersecting) {
           applyResponsiveSources(block);
 
-          const video = block.querySelector("video.vbbVideoPlayer");
+          const video = block.querySelector(":scope > video.vbbVideoPlayer");
 
           if (video && !prefersReducedMotion()) {
             const isMuted =
@@ -235,7 +250,7 @@ const initVideoBackgrounds = () => {
             }
           }
         } else {
-          const video = block.querySelector("video.vbbVideoPlayer");
+          const video = block.querySelector(":scope > video.vbbVideoPlayer");
           if (video) video.pause();
         }
       });

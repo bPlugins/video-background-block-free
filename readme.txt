@@ -3,11 +3,11 @@ Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://gum.co/wpdonate/
 Tags: video background, background video, video, block, gutenberg
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.0.1
 Requires PHP: 7.4
-License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Add self-hosted, YouTube, or Vimeo video backgrounds with customizable overlays and responsive controls.
 
@@ -26,11 +26,10 @@ Whether you're creating a business website, portfolio, agency site, product land
 The free version includes everything you need to get started with video backgrounds.
 
 - **Universal Shortcodes** – Use video backgrounds with Gutenberg and other popular page builders.
-- **Background Video** – Display a video as the background of any section.
+- **Background Video** – Display a self-hosted MP4 video (with optional WebM and OGG versions) as the background of any section.
 - **Fallback Image** – Show an image when the video cannot be loaded.
-- **Overlay Color** – Add a color overlay to improve text readability.
-- **Custom Height** – Set the section height to fit your design.
-- **Padding Controls** – Adjust the spacing around your content.
+- **Readable by Default** – Every section gets a dark overlay, a 700px minimum height and comfortable padding out of the box.
+- **Content Alignment** – Align the content to the top, center or bottom, and left, center or right.
 - **Template Library** – Import ready-made video background sections with one click (free templates included).
 - **Layer Entry Animations** – Animate any block inside the section with basic entry effects and "Start after" delay presets.
 - **Loop Animations** – Add Pulse or Bounce loops with Slow, Normal, or Fast speed.
@@ -44,7 +43,6 @@ The free version includes everything you need to get started with video backgrou
 
 [Upgrade to pro](https://bplugins.com/products/video-background-block/pricing/) to unlock more customization and advanced video background controls.
 
-- **Self-hosted Video Support** – Use MP4, WebM, and OGG videos.
 - **YouTube Background Videos** – Display YouTube videos as section backgrounds.
 - **Vimeo Background Videos** – Add Vimeo videos with background playback.
 - **Responsive Video Sources** – Use different videos for desktop, tablet, and mobile devices.

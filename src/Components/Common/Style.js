@@ -8,7 +8,8 @@ const sanitizeLength = (v, d) => { const s = sanitizeValue(v, d); return isEmpty
 const sanitizeKeyword = (v, d) => isEmpty(v) || ('string' === typeof v && /^[a-z-]+$/i.test(v)) ? v : d;
 const sanitizeUrl = v => isEmpty(v) || ('string' === typeof v && !/[\s()'"\\<>{}]/.test(v) && (!/^[a-z][a-z0-9+.-]*:/i.test(v) || /^https?:/i.test(v))) ? v : '';
 const sanitizeSpace = space => space && 'object' === typeof space ? { ...space, ...Object.fromEntries(['vertical', 'horizontal', 'top', 'right', 'bottom', 'left'].map(k => [k, sanitizeLength(space[k], undefined)])) } : space;
-const sanitizeBg = bg => bg && 'object' === typeof bg ? { ...bg, color: sanitizeColor(bg.color, undefined), gradient: sanitizeColor(bg.gradient, undefined), overlayColor: sanitizeColor(bg.overlayColor, undefined), position: sanitizeValue(bg.position, undefined), size: sanitizeValue(bg.size, undefined), repeat: sanitizeValue(bg.repeat, undefined), attachment: sanitizeValue(bg.attachment, undefined) } : bg;
+// Same fallbacks as GetCSS::getBackgroundCSS(): a missing or invalid colour becomes #000000b3 (the site shows that, so the editor must too).
+const sanitizeBg = bg => bg && 'object' === typeof bg ? { ...bg, color: sanitizeColor(bg.color ?? '#000000b3', '#000000b3'), gradient: sanitizeColor(bg.gradient, undefined), overlayColor: sanitizeColor(bg.overlayColor, undefined), position: sanitizeValue(bg.position, undefined), size: sanitizeValue(bg.size, undefined), repeat: sanitizeValue(bg.repeat, undefined), attachment: sanitizeValue(bg.attachment, undefined) } : bg;
 
 const Style = ({ attributes, id }) => {
 	let {
@@ -44,7 +45,7 @@ const Style = ({ attributes, id }) => {
 	bgOverlay = sanitizeBg(bgOverlay);
 	minHeight = sanitizeLength(minHeight, '700px');
 	minHeightTablet = sanitizeLength(minHeightTablet, minHeight);
-	minHeightMobile = sanitizeLength(minHeightMobile, minHeight);
+	minHeightMobile = sanitizeLength(minHeightMobile, minHeightTablet || minHeight);
 	padding = sanitizeSpace(padding);
 	paddingTablet = sanitizeSpace(paddingTablet);
 	paddingMobile = sanitizeSpace(paddingMobile);
@@ -66,9 +67,10 @@ const Style = ({ attributes, id }) => {
 
 	const resolveSpace = (space, fallback) => (hasSpaceValue(space) ? space : fallback);
 	const resolvedTabletPadding = resolveSpace(paddingTablet, padding);
-	const resolvedMobilePadding = resolveSpace(paddingMobile, padding);
+	// Mobile falls back to tablet, then desktop (same as render.php).
+	const resolvedMobilePadding = resolveSpace(paddingMobile, resolvedTabletPadding);
 	const resolvedMinHeightTablet = minHeightTablet || minHeight;
-	const resolvedMinHeightMobile = minHeightMobile || minHeight;
+	const resolvedMinHeightMobile = minHeightMobile || resolvedMinHeightTablet;
 
 	const posterBlur = posterOptions?.blur ? `${sanitizeLength(posterOptions?.blurAmount ?? 12, 12)}px` : '0px';
 	const posterDisplay = posterOptions?.show === false ? 'none' : 'block';

@@ -70,8 +70,3 @@ export const num = value => {
 	return Number.isFinite(n) ? n : undefined;
 };
 
-/** The premium flag injected by index.php before the editor script. */
-export const isPremiumActive = () => {
-	// eslint-disable-next-line no-undef
-	return 'undefined' !== typeof vbbpipecheck && Boolean(vbbpipecheck);
-};
