@@ -11,7 +11,10 @@ These rules exist to protect existing users. When a rule conflicts with a featur
    `Layers::prepareContent()`.
 4. **Never gate rendering by plan.** Free must render everything Pro saves.
 5. **Never rename public classes**, `data-*` attributes, custom properties, the block name `vbb/video-bg`, the CPT `vbb`, the shortcode `[vbb]`,
-   AJAX action names, options (`vbbFavoritesTemplates`, `vbbDeleteDataOnUninstall`) or the global helper functions in `render.php`.
+   AJAX action names, options (`vbbFavoritesTemplates`, `vbbDeleteDataOnUninstall`, `vbbOptions` with its `template_consent` key)
+   or the global helper functions in `render.php`. If the WP.org prefix review (checklist STD-8) moves those helpers into a class,
+   keep the old function names working. `render.php` runs once per section, so its helpers need either the
+   `function_exists` guard or a file that loads only once.
 6. **Never edit `build/` by hand.** Edit `src/`, run `npm run build` (needs `../bpl-tools`), commit both.
 7. **Keep breakpoints 1024 / 767** and the existing per-device fallbacks.
 

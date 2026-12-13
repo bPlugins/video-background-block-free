@@ -1,5 +1,9 @@
 # Editor — All Options (Free, verified in the block editor)
 
+> **Updated state (2026-12-12):** Tablet/Mobile preview now shows a device note in Video Sources, the vertical toolbar is
+> named "Vertical alignment", the canvas follows the device preview, `apiVersion 3` (no API-version warning), and the
+> Shortcodes editor locks the section's inner blocks. Current labels per panel: [CURRENT-STATE.md §5](CURRENT-STATE.md#5-editor-ui-now-captured).
+
 Tested in WP 7.2 with Playwright: inserted the block, opened every panel, switched device previews, typed values, used the toolbars,
 saved, reloaded and checked validity. Screenshots: `screenshots/editor-*.png`.
 

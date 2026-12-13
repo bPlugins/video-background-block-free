@@ -1,30 +1,34 @@
 # Known Issues
 
-Status on 2026-12-09, v3.0.1. "Verified" = reproduced in WordPress; "Source" = from reading the code only.
+Found on 2026-12-09 at `2ceea8e` (v3.0.1). "Verified" = reproduced in WordPress; "Source" = from reading the code only.
 Every fix must keep existing pages looking the same unless the change is deliberately opt-in — read the **Compat** note on each item.
 
-| # | Severity | Area | Status |
+**Status updated 2026-12-12.** Fixes went in with `7eaf246` ("15 issue fix", report `screenshots/fixes/index.html`,
+live re-test `screenshots/tastewp-test/index.html`). The detail sections below still describe the **original** problem.
+For the WP.org release review (26 fails, plan for 3.0.2), see [WPORG-RELEASE-CHECKLIST.md](WPORG-RELEASE-CHECKLIST.md).
+
+| # | Severity | Area | Status (2026-12-12) |
 |---|----------|------|--------|
-| 1 | High | Nested sections lose their own styles | Verified |
-| 2 | High | `wp_kses_post` strips iframes/forms/style inside sections | Verified |
-| 3 | Medium | Tablet/mobile video sources cannot be edited in Free | Verified |
-| 4 | Medium | Mobile skips tablet fallbacks (sources, embeds, height, padding, JS poster) | Verified |
-| 5 | Medium | Iframe embeds reload every time they re-enter the viewport / on resize | Source |
-| 6 | Medium | Dominant-colour detection can throw on cross-origin posters | Source |
-| 7 | Medium | Deactivating the plugin likely invalidates layered core blocks | Source |
-| 8 | Low | Editor overlay fallback differs from the site | Verified |
-| 9 | Low | YouTube/Vimeo preview in the editor follows the admin window width | Source |
-| 10 | Low | Asset versions use the WordPress version | Verified |
-| 11 | Low | `vbbDeleteDataOnUninstall` is never used | Verified |
-| 12 | Low | Template library offline fallback files are missing | Verified |
-| 13 | Low | Imported template media from bblockswp.com stay hot-linked | Verified |
-| 14 | Low | Editor deprecation warnings | Verified |
-| 15 | Low | Duplicate "Align text" accessible names | Verified |
-| 16 | Low | `core/buttons` showed no inspector panels | Verified once, not investigated |
-| 17 | Low | Unstable section ids `vbbVideoBG-N` | Verified |
-| 18 | Low | Dead code | Source |
-| 19 | Low | Docs and metadata mismatches | Verified |
-| 20 | Low | Build/release script problems | Verified |
+| 1 | High | Nested sections lose their own styles | Fixed `7eaf246` |
+| 2 | High | `wp_kses_post` strips iframes/forms/style inside sections | Fixed `7eaf246` |
+| 3 | Medium | Tablet/mobile video sources cannot be edited in Free | Fixed `7eaf246` (device note) |
+| 4 | Medium | Mobile skips tablet fallbacks (sources, embeds, height, padding, JS poster) | Fixed `7eaf246` (mobile → tablet → desktop) |
+| 5 | Medium | Iframe embeds reload every time they re-enter the viewport / on resize | Fixed `7eaf246` |
+| 6 | Medium | Dominant-colour detection can throw on cross-origin posters | Fixed `7eaf246` |
+| 7 | Medium | Deactivating the plugin likely invalidates layered core blocks | Won't fix (inherent; changing it invalidates saved content) |
+| 8 | Low | Editor overlay fallback differs from the site | Fixed `7eaf246` |
+| 9 | Low | YouTube/Vimeo preview in the editor follows the admin window width | Fixed `7eaf246` (follows device preview) |
+| 10 | Low | Asset versions use the WordPress version | Partly fixed: `block.json` `version` added; `VBB_VERSION`/freemius-lite `time()` remain (checklist ADM-2) |
+| 11 | Low | `vbbDeleteDataOnUninstall` is never used | Fixed `7eaf246` (uninstall hook when the toggle is on) |
+| 12 | Low | Template library offline fallback files are missing | Open: needs the data files from bPlugins |
+| 13 | Low | Imported template media from bblockswp.com stay hot-linked | Fixed `7eaf246` (posters copied; videos stay remote by decision) |
+| 14 | Low | Editor deprecation warnings | Fixed `7eaf246` (`apiVersion 3`, `data-toolbar-item`; InnerBlocks `template` kept for WP < 7.2) |
+| 15 | Low | Duplicate "Align text" accessible names | Fixed `7eaf246` ("Vertical alignment") |
+| 16 | Low | `core/buttons` showed no inspector panels | Not a bug (WordPress behaviour) |
+| 17 | Low | Unstable section ids `vbbVideoBG-N` | Won't fix (would break custom CSS on `#vbbVideoBG-N`) |
+| 18 | Low | Dead code | Partly fixed: `isPremiumActive` removed; string branches and `--vbb-overlay-noise` kept (harmless) |
+| 19 | Low | Docs and metadata mismatches | Partly fixed: license, Tested up to; text domain and Free/Pro lists still open (checklist STD-4, RDM-1) |
+| 20 | Low | Build/release script problems | Fixed `7eaf246` (zip paths, gulp deps, version) |
 
 ---
 

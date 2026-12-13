@@ -1,5 +1,9 @@
 # Testing Report — 2026-12-09
 
+> Later test rounds: `screenshots/fixes/` (15 fixes), `screenshots/tastewp-test/` (live upgrade from wp.org 3.0.1),
+> `screenshots/template-consent/` (Template Library consent), and the reusable kit + baseline of 2026-12-12:
+> [testing/regression/](testing/regression/README.md), [CURRENT-STATE.md](CURRENT-STATE.md).
+
 ## Environment
 - Local site `http://plugins.local`: WordPress 7.2, PHP 8.2.29, Twenty Twenty-Five 1.5, `WP_DEBUG` off. Only Video Background Block 3.0.1 active.
 - Plugin as committed at `2ceea8e` (branch `development`), `build/` not rebuilt. `../bpl-tools` at `a82a330`.

@@ -1,5 +1,10 @@
 # Old-User Baseline (the frozen contract)
 
+> **Updated state:** this file describes v3.0.1 at `2ceea8e`. Since then `7eaf246` and `d79f865` changed a few approved
+> items (inner content no longer `wp_kses_post`'d, mobile → tablet → desktop fallback, nested section styles, poster colour
+> fallback, uninstall, Template Library consent, new `vbbOptions`). Read [CURRENT-STATE.md](CURRENT-STATE.md) first; rows
+> marked there as changed override this file.
+
 This file records **what existing users have today** (v3.0.1), verified on the live site. Treat every item here as a public API:
 themes, custom CSS, child themes, caching layers and saved posts depend on it. Changing any of it is a breaking change unless it
 is done in a backward-compatible way (see [BACKWARD-COMPATIBILITY.md](BACKWARD-COMPATIBILITY.md)).
