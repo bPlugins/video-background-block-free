@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
-// The free header (bpl-tools Header without the Pro-edition switch); the same markup as Header without isPremium
+// The free header (bpl-tools Header without the Pro-edition switch); the same markup as the free edition of Header
 import Header from '../../../../bpl-tools/Admin/Header/Free';
 
 const navigation = [

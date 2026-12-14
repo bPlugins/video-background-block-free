@@ -228,79 +228,79 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 
 == Screenshots ==
 
-1. Block settings panel — overview
-2. Block settings panel — advanced options
+1. Block settings panel (Pro controls shown)
+2. Playback and poster settings (Pro)
 3. Default video background view
 4. Pattern overlay in action (Pro)
 5. Blend mode overlay example (Pro)
 6. Animated overlay effect (Pro)
 7. Cinematic vignette effect (Pro)
 8. Playback speed set to 2x (Pro)
-9. Mobile App Launch
+9. Mobile App Launch (Pro)
 10. Wearable Health Tracker
-11. Showroom Performance GT Collection
+11. Showroom Performance GT Collection (Pro)
 12. Electric Vehicle Charging
 13. Motorcycle Tours Custom Bikes
 14. General Contractor Builders
-15. Global Company Introduction
+15. Global Company Introduction (Pro)
 16. Executive Leadership Culture
-17. Product Launch Countdown
+17. Product Launch Countdown (Pro)
 18. Grand Opening Celebration
-19. General Contractor Builders 2
-20. Manufacturing Metal Fabrication
+19. General Contractor Builders 2 (Pro)
+20. Manufacturing Metal Fabrication (Pro)
 21. Studio Brand Type Design
 22. Fine Artist Painter
-23. Keynote Speaker Coach
-24. Full Service Studio
-25. Performance Marketing
+23. Keynote Speaker Coach (Pro)
+24. Full Service Studio (Pro)
+25. Performance Marketing (Pro)
 26. Seasonal Online Sale
 27. Fine Jewelry Collection
-28. Luxury Watch Product Launch
-29. Online Courses Learn Without Limits
-30. University Admissions
-31. Kids STEM Coding Camp
-32. Podcast Show New Episodes
+28. Luxury Watch Product Launch (Pro)
+29. Online Courses Learn Without Limits (Pro)
+30. University Admissions (Pro)
+31. Kids STEM Coding Camp (Pro)
+32. Podcast Show New Episodes (Pro)
 33. Film Production Company
-34. eSports Gaming Community
-35. Business Leadership Summit
+34. eSports Gaming Community (Pro)
+35. Business Leadership Summit (Pro)
 36. Music Festival Line-Up
 37. Lifestyle New Season Collection
 38. Runway Collection Launch
 39. Clean Beauty Skincare Brand
-40. Wealth Investment Management
-41. Crypto Exchange Fintech App
-42. Accounting Tax Advisory
-43. Gym Strength and Conditioning Club
+40. Wealth Investment Management (Pro)
+41. Crypto Exchange Fintech App (Pro)
+42. Accounting Tax Advisory (Pro)
+43. Gym Strength and Conditioning Club (Pro)
 44. Yoga Meditation Studio
-45. Boxing Combat Club
-46. Day Spa Skin Clinic
-47. Family Medical Clinic
+45. Boxing Combat Club (Pro)
+46. Day Spa Skin Clinic (Pro)
+47. Family Medical Clinic (Pro)
 48. Medical Research Laboratory
-49. Specialist Hospital Imaging
+49. Specialist Hospital Imaging (Pro)
 50. Boutique Hotel Suites
-51. Beach Resort Spa
-52. Renewable Solar Energy
+51. Beach Resort Spa (Pro)
+52. Renewable Solar Energy (Pro)
 53. Forest Conservation Trust
 54. Ocean Reef Protection
-55. Mental Health Charity
-56. Community Food Bank Donation
+55. Mental Health Charity (Pro)
+56. Community Food Bank Donation (Pro)
 57. Portrait Fashion Studio
-58. Wedding Brand Film
-59. Luxury Property Showcase
-60. Luxury Villa Listing
-61. Design Planning Studio
+58. Wedding Brand Film (Pro)
+59. Luxury Property Showcase (Pro)
+60. Luxury Villa Listing (Pro)
+61. Design Planning Studio (Pro)
 62. Elegant Fine Dining
-63. Specialty Coffee House
+63. Specialty Coffee House (Pro)
 64. Artisan Bakery Patisserie
 65. Wine Bar Tasting Room
 66. SaaS AI Analytics Platform
-67. Cloud Platform Showcase
-68. Cybersecurity Solutions
+67. Cloud Platform Showcase (Pro)
+68. Cybersecurity Solutions (Pro)
 69. Idea to Launch Studio
 70. Discover the Mediterranean
 71. Deep Tech Innovation Lab
 72. Tropical Island Escape
-73. Adventure Trekking Tours
+73. Adventure Trekking Tours (Pro)
 74. Luxury Wedding Planning
 
 == Changelog ==
@@ -329,8 +329,8 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 * Security: Fixed a stored XSS issue in prefilled page content and improved sanitization of block style attributes.
 
 = 2.0.3 - 5 September 2026 =
-* New: Audio support to add background music to videos
-* New: Display conditions to control where the video background appears
+* New (Pro): Audio support to add background music to videos
+* New (Pro): Display conditions to control where the video background appears
 
 = 2.0.2 – 9 July 2026 =
 * Improved: Separated Free and Pro codebases for better performance and maintainability.

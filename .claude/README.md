@@ -87,6 +87,9 @@ Statements in the topic docs that are no longer true (checked 2026-12-12):
 | Render helpers `vbb_*` in `render.php`, `extract()` (PHP-ARCHITECTURE) | `includes/Render.php` (`VBB\Render`), explicit attribute reads, `esc_url` on URLs | uncommitted 2026-12-14 |
 | Dashboard fetches product data (TEMPLATES-AND-ADMIN) | Bundled `src/admin/utils/product-20161.json`; Deal page and Our Plugins removed | uncommitted 2026-12-14 |
 | Development build committed (BUILD-AND-DEPENDENCIES) | Production build; `cssnano.config.js` keeps gradients as written (old pages' computed CSS) | uncommitted 2026-12-14 |
+| `VBB_*` constants, `VBB\` namespace, `VBB_Admin_Menu`, `vbb_template*` / `vbbSaveUninstallOption` AJAX, `vbb-*` handles, `vbbtemplatenonce` (all docs) | Full prefix: see CURRENT-STATE §3.1. Stored names unchanged | 8-fix round 2026-12-14 |
+| Shortcodes editor locked inside the section (CURRENT-STATE §5.4, TRL-5) | Unlocked inside the section, root still locked | 8-fix round 2026-12-14 |
+| All of animate.css global in `view.css`; bpl-tools utilities and core overrides global in `index.css` (STD-7) | `build-tools/scope-global-css-plugin.js`: 17 effects, `vbb-*` keyframes, scoped with `:where()` (same specificity) | 8-fix round 2026-12-14 |
 | Build with any bpl-tools (BUILD-AND-DEPENDENCIES) | Needs bpl-tools ≥ v2.0.0 (`consent` prop). wp.org 3.0.1 was built with `4f63ee3`; local is v2.3.1 `5e007c5` | — |
 
 Known outside-of-code facts:

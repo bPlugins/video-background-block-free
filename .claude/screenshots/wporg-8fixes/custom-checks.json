@@ -1,0 +1,254 @@
+{
+ "trl5": {
+  "rootBlocks": [
+   "vbb/video-bg"
+  ],
+  "rootTemplateLock": "all",
+  "sectionTemplateLock": false,
+  "canInsertAtRoot": false,
+  "canRemoveSection": false,
+  "canMoveSection": false,
+  "canInsert": {
+   "core/paragraph": true,
+   "core/image": true,
+   "core/group": true,
+   "core/heading": true,
+   "core/buttons": true
+  },
+  "innerBefore": [
+   "core/heading",
+   "core/paragraph",
+   "core/buttons"
+  ],
+  "canRemoveDefaultHeading": true,
+  "innerAfter": [
+   "core/heading",
+   "core/paragraph",
+   "core/buttons",
+   "core/paragraph",
+   "core/image",
+   "core/group"
+  ],
+  "allValid": true,
+  "serializedHasParagraph": true,
+  "console": [
+   "warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. JSHandle@node",
+   "warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."
+  ]
+ },
+ "pageEditor": {
+  "sectionTemplateLock": false,
+  "canInsertParagraph": true,
+  "canRemoveSection": true,
+  "tlGlobal": {
+   "hasNonce": true,
+   "consent": {
+    "granted": true,
+    "canGrant": true
+   }
+  },
+  "oldNonceGlobal": "undefined",
+  "oldTlGlobal": "undefined",
+  "templatesButton": true,
+  "console": [
+   "warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. JSHandle@node",
+   "warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."
+  ]
+ },
+ "templateLibrary": {
+  "main": {
+   "status": 200,
+   "success": true,
+   "keys": [
+    "plugin",
+    "type",
+    "patterns-category"
+   ]
+  },
+  "templates": {
+   "status": 200,
+   "success": true,
+   "count": 50,
+   "pro": 28,
+   "free": 22,
+   "proWithContent": 0,
+   "freeWithContent": 22
+  },
+  "counts": {
+   "status": 200,
+   "success": true,
+   "total": null
+  },
+  "favorites": {
+   "status": 200,
+   "success": true,
+   "data": {
+    "patterns": [],
+    "pages": []
+   }
+  },
+  "import": {
+   "status": 200,
+   "success": true,
+   "title": "Event & Wedding – Luxury Wedding Planning",
+   "hasSection": true,
+   "length": 6540,
+   "mediaUrls": 2
+  },
+  "oldActionName": {
+   "status": 400,
+   "text": "0"
+  },
+  "badNonce": {
+   "status": 200,
+   "success": false,
+   "data": "Invalid Request"
+  }
+ },
+ "libraryUi": {
+  "modal": true,
+  "cards": 9,
+  "connectScreen": false,
+  "getPro": 0,
+  "animationName": "vbb-slideUp",
+  "console": [
+   "warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. See: https://developer.wordpress.org/block-editor/components/t"
+  ]
+ },
+ "dashboard": {
+  "gfFound": 1,
+  "gfInitial": false,
+  "gfAfterClick": true,
+  "gfAfterReload": true,
+  "gfRestored": false,
+  "uninstallInitial": false,
+  "uninstallSet": {
+   "status": 200,
+   "success": true
+  },
+  "uninstallAfter": true,
+  "uninstallRestored": false,
+  "oldActionName": {
+   "status": 400,
+   "text": "0"
+  },
+  "console": [
+   "error: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ]
+ },
+ "copyShortcode": {
+  "found": 1,
+  "tooltip": "Copied Successfully!",
+  "onclick": "videoBackgroundBlockCopyShortcode('698')",
+  "console": []
+ },
+ "animations": {
+  "layersFree": [
+   {
+    "cls": "vbb-layer vbb-layer-typo",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer animate__animated vbb-loop animate__bounce",
+    "anim": "vbb-bounce",
+    "dur": "1.2s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-hover--fade vbb-click",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-click",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-still-desktop vbb-hide-tablet vbb-hide-mobile animate__animated animate__zoo",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-fit-content vbb-pos-abs",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   }
+  ],
+  "layersFreeConsole": [],
+  "layersPro": [
+   {
+    "cls": "vbb-layer vbb-words vbb-layer-typo",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-count vbb-count-ring",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer animate__animated vbb-loop animate__vbbFloat",
+    "anim": "vbbFloat",
+    "dur": "2s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-fit-content vbb-hover--scale vbb-hover--has-color vbb-hover--has-bg vbb-hove",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer animate__animated vbb-loop animate__pulse",
+    "anim": "vbb-pulse",
+    "dur": "3s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-pos-abs vbb-hide-desktop",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   },
+   {
+    "cls": "vbb-layer vbb-hover--lift",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   }
+  ],
+  "layersProConsole": [],
+  "legacyRgbaLayer": [
+   {
+    "cls": "vbb-layer vbb-hover--has-color vbb-hover--has-bg vbb-hover--colour",
+    "anim": "none",
+    "dur": "0s",
+    "opacity": "1",
+    "visibility": "visible"
+   }
+  ],
+  "legacyRgbaLayerConsole": []
+ }
+}

@@ -30,7 +30,7 @@
 					{/* No "Our Plugins" page: old #/our-plugins links go to Welcome through the * route */}
 
 					{/* "Load Google Fonts" card, above the "Delete plugin data on uninstall" Danger Zone */}
-					<Route path='settings' element={<Settings {...props} ajaxAction='vbbSaveUninstallOption'>
+					<Route path='settings' element={<Settings {...props} ajaxAction='video_background_block_save_uninstall_option'>
 						<GoogleFontsSetting {...props} />
 					</Settings>} />
 

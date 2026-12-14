@@ -11,6 +11,13 @@ Our re-check confirms every blocking fail. Where it adds or corrects something, 
 > **The one rule still applies:** a fix must not change what existing users' saved pages look like or do.
 > Each item has an **Old users** note. Items marked ⚠ conflict with that rule as the report words them; they need a decision first.
 
+## Second checklist run (main `e94f39f`, 2026-12-14): 8 fails, all fixed
+
+The re-run of the same report found 53 pass, 8 fail (LIC-3, TRL-4, TRL-5, TRL-6, STD-7, STD-8, LIB-4, RDM-1), 15 verify, 2 N/A.
+All 8 are fixed with old-user output unchanged; what changed, how it was tested and the evidence are in
+[screenshots/wporg-8fixes/README.md](screenshots/wporg-8fixes/README.md). Still open from that run: the "Verify by hand" items
+(TRL-1, REM-1, REM-3 owner decisions; PROC-5 Pro; RDM-4/RDM-5 SVN release steps) and the "Outside the checklist" notes.
+
 ## Status after the fix round of 2026-12-14 (uncommitted, on top of `cc5e7ce`)
 
 Report: [screenshots/wporg-fixes/index.html](screenshots/wporg-fixes/index.html). Old-user regression: same as the baseline

@@ -4,6 +4,7 @@ const TerserPlugin = require('terser-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
 const StripUnusedCssRulesPlugin = require('./build-tools/strip-unused-css-rules-plugin');
+const ScopeGlobalCssPlugin = require('./build-tools/scope-global-css-plugin');
 
 // The *-rtl.css files are kept on purpose: WordPress loads view-rtl.css / index-rtl.css on right-to-left sites.
 const plugins = defaultConfig.plugins;
@@ -60,6 +61,9 @@ module.exports = {
 		}),
 		// Drop CSS rules for classes this plugin never renders (`.labelPro`, `.planBadge.isPro`, `.linkButton`)
 		new StripUnusedCssRulesPlugin(),
+		// Prefix or scope the global CSS names: animate.css keyframes and classes (view.css), the bpl-tools utility classes
+		// and core editor overrides (index.css), @keyframes slideUp (template-library.css)
+		new ScopeGlobalCssPlugin(),
 		// The block never renders the bpl-tools Ace code editor: build it as an empty component (keeps Ace and its remote URL strings out of build/)
 		new webpack.NormalModuleReplacementPlugin(
 			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor\.js$/,

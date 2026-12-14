@@ -1,6 +1,6 @@
 /**
  * Which blocks inside a Video Background section can carry layer settings.
- * Mirrors VBB\Layers::INCAPABLE_BLOCKS in includes/Layers.php — keep the two lists in sync.
+ * Mirrors VideoBackgroundBlock\Layers::INCAPABLE_BLOCKS in includes/Layers.php — keep the two lists in sync.
  */
 
 /** The section block itself, and blocks that save no root element for extraProps to decorate. */

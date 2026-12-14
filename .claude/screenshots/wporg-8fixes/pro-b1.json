@@ -1,0 +1,64 @@
+{
+ "label": "b1",
+ "action": "activate:video-background-block/index.php",
+ "steps": [],
+ "linkFound": 1,
+ "afterUrl": "http://plugins.local/wp-admin/plugins.php?plugin_status=all&paged=1&s",
+ "afterPage": {
+  "fatal": false,
+  "phpWarning": false,
+  "notices": [
+   "Video Background Block Dismiss W00t! Premium plugin version was successfully activated.",
+   "Plugin activated. Dismiss this notice.",
+   "This plugin cannot be activated because required plugins are missing or inactive.",
+   "There is a new version of Video Background Block available. Buy a license now to access version 3.0.1 security & feature updates, and support.",
+   "Note: This plugin cannot be deleted until the plugins that require it are deleted."
+  ]
+ },
+ "rows": [
+  {
+   "plugin": "video-background-block/index.php",
+   "active": true,
+   "links": [
+    "Deactivate"
+   ]
+  },
+  {
+   "plugin": "video-background-block-free/index.php",
+   "active": false,
+   "links": [
+    "Activate",
+    "Delete"
+   ]
+  },
+  {
+   "plugin": "video-background-block-pro/index.php",
+   "active": true,
+   "links": [
+    "Upgrade",
+    "Activate License",
+    "Opt In",
+    "Deactivate",
+    "Go Pro",
+    "Help & Demos"
+   ]
+  },
+  {
+   "plugin": "video-background-block-pro/index.php",
+   "active": true,
+   "links": []
+  }
+ ],
+ "pluginsPage": {
+  "fatal": false,
+  "phpWarning": false,
+  "notices": [
+   "Video Background Block Dismiss W00t! Premium plugin version was successfully activated.",
+   "Plugin activated. Dismiss this notice.",
+   "This plugin cannot be activated because required plugins are missing or inactive.",
+   "There is a new version of Video Background Block available. Buy a license now to access version 3.0.1 security & feature updates, and support.",
+   "Note: This plugin cannot be deleted until the plugins that require it are deleted."
+  ]
+ },
+ "logs": []
+}

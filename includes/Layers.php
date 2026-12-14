@@ -1,5 +1,5 @@
 <?php
-namespace VBB; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg); the Pro plugin and saved sites rely on it.
+namespace VideoBackgroundBlock;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -188,7 +188,7 @@ class Layers {
 
 		foreach ( array_unique( $urls ) as $url ) {
 			// One handle per URL, so a weight the font lacks fails alone and never blocks the regular face.
-			$handle = 'vbb-font-' . sanitize_title( preg_replace( '/^.*family=|&display=swap$/', '', $url ) );
+			$handle = 'video-background-block-font-' . sanitize_title( preg_replace( '/^.*family=|&display=swap$/', '', $url ) );
 
 			if ( ! wp_style_is( $handle, 'registered' ) ) {
 				// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL: a ?ver= query is not needed and Google versions the files itself.

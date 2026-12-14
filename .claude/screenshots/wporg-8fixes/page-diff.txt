@@ -1,0 +1,17 @@
+before: {"label":"before","when":"2026-12-14T10:43:23.025Z","base":"http://plugins.local","pluginCommit":"e94f39f","pluginDirty":0,"bplToolsCommit":"26a18fe"}
+after:  {"label":"after","when":"2026-12-14T10:57:24.525Z","base":"http://plugins.local","pluginCommit":"e94f39f","pluginDirty":38,"bplToolsCommit":"26a18fe"}
+
+## layersPro / desktop
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersPro / tablet
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersPro / mobile
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersFree / desktop
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+## layersFree / tablet
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.vbb-still-desktop: animationName zoomIn → vbb-zoomIn
+## layersFree / mobile
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.vbb-still-desktop: animationName zoomIn → vbb-zoomIn

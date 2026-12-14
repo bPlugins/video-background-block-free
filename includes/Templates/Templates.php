@@ -1,12 +1,12 @@
 <?php
 
-namespace VBB\Templates; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg).
+namespace VideoBackgroundBlock\Templates;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-require_once VBB_DIR_PATH . 'includes/Templates/Image.php';
+require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/Templates/Image.php';
 
 class Templates {
 
@@ -23,12 +23,12 @@ class Templates {
 	const OPTIONS_KEY = 'vbbOptions';
 
 	public function __construct() {
-		add_action( 'wp_ajax_vbb_templates_main', [ $this, 'templatesMain' ] );
-		add_action( 'wp_ajax_vbb_templates', [ $this, 'templates' ] );
-		add_action( 'wp_ajax_vbb_template_import', [ $this, 'templateImport' ] );
-		add_action( 'wp_ajax_vbb_template_counts', [ $this, 'templateCounts' ] );
-		add_action( 'wp_ajax_vbb_template_favorites', [ $this, 'templateFavorites' ] );
-		add_action( 'wp_ajax_vbb_template_consent', [ $this, 'templateConsent' ] );
+		add_action( 'wp_ajax_video_background_block_templates_main', [ $this, 'templatesMain' ] );
+		add_action( 'wp_ajax_video_background_block_templates', [ $this, 'templates' ] );
+		add_action( 'wp_ajax_video_background_block_template_import', [ $this, 'templateImport' ] );
+		add_action( 'wp_ajax_video_background_block_template_counts', [ $this, 'templateCounts' ] );
+		add_action( 'wp_ajax_video_background_block_template_favorites', [ $this, 'templateFavorites' ] );
+		add_action( 'wp_ajax_video_background_block_template_consent', [ $this, 'templateConsent' ] );
 	}
 
 	/** Whether an administrator connected the Template Library on this site. A missing key means "not connected". */
@@ -38,7 +38,7 @@ class Templates {
 
 	/** Connect (allow=1) or disconnect (allow=0) the Template Library. Administrators only. */
 	public function templateConsent() {
-		if ( ! check_ajax_referer( 'vbb_template', '_wpnonce', false ) ) {
+		if ( ! check_ajax_referer( 'video_background_block_template', '_wpnonce', false ) ) {
 			wp_send_json_error( __( 'Invalid Request', 'video-background-block' ) );
 		}
 
@@ -55,7 +55,7 @@ class Templates {
 
 	/** The user agent of every request to the template server: WordPress's default one contains the site URL. */
 	public static function userAgent() {
-		return 'VideoBackgroundBlock/' . VBB_VERSION;
+		return 'VideoBackgroundBlock/' . VIDEO_BACKGROUND_BLOCK_VERSION;
 	}
 
 	const MAX_PER_PAGE = 50;
@@ -69,7 +69,7 @@ class Templates {
 	private static function guard( $remote = false ) {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
-		if ( ! wp_verify_nonce( $nonce, 'vbb_template' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'video_background_block_template' ) ) {
 			wp_send_json_error( 'Invalid Request' );
 		}
 
@@ -90,13 +90,18 @@ class Templates {
 	}
 
 	private static function api() {
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- vbb_ is this plugin's prefix; renaming the filter would break code that uses it.
-		return untrailingslashit( (string) apply_filters( 'vbb_template_library_api', self::API ) );
+		$api = (string) apply_filters( 'video_background_block_template_library_api', self::API );
+
+		// The filter's 3.0.1 name still works, with a deprecation notice.
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name of the filter above, kept so code that uses it keeps working.
+		$api = (string) apply_filters_deprecated( 'vbb_template_library_api', [ $api ], '3.0.2', 'video_background_block_template_library_api' );
+
+		return untrailingslashit( $api );
 	}
 
 	private static function get( $path, $query = [] ) {
 		if ( ! self::has_consent() ) {
-			return new \WP_Error( 'vbb_template_consent', 'The Template Library is not connected.' );
+			return new \WP_Error( 'video_background_block_template_consent', 'The Template Library is not connected.' );
 		}
 
 		$api  = self::api();
@@ -213,14 +218,14 @@ class Templates {
 		] );
 
 		if ( ! is_wp_error( $body ) && $body && isset( $body->patterns ) && ! empty( $body->patterns ) ) {
-			wp_send_json_success( self::lockPro( $body ) );
+			wp_send_json_success( self::withoutProContent( $body ) );
 		}
 
 		wp_send_json_error( 'Failed to load templates' );
 	}
 
-	/** Free plugin: Pro templates are always locked (hardcoded, no licence check) — their content is never sent. */
-	private static function lockPro( $body ) {
+	/** Pro templates are listed so users can see them; their content comes with the Pro plugin and is not sent to the free plugin. */
+	private static function withoutProContent( $body ) {
 		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
 			return $body;
 		}

@@ -6,6 +6,8 @@ Every fix must keep existing pages looking the same unless the change is deliber
 **Status updated 2026-12-12.** Fixes went in with `7eaf246` ("15 issue fix", report `screenshots/fixes/index.html`,
 live re-test `screenshots/tastewp-test/index.html`). The detail sections below still describe the **original** problem.
 For the WP.org release review (26 fails, plan for 3.0.2), see [WPORG-RELEASE-CHECKLIST.md](WPORG-RELEASE-CHECKLIST.md).
+**2026-12-14:** the 8 fails of the second checklist run (LIC-3, TRL-4/5/6, STD-7/8, LIB-4, RDM-1) are fixed; report
+[screenshots/wporg-8fixes/README.md](screenshots/wporg-8fixes/README.md). `VBB_VERSION` below is now `VIDEO_BACKGROUND_BLOCK_VERSION`.
 
 | # | Severity | Area | Status (2026-12-12) |
 |---|----------|------|--------|

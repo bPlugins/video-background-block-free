@@ -1,0 +1,42 @@
+~ admin/dashboard#/demos/headings
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/dashboard#/demos/nav
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/dashboard#/demos/controls
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/shortcodes-new/sectionLock
+   - all
+   + false
+~ admin/shortcodes-new/canInsertParagraphInside
+   - false
+   + true
+~ admin/plugins/links
+   - Deactivate → plugins.php?action=deactivate&plugin=video-background-block-free%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=902c5a6c50
+   + Deactivate → plugins.php?action=deactivate&plugin=video-background-block-free%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=1cae5d32ff

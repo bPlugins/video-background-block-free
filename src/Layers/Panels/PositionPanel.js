@@ -1,6 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { PanelRow, RangeControl, ToggleControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
-import { Device, Label } from '../../../../bpl-tools/Components';
+import Device from '../../../../bpl-tools/Components/Device/Device';
+import Label from '../../../../bpl-tools/Components/Label/Label';
 import { pxUnit, perUnit, emUnit } from '../../../../bpl-tools/utils/options';
 import { DEVICES } from '../options';
 

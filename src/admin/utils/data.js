@@ -203,7 +203,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     { version: "2.0.4", type: "update", list: ["<strong>Security:</strong> Fixed a stored XSS issue and improved sanitization of block style attributes."], },
-    { version: "2.0.3", type: "new", list: ["<strong>New:</strong> Audio Support.", "<strong>New:</strong> Display Condition.", ], },
+    { version: "2.0.3", type: "new", list: ["<strong>New (Pro):</strong> Audio Support.", "<strong>New (Pro):</strong> Display Condition.", ], },
     {
       version: "2.0.2",
       type: "update",
@@ -269,7 +269,7 @@ export const demoInfo = {
     },
     {
       icon: "",
-      title: "Pattern Overly",
+      title: "Pattern Overly (Pro)",
       description: "",
       category: "",
       type: "iframe",
@@ -277,7 +277,7 @@ export const demoInfo = {
     },
     {
       icon: "",
-      title: "Blend Mode",
+      title: "Blend Mode (Pro)",
       description: "",
       category: "",
       type: "iframe",
@@ -285,7 +285,7 @@ export const demoInfo = {
     },
     {
       icon: "",
-      title: "Animated Overly",
+      title: "Animated Overly (Pro)",
       description: "",
       category: "",
       type: "iframe",
@@ -294,7 +294,7 @@ export const demoInfo = {
 
     {
       icon: "",
-      title: "Cinematic Vignette",
+      title: "Cinematic Vignette (Pro)",
       description: "",
       category: "",
       type: "iframe",
@@ -302,7 +302,7 @@ export const demoInfo = {
     },
     {
       icon: "",
-      title: "PlayBack Speed(2x) And Poster Loader",
+      title: "PlayBack Speed(2x) And Poster Loader (Pro)",
       description: "",
       category: "",
       type: "iframe",

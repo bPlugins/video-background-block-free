@@ -43,7 +43,7 @@ export const cssColor = value => {
 };
 
 /** Google Fonts stylesheet URLs for a Typography value: the family (regular) plus the chosen weight/italic,
- * each as its own URL so a variant the font lacks cannot break the others. PHP twin: VBB\Layers::fontUrls(). */
+ * each as its own URL so a variant the font lacks cannot break the others. PHP twin: VideoBackgroundBlock\Layers::fontUrls(). */
 export const fontUrls = typo => {
 	const family = typo?.fontFamily;
 

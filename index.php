@@ -16,22 +16,22 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 // When Video Background Block Pro is active it replaces this free plugin, so the free code does not load.
-// Pro declares the same constants, classes and functions (VBB_DIR_PATH, VBB\GetCSS, VBB_Admin_Menu, …), so they must
-// never be loaded twice. Keep the VBB_* constant names and the includes/ file paths: while Pro is being activated
-// next to this plugin, Pro's require_once calls go through VBB_DIR_PATH to these same files and skip them.
+// Every name declared here carries the full plugin prefix (VIDEO_BACKGROUND_BLOCK_* constants, the VideoBackgroundBlock
+// namespace, Video_Background_Block_* classes), so none of them clashes with Pro's own (VBB_*) names while Pro is
+// being activated next to this plugin.
 if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( 'active_plugins', [] ), true ) || ( is_multisite() && array_key_exists( 'video-background-block-pro/index.php', (array) get_site_option( 'active_sitewide_plugins', [] ) ) ) ) ) {
 
 	// Constant
-	define( 'VBB_VERSION', '3.0.2' );
-	define( 'VBB_DIR_URL', plugin_dir_url( __FILE__ ) );
-	define( 'VBB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+	define( 'VIDEO_BACKGROUND_BLOCK_VERSION', '3.0.2' );
+	define( 'VIDEO_BACKGROUND_BLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
+	define( 'VIDEO_BACKGROUND_BLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	// Required files
-	require_once VBB_DIR_PATH . 'includes/GetCSS.php';
-	require_once VBB_DIR_PATH . 'includes/Render.php';
-	require_once VBB_DIR_PATH . 'includes/Layers.php';
-	require_once VBB_DIR_PATH . 'includes/Templates/Templates.php';
-	require_once VBB_DIR_PATH . 'includes/adminMenu.php';
+	require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/GetCSS.php';
+	require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/Render.php';
+	require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/Layers.php';
+	require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/Templates/Templates.php';
+	require_once VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'includes/adminMenu.php';
 
 
 	// Declared directly (no class_exists() wrapper): the name carries this plugin's full prefix, and the Pro plugin uses its own class (VBBPlugin).
@@ -58,7 +58,7 @@ if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( '
 				return;
 			}
 
-			$assetFile = VBB_DIR_PATH . 'build/template-library.asset.php';
+			$assetFile = VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'build/template-library.asset.php';
 
 			if ( ! file_exists( $assetFile ) ) {
 				return;
@@ -67,29 +67,31 @@ if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( '
 			$asset = require $assetFile;
 
 			wp_enqueue_script(
-				'vbb-template-library',
-				VBB_DIR_URL . 'build/template-library.js',
+				'video-background-block-template-library',
+				VIDEO_BACKGROUND_BLOCK_DIR_URL . 'build/template-library.js',
 				array_merge( $asset['dependencies'], [ 'wp-util' ] ),
 				$asset['version'],
 				false
 			);
 
 			wp_enqueue_style(
-				'vbb-template-library',
-				VBB_DIR_URL . 'build/template-library.css',
+				'video-background-block-template-library',
+				VIDEO_BACKGROUND_BLOCK_DIR_URL . 'build/template-library.css',
 				[],
 				$asset['version']
 			);
+			wp_style_add_data( 'video-background-block-template-library', 'rtl', 'replace' );
 
-			wp_set_script_translations( 'vbb-template-library', 'video-background-block', VBB_DIR_PATH . 'languages' );
+			wp_set_script_translations( 'video-background-block-template-library', 'video-background-block', VIDEO_BACKGROUND_BLOCK_DIR_PATH . 'languages' );
 
 			// The nonce, and the Template Library's connection state (nothing is requested from the template server
 			// until an administrator clicks Connect; see includes/Templates/Templates.php).
 			wp_add_inline_script(
-				'vbb-template-library',
-				'const vbbtemplatenonce = "' . esc_js( wp_create_nonce( 'vbb_template' ) ) . '"; window.vbbTemplateLibrary = ' . wp_json_encode( [
+				'video-background-block-template-library',
+				'window.videoBackgroundBlockTemplateLibrary = ' . wp_json_encode( [
+					'nonce'   => wp_create_nonce( 'video_background_block_template' ),
 					'consent' => [
-						'granted'  => \VBB\Templates\Templates::has_consent(),
+						'granted'  => \VideoBackgroundBlock\Templates\Templates::has_consent(),
 						'canGrant' => current_user_can( 'manage_options' ),
 					],
 				] ) . ';',

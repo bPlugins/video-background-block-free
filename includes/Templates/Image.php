@@ -1,6 +1,6 @@
 <?php
 
-namespace VBB\Templates; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg).
+namespace VideoBackgroundBlock\Templates;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,12 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Image {
 	const MAX_IMAGES = 30;
 
-	private $already_imported_ids = array();
-
 	private static $instance = null;
-
-	public function __construct() {
-	}
 
 	public function maybe_import_images( $content ) {
 		preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
@@ -89,7 +84,6 @@ class Image {
 				'id'	=> $post_id,
 				'url'	=> wp_get_attachment_url( $post_id ),
 			);
-			$this->already_imported_ids[] = $post_id;
 
 			return array(
 				'status'		=> true,
@@ -152,8 +146,6 @@ class Image {
 			'url'	=> wp_get_attachment_url( $post_id ),
 		);
 
-		$this->already_imported_ids[] = $post_id;
-
 		return $new_attachment;
 	}
 
@@ -186,4 +178,3 @@ class Image {
 		return (bool) preg_match( '/\.(jpe?g|png|gif|webp)$/i', $path );
 	}
 }
-new Image();

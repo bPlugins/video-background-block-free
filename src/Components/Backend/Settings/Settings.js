@@ -2,7 +2,12 @@
 						import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 						import { PanelBody,  TextControl, ToggleControl, PanelRow } from '@wordpress/components';
 
-						import { Label, BBlocksAds, HelpPanel, InlineMediaUpload, Device } from '../../../../../bpl-tools/Components';
+						import '../../../../../bpl-tools/Components/style.scss';
+						import Label from '../../../../../bpl-tools/Components/Label/Label';
+						import BBlocksAds from '../../../../../bpl-tools/Components/Utility/BBlocksAds';
+						import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
+						import { InlineMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
+						import Device from '../../../../../bpl-tools/Components/Device/Device';
 					
 						import { verticalTopIcon, verticalCenterIcon, verticalBottomIcon } from '../../../utils/icons';
 						import { AdvertiseCard } from "../../../../../bpl-tools/ProControls/AdvertiseCard";

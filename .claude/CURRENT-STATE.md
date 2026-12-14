@@ -17,6 +17,13 @@ the older run. A second capture of three pages 15 minutes later was also identic
 > [baseline/after-wporg-fixes.json](baseline/after-wporg-fixes.json), [baseline/ui-after-wporg-fixes.json](baseline/ui-after-wporg-fixes.json).
 > Expected diffs vs `current-d79f865.json` from now on: `badEmbeds`/`hostile` `data-*` URLs (esc_url), Welcome texts,
 > Settings Google Fonts card, no "Opt In" plugin-row link.
+>
+> **Update 2026-12-14 (8 checklist fails: LIC-3, TRL-4/5/6, STD-7/8, LIB-4, RDM-1):** re-captured against the state
+> above; report in [screenshots/wporg-8fixes/README.md](screenshots/wporg-8fixes/README.md), new captures
+> [baseline/after-8fixes.json](baseline/after-8fixes.json), [baseline/ui-after-8fixes.json](baseline/ui-after-8fixes.json).
+> Expected diffs from now on: animate.css keyframes are `vbb-*` (`animationName pulse → vbb-pulse`), the Shortcodes
+> section is unlocked inside (§5.4), Demos titles end in "(Pro)", the Google font `<link>` id is
+> `video-background-block-font-*-css`. Code-only names now carry the full prefix (§3.1); stored names did not change.
 
 This file supersedes the parts of [OLD-USER-BASELINE.md](OLD-USER-BASELINE.md) and [EDITOR-ALL-OPTIONS.md](EDITOR-ALL-OPTIONS.md)
 that changed since `2ceea8e`. Everything else in those files is still true.
@@ -71,7 +78,7 @@ The live wp.org 3.0.1 (SVN `tags/3.0.1`) does **not** have these yet. They ship 
 |---|---|---|---|
 | `post_content` | `vbb/video-bg` block comment + inner blocks | editor | attributes ≠ default only; schema and defaults unchanged since 2.0.2 (see [ATTRIBUTES-AND-DEFAULTS.md](ATTRIBUTES-AND-DEFAULTS.md)) |
 | `post_content` | `vbbLayer` on inner blocks + saved classes/`data-vbb-*`/custom properties | editor | byte-identical output required; examples in `testing/regression/built-cases.json` |
-| `wp_options` | `vbbOptions` **(new)** | Template Library Connect/Disconnect (`wp_ajax_vbb_template_consent`, `manage_options`) | `{ "template_consent": bool }`. This test site has `true` (connected) |
+| `wp_options` | `vbbOptions` **(new)** | Template Library Connect/Disconnect (`wp_ajax_video_background_block_template_consent`, `manage_options`) | `{ "template_consent": bool }`. This test site has `true` (connected) |
 | `wp_options` | `vbbDeleteDataOnUninstall` | Dashboard → Settings | bool, **now acted on** at uninstall |
 | `wp_options` | `vbbFavoritesTemplates` (autoload no) | library favourites | `{patterns:int[≤200], pages:int[≤200]}`, site-wide |
 | `wp_postmeta` | `_vbb_templates_image_hash` | template image import | `sha1(original url)` (also bblockswp.com posters now) |
@@ -81,12 +88,31 @@ The live wp.org 3.0.1 (SVN `tags/3.0.1`) does **not** have these yet. They ship 
 
 ---
 
+### 3.1 Names (since the 8-fix round, STD-8)
+
+| Kind | Old (3.0.1 / 3.0.2 tag) | Now | Stored? |
+|---|---|---|---|
+| Constants | `VBB_VERSION`, `VBB_DIR_URL`, `VBB_DIR_PATH` | `VIDEO_BACKGROUND_BLOCK_VERSION`, `_DIR_URL`, `_DIR_PATH` | no |
+| Namespace | `VBB\`, `VBB\Templates\` | `VideoBackgroundBlock\`, `VideoBackgroundBlock\Templates\` | no |
+| Class | `VBB_Admin_Menu` | `Video_Background_Block_Admin_Menu` | no |
+| AJAX | `vbbSaveUninstallOption`, `vbb_templates_main`, `vbb_templates`, `vbb_template_import`, `vbb_template_counts`, `vbb_template_favorites`, `vbb_template_consent` | `video_background_block_save_uninstall_option`, `video_background_block_templates_main`, … `_template_consent` (old names now return `0`/400) | no |
+| Nonce actions | `vbb_template`, `vbb_save_uninstall_option` | `video_background_block_template`, `video_background_block_save_uninstall_option` | no |
+| Filter | `vbb_template_library_api` | `video_background_block_template_library_api`; the old name still works through `apply_filters_deprecated()` | no |
+| Handles | `vbb-template-library`, `vbb-admin-dashboard`, `vbb-admin-post`, `vbb-font-*` | `video-background-block-template-library`, `-admin-dashboard`, `-admin-post`, `video-background-block-font-*` (RTL: `wp_style_add_data( …, 'rtl', 'replace' )`) | no |
+| JS globals | `vbbtemplatenonce`, `window.vbbTemplateLibrary`, `window.copyBPlAdminShortcode` | `window.videoBackgroundBlockTemplateLibrary = { nonce, consent }`, `window.videoBackgroundBlockCopyShortcode` | no |
+| TemplateLibrary `prefix` | `vbb` | `video_background_block` (favorites stay in `vbbFavoritesTemplates`, the server names the option) | no |
+
+Kept on purpose (stored or public): block `vbb/video-bg`, CPT and shortcode `vbb`, every `vbb*` option, `_vbb_templates_image_hash`,
+CSS classes and `data-*` in saved HTML (`animate__*`, `vbb*`), `vbb-video-bg-editor-script` (WordPress names it from the block).
+Pro still uses `VBB_*` and `VBB\`; with these renames Free and Pro never declare the same name, so activating Pro next to
+Free gives no "already defined" warning (tested both orders and bulk).
+
 ## 4. Frontend contract now
 
 ### 4.1 HTML (captured, default block)
 
 Server output is exactly as in [OLD-USER-BASELINE.md §2](OLD-USER-BASELINE.md#2-frontend-html-exact-current-output), with
-one change: the inner blocks inside `.vbbVideoContent` are printed after `VBB\Layers::prepareContent()` **without**
+one change: the inner blocks inside `.vbbVideoContent` are printed after `VideoBackgroundBlock\Layers::prepareContent()` **without**
 `wp_kses_post()`. Wrapper attributes, their order, single quotes, the `<style>`, `.vbbPosterLayer`, `<video>` /
 `iframe.vbbVideoEmbed`, `.vbbVideoOverlay` (inline custom properties) and `.vbbVideoContent` are unchanged.
 
@@ -97,7 +123,7 @@ What `view.js` adds after load (captured):
 | wrapper | `style="--vbb-poster-color: …"` (always, #6); class `vbb-anim-ready` when it has animated layers; `vbbReducedMotion` with reduced motion |
 | `<video>` | `data-vbb-init-done="1"`, `data-vbb-device="desktop|tablet|mobile"`, `webkit-playsinline`; `<source src>` swapped per device |
 | click layers | `role="button" tabindex="0"` |
-| entry/loop layers | `animate__animated animate__{effect}` while playing; `vbb-anim-pending` before entry |
+| entry/loop layers | `animate__animated animate__{effect}` while playing; `vbb-anim-pending` before entry. The class names stay (saved in post HTML); since the 8-fix round `view.css` holds only the 17 animate.css effects the plugin offers, scoped `:where(.wp-block-vbb-video-bg) .animate__*` (same specificity), keyframes renamed `vbb-{effect}`, `--animate-*` read with fallbacks (no `:root` rule) |
 
 ### 4.2 CSS
 
@@ -109,7 +135,7 @@ order (poster 1, video/iframe 2, overlay 5, content 10, absolute layer `var(--vb
 ### 4.3 Assets
 
 Only on pages that render the block: `build/view.css?ver=3.0.1` and `build/view.js?ver=<hash from view.asset.php>`. Pages whose layers use a Google
-font also get `fonts.googleapis.com/css2?family=…` links (one per weight/italic), from `VBB\Layers::enqueueFonts()`.
+font also get `fonts.googleapis.com/css2?family=…` links (one per weight/italic), from `VideoBackgroundBlock\Layers::enqueueFonts()`.
 No other plugin asset loads on the frontend.
 
 ### 4.4 Behaviour (captured per fixture; full table in the summary file)
@@ -172,10 +198,12 @@ only an AdvertiseCard. Detailed controls (delay presets, speed, amounts, offsets
 
 ### 5.4 Shortcodes (`vbb` CPT) editor
 
-Root has one `vbb/video-bg`, `templateLock: 'all'`. The lock is inherited by the section's inner blocks:
-`canInsertBlockType('core/paragraph', section)` is **false**. Users can edit the default heading/paragraph/button but
-cannot add, move or remove blocks inside the section. This is today's behaviour (checklist TRL-5): changing it is a
-visible change. A "Copy this shortcode…" box with `[vbb id=N]` sits above the block.
+Root has one `vbb/video-bg`, `templateLock: 'all'` (post type `template_lock`), so the section itself cannot be removed,
+moved or joined by other root blocks. **Since the 8-fix round (TRL-5)** the section's `InnerBlocks` sets
+`templateLock={false}` only in this post type (`Edit.js`), so blocks can be added, moved and removed inside the section
+(`canInsertBlockType('core/paragraph', section)` is true). Posts and pages are unchanged (`templateLock` undefined there).
+Saved HTML is unchanged (`InnerBlocks.Content`); a Shortcode saved before opens valid and not dirty.
+A "Copy this shortcode…" box with `[vbb id=N]` sits above the block.
 
 ### 5.5 Editor console (normal editing, block selected)
 

@@ -44,8 +44,8 @@ $paddingTablet = $attributes['paddingTablet'] ?? null;
 $paddingMobile = $attributes['paddingMobile'] ?? null;
 
 // Google fonts picked in the Typography panel of blocks inside this section (src/Layers).
-if ( isset( $block ) && class_exists( 'VBB\Layers' ) ) {
-	VBB\Layers::enqueueFonts( $block );
+if ( isset( $block ) && class_exists( 'VideoBackgroundBlock\Layers' ) ) {
+	VideoBackgroundBlock\Layers::enqueueFonts( $block );
 }
 
 if ( ! is_array( $video ) && is_string( $video ) ) {
@@ -83,8 +83,8 @@ $posterMobile = $posterSources['mobile']['url'] ?? '';
 // Each device falls back to the next larger one: mobile → tablet → desktop (same order as the poster rules below and view.js).
 $minHeightTablet = $minHeightTablet ?: $minHeight;
 $minHeightMobile = $minHeightMobile ?: $minHeightTablet;
-$resolvedPaddingTablet = VBB\Render::resolveSpace( $paddingTablet ?? [], $padding ?? [] );
-$resolvedPaddingMobile = VBB\Render::resolveSpace( $paddingMobile ?? [], $resolvedPaddingTablet );
+$resolvedPaddingTablet = VideoBackgroundBlock\Render::resolveSpace( $paddingTablet ?? [], $padding ?? [] );
+$resolvedPaddingMobile = VideoBackgroundBlock\Render::resolveSpace( $paddingMobile ?? [], $resolvedPaddingTablet );
 
 $posterBlur = ! empty( $posterOptions['blur'] ) ? (int) ( $posterOptions['blurAmount'] ?? 12 ) : 0;
 $posterDisplay = isset( $posterOptions['show'] ) && ! $posterOptions['show'] ? 'none' : 'block';
@@ -109,19 +109,19 @@ $volume = isset( $volume ) ? (float) $volume : 1;
 $audioOnClick = ! empty( $audioOnClick );
 
 // Sanitize values printed into the inline <style> and overlay style attribute.
-$minHeight = VBB\GetCSS::sanitizeLength( $minHeight, '700px' );
-$minHeightTablet = VBB\GetCSS::sanitizeLength( $minHeightTablet, $minHeight );
-$minHeightMobile = VBB\GetCSS::sanitizeLength( $minHeightMobile, $minHeightTablet );
-$videoFit = VBB\GetCSS::sanitizeKeyword( $videoFit, 'cover' );
-$overlayBlendMode = VBB\GetCSS::sanitizeKeyword( $overlayBlendMode, 'normal' );
-$verticalAlign = VBB\GetCSS::sanitizeKeyword( $verticalAlign, 'center' );
-$textAlign = VBB\GetCSS::sanitizeKeyword( $textAlign, 'center' );
+$minHeight = VideoBackgroundBlock\GetCSS::sanitizeLength( $minHeight, '700px' );
+$minHeightTablet = VideoBackgroundBlock\GetCSS::sanitizeLength( $minHeightTablet, $minHeight );
+$minHeightMobile = VideoBackgroundBlock\GetCSS::sanitizeLength( $minHeightMobile, $minHeightTablet );
+$videoFit = VideoBackgroundBlock\GetCSS::sanitizeKeyword( $videoFit, 'cover' );
+$overlayBlendMode = VideoBackgroundBlock\GetCSS::sanitizeKeyword( $overlayBlendMode, 'normal' );
+$verticalAlign = VideoBackgroundBlock\GetCSS::sanitizeKeyword( $verticalAlign, 'center' );
+$textAlign = VideoBackgroundBlock\GetCSS::sanitizeKeyword( $textAlign, 'center' );
 // Side margins that line a layer "Fit to Content" block up with the text alignment (src/Layers/style.scss).
 $fitMargins = [ 'left' => [ '0', 'auto' ], 'right' => [ 'auto', '0' ] ][ (string) $textAlign ] ?? [ 'auto', 'auto' ];
-$posterColor = VBB\GetCSS::sanitizeColor( $posterColor, '#000000' );
-$cssPosterDesktop = VBB\GetCSS::sanitizeUrl( $posterDesktop );
-$cssPosterTablet = VBB\GetCSS::sanitizeUrl( $posterTablet );
-$cssPosterMobile = VBB\GetCSS::sanitizeUrl( $posterMobile );
+$posterColor = VideoBackgroundBlock\GetCSS::sanitizeColor( $posterColor, '#000000' );
+$cssPosterDesktop = VideoBackgroundBlock\GetCSS::sanitizeUrl( $posterDesktop );
+$cssPosterTablet = VideoBackgroundBlock\GetCSS::sanitizeUrl( $posterTablet );
+$cssPosterMobile = VideoBackgroundBlock\GetCSS::sanitizeUrl( $posterMobile );
 
 $mainSl = '#' . sanitize_html_class( $id );
 $styles = "$mainSl{
@@ -157,10 +157,10 @@ $mainSl .vbbVideoContent{
 	--vbb-fit-ml: {$fitMargins[0]};
 	--vbb-fit-mr: {$fitMargins[1]};
 	min-height: $minHeight;
-	padding: " . VBB\GetCSS::getSpaceCSS( $padding ) . ";
+	padding: " . VideoBackgroundBlock\GetCSS::getSpaceCSS( $padding ) . ";
 }
 $mainSl .vbbVideoOverlay{
-	" . VBB\GetCSS::getBackgroundCSS( $bgOverlay ) . "
+	" . VideoBackgroundBlock\GetCSS::getBackgroundCSS( $bgOverlay ) . "
 }
 @media (max-width: 1024px){
 	$mainSl{
@@ -168,7 +168,7 @@ $mainSl .vbbVideoOverlay{
 	}
 	$mainSl .vbbVideoContent{
 		min-height: $minHeightTablet;
-		padding: " . VBB\GetCSS::getSpaceCSS( $resolvedPaddingTablet ) . ";
+		padding: " . VideoBackgroundBlock\GetCSS::getSpaceCSS( $resolvedPaddingTablet ) . ";
 	}
 	$mainSl .vbbPosterLayer{
 		background-image: url(" . ( $cssPosterTablet ?: $cssPosterDesktop ) . ");
@@ -180,7 +180,7 @@ $mainSl .vbbVideoOverlay{
 	}
 	$mainSl .vbbVideoContent{
 		min-height: $minHeightMobile;
-		padding: " . VBB\GetCSS::getSpaceCSS( $resolvedPaddingMobile ) . ";
+		padding: " . VideoBackgroundBlock\GetCSS::getSpaceCSS( $resolvedPaddingMobile ) . ";
 	}
 	$mainSl .vbbPosterLayer{
 		background-image: url(" . ( $cssPosterMobile ?: ( $cssPosterTablet ?: $cssPosterDesktop ) ) . ");
@@ -286,7 +286,7 @@ $ytNoCookie = ! empty( $ytNoCookie );
 	<?php endif; ?>
 
 <?php if ( 'youtube' === $sourceType ) : ?>
-		<?php $yt_embed = VBB\Render::youtubeEmbed( $youtubeUrl, $ytNoCookie ); ?>
+		<?php $yt_embed = VideoBackgroundBlock\Render::youtubeEmbed( $youtubeUrl, $ytNoCookie ); ?>
 		<?php if ( $yt_embed ) : ?>
 			<iframe
 				class='vbbVideoEmbed'
@@ -300,7 +300,7 @@ $ytNoCookie = ! empty( $ytNoCookie );
 	<?php endif; ?>
 
 	<?php if ( 'vimeo' === $sourceType ) : ?>
-		<?php $vimeo_embed = VBB\Render::vimeoEmbed( $vimeoUrl ); ?>
+		<?php $vimeo_embed = VideoBackgroundBlock\Render::vimeoEmbed( $vimeoUrl ); ?>
 		<?php if ( $vimeo_embed ) : ?>
 			<iframe
 				class='vbbVideoEmbed'
@@ -320,7 +320,7 @@ $ytNoCookie = ! empty( $ytNoCookie );
 		// $content is the rendered inner blocks. Their HTML was already filtered by WordPress when the post was saved
 		// (according to the author's unfiltered_html capability), so it is printed as-is, like core/group does.
 		// A second wp_kses_post() here removed the <style> of nested sections and embeds/forms (iframe, form, input, svg).
-		echo class_exists( 'VBB\Layers' ) ? VBB\Layers::prepareContent( $content ) : $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo class_exists( 'VideoBackgroundBlock\Layers' ) ? VideoBackgroundBlock\Layers::prepareContent( $content ) : $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>
 	</div>
 </div>

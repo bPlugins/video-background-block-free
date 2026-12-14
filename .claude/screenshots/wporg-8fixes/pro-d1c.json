@@ -1,0 +1,102 @@
+{
+ "label": "d1c",
+ "action": "check",
+ "steps": [
+  {
+   "what": "front 350",
+   "status": 200,
+   "fatal": false,
+   "phpWarning": false,
+   "notices": [],
+   "sections": 2,
+   "videos": [
+    "vbb-wedding-mixkit-40601.mp4",
+    "vbb-travel-island-mixkit-2888.mp4"
+   ],
+   "assets": [
+    "wp-content/plugins/video-background-block-pro/build/view.css",
+    "wp-content/plugins/video-background-block-pro/build/view.js"
+   ]
+  },
+  {
+   "what": "front 21",
+   "status": 200,
+   "fatal": false,
+   "phpWarning": false,
+   "notices": [],
+   "sections": 1,
+   "videos": [
+    ""
+   ],
+   "assets": [
+    "wp-content/plugins/video-background-block-pro/build/view.css",
+    "wp-content/plugins/video-background-block-pro/build/view.js"
+   ]
+  },
+  {
+   "what": "dashboard",
+   "status": 200,
+   "fatal": false,
+   "phpWarning": false,
+   "notices": [
+    "Video Background Block Dismiss W00t! Premium plugin version was successfully activated."
+   ],
+   "title": "Video Background Block v1797246985 Our Plugins Upgrade Pro PLUGIN ACTIVE FREE PLAN v1797246985 Welcome to Video Background Block Hi plugins, Add YouTube, Vimeo"
+  },
+  {
+   "what": "editor 350",
+   "blocks": 21,
+   "vbb": 2,
+   "invalid": [],
+   "registered": true,
+   "dirty": false,
+   "scripts": [
+    "video-background-block-pro/build/index.js",
+    "video-background-block-pro/build/template-library.js"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "plugin": "video-background-block/index.php",
+   "active": false,
+   "links": [
+    "Activate",
+    "Delete"
+   ]
+  },
+  {
+   "plugin": "video-background-block-free/index.php",
+   "active": false,
+   "links": [
+    "Activate",
+    "Delete"
+   ]
+  },
+  {
+   "plugin": "video-background-block-pro/index.php",
+   "active": true,
+   "links": [
+    "Upgrade",
+    "Activate License",
+    "Opt In",
+    "Deactivate",
+    "Go Pro",
+    "Help & Demos"
+   ]
+  },
+  {
+   "plugin": "video-background-block-pro/index.php",
+   "active": true,
+   "links": []
+  }
+ ],
+ "logs": [
+  "error: Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-wedding-mixkit-40601-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow-O",
+  "error: Failed to load resource: net::ERR_FAILED",
+  "warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versions/block-migration-for-iframe-editor-com",
+  "warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. See: https://developer.wordpress.org/block",
+  "warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. JSHandle@node",
+  "warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."
+ ]
+}

@@ -10,11 +10,14 @@ These rules exist to protect existing users. When a rule conflicts with a featur
 3. **Never change `buildLayerProps()` output for existing `vbbLayer` values.** Never remove the `vbbLegacyColors` deprecation or
    `Layers::prepareContent()`.
 4. **Never gate rendering by plan.** Free must render everything Pro saves.
-5. **Never rename public classes**, `data-*` attributes, custom properties, the block name `vbb/video-bg`, the CPT `vbb`, the shortcode `[vbb]`,
-   AJAX action names, options (`vbbFavoritesTemplates`, `vbbDeleteDataOnUninstall`, `vbbOptions` with its `template_consent` key, `video_background_block_google_fonts`)
-   or the global helper functions in `render.php`. If the WP.org prefix review (checklist STD-8) moves those helpers into a class,
-   keep the old function names working. `render.php` runs once per section, so its helpers need either the
-   `function_exists` guard or a file that loads only once.
+5. **Never rename stored or public names**: CSS classes and `data-*` attributes in saved HTML (`vbb*`, `animate__*`), custom properties,
+   the block name `vbb/video-bg`, the CPT `vbb`, the shortcode `[vbb]`, options (`vbbFavoritesTemplates`, `vbbDeleteDataOnUninstall`,
+   `vbbOptions` with its `template_consent` key, `video_background_block_google_fonts`) and the meta `_vbb_templates_image_hash`.
+   Code-only names use the full prefix since STD-8 (see CURRENT-STATE §3.1): `VIDEO_BACKGROUND_BLOCK_*` constants, the
+   `VideoBackgroundBlock\` namespace, `video_background_block_*` AJAX/nonce/filter names, `video-background-block-*` handles.
+   Rename an AJAX action only in PHP and JS together, and keep a renamed filter working with `apply_filters_deprecated()`.
+   Never reuse Pro's `VBB_*` / `VBB\` names in Free. `render.php` runs once per section: helpers live in `includes/Render.php`.
+   New global CSS must be scoped to the plugin (`build-tools/scope-global-css-plugin.js` does this for animate.css and bpl-tools).
 6. **Never edit `build/` by hand.** Edit `src/`, run `npm run build` (needs `../bpl-tools`), commit both.
 7. **Keep breakpoints 1024 / 767** and the existing per-device fallbacks.
 
@@ -46,7 +49,7 @@ These rules exist to protect existing users. When a rule conflicts with a featur
       the same at 1440/900/390 px, no new console errors, all blocks valid and not dirty (except the known `legacy1x` migration).
 - [ ] Checked the editor: section panels, toolbar, layer panels, preview animation, reload validity.
 - [ ] Checked the admin dashboard, CPT + shortcode, template library import.
-- [ ] Changelog in `readme.txt` (and `src/admin/utils/data.js`) updated; version bumped in `index.php` header, `VBB_VERSION` fallback, `Stable tag`.
+- [ ] Changelog in `readme.txt` (and `src/admin/utils/data.js`) updated; version bumped in `index.php` header, `VIDEO_BACKGROUND_BLOCK_VERSION`, `Stable tag`.
 
 ## Practical notes
 

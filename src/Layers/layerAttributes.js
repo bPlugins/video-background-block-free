@@ -3,7 +3,7 @@ import { canCarryLayer } from './allowedLayerBlocks';
 
 /**
  * Adds `vbbLayer` to every block type. Empty by default, so every existing block (inside or outside
- * a Video Background section) saves exactly what it did before. PHP twin: VBB\Layers::addAttribute()
+ * a Video Background section) saves exactly what it did before. PHP twin: VideoBackgroundBlock\Layers::addAttribute()
  * (for core blocks WordPress has usually merged the PHP attribute in already, before this filter runs).
  *
  * Also appends one deprecation per block type with a static save: the same save, but marked

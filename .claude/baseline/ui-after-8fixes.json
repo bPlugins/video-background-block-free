@@ -1,0 +1,879 @@
+{
+ "editor": {
+  "Desktop": [
+   {
+    "title": "Help",
+    "controls": [
+     "Read Documentation",
+     "Contact Support",
+     "Rate Plugin",
+     "Other Plugins"
+    ]
+   },
+   {
+    "title": "Video Sources",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features.",
+     "Responsive Video URLs",
+     "[Desktop]",
+     "[Tablet]",
+     "[Mobile]",
+     "MP4 URL*",
+     "input[text]=",
+     "WebM URL (optional)",
+     "OGG URL (optional)"
+    ]
+   },
+   {
+    "title": "Poster",
+    "controls": [
+     "Desktop Poster",
+     "input[text]=",
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Audio",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Display Conditions",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Advanced",
+    "controls": [
+     "Additional CSS class(es)",
+     "input[text]=",
+     "Separate multiple classes with spaces.",
+     "Additional CSS",
+     "Add your own CSS to customize the appearance of the Video Background block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;."
+    ]
+   }
+  ],
+  "Tablet": [
+   {
+    "title": "Help",
+    "controls": [
+     "Read Documentation",
+     "Contact Support",
+     "Rate Plugin",
+     "Other Plugins"
+    ]
+   },
+   {
+    "title": "Video Sources",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features.",
+     "Responsive Video URLs",
+     "[Desktop]",
+     "[Tablet]",
+     "[Mobile]",
+     "A separate tablet video is a Pro feature. Without one, tablets play the desktop video."
+    ]
+   },
+   {
+    "title": "Poster",
+    "controls": [
+     "Desktop Poster",
+     "input[text]=",
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Audio",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Display Conditions",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Advanced",
+    "controls": [
+     "Additional CSS class(es)",
+     "input[text]=",
+     "Separate multiple classes with spaces.",
+     "Additional CSS",
+     "Add your own CSS to customize the appearance of the Video Background block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;."
+    ]
+   }
+  ],
+  "Mobile": [
+   {
+    "title": "Help",
+    "controls": [
+     "Read Documentation",
+     "Contact Support",
+     "Rate Plugin",
+     "Other Plugins"
+    ]
+   },
+   {
+    "title": "Video Sources",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features.",
+     "Responsive Video URLs",
+     "[Desktop]",
+     "[Tablet]",
+     "[Mobile]",
+     "A separate mobile video is a Pro feature. Without one, phones play the tablet video, or the desktop video if there is no tablet video."
+    ]
+   },
+   {
+    "title": "Poster",
+    "controls": [
+     "Desktop Poster",
+     "input[text]=",
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Audio",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Display Conditions",
+    "controls": [
+     "Go for Pro Plan",
+     "Remove barriers and unlock premium features."
+    ]
+   },
+   {
+    "title": "Advanced",
+    "controls": [
+     "Additional CSS class(es)",
+     "input[text]=",
+     "Separate multiple classes with spaces.",
+     "Additional CSS",
+     "Add your own CSS to customize the appearance of the Video Background block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;."
+    ]
+   }
+  ]
+ },
+ "layers": {
+  "core/heading": {
+   "tabs": [
+    "Settings",
+    "Styles"
+   ],
+   "Settings": [
+    {
+     "title": "TypographyNew",
+     "controls": [
+      "Font"
+     ]
+    },
+    {
+     "title": "AnimationNew",
+     "controls": [
+      "Entry animation",
+      "select= (|fadeIn|fadeInUp|fadeInDown|fadeInLeft|fadeInRight|zoomIn|slideInUp|slideInDown|slideInLeft|slideInRight|bounceIn|flipInX)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Loop AnimationNew",
+     "controls": [
+      "Loop animation",
+      "select= (|pulse|bounce)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Word by WordNew",
+     "controls": [
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Number CounterNew",
+     "controls": [
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Hover & ClickNew",
+     "controls": [
+      "On hover",
+      "select= (|scale|lift|fade)",
+      "On click",
+      "select= (|url|scroll)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Layout & SizingNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Fit to Content",
+      "Shrinks the block to hug its content instead of stretching full width."
+     ]
+    },
+    {
+     "title": "PositionNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Absolute position",
+      "Takes the block out of the content flow and places it by X and Y inside the section."
+     ]
+    },
+    {
+     "title": "ResponsiveNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Hide on Desktop",
+      "Hide on Tablet",
+      "Hide on Mobile",
+      "Hidden blocks stay visible (faded) in the editor so you can still edit them."
+     ]
+    },
+    {
+     "title": "Advanced",
+     "controls": [
+      "HTML anchor",
+      "input[text]=",
+      "Enter a word or two—without spaces—to make a unique web address just for this block, called an “anchor”. Then, you’ll be able to link directly to this section of your page. Learn more about anchors↗",
+      "Additional CSS class(es)",
+      "Separate multiple classes with spaces.",
+      "Additional CSS",
+      "Add your own CSS to customize the appearance of the Heading block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;.",
+      "Styles",
+      "Review and apply this block’s typography, spacing, dimensions, and color styles to all Heading blocks."
+     ]
+    }
+   ],
+   "Styles": []
+  },
+  "core/paragraph": {
+   "tabs": [
+    "Settings",
+    "Styles"
+   ],
+   "Settings": [
+    {
+     "title": "TypographyNew",
+     "controls": [
+      "Font"
+     ]
+    },
+    {
+     "title": "AnimationNew",
+     "controls": [
+      "Entry animation",
+      "select= (|fadeIn|fadeInUp|fadeInDown|fadeInLeft|fadeInRight|zoomIn|slideInUp|slideInDown|slideInLeft|slideInRight|bounceIn|flipInX)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Loop AnimationNew",
+     "controls": [
+      "Loop animation",
+      "select= (|pulse|bounce)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Word by WordNew",
+     "controls": [
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Number CounterNew",
+     "controls": [
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Hover & ClickNew",
+     "controls": [
+      "On hover",
+      "select= (|scale|lift|fade)",
+      "On click",
+      "select= (|url|scroll)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Layout & SizingNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Fit to Content",
+      "Shrinks the block to hug its content instead of stretching full width."
+     ]
+    },
+    {
+     "title": "PositionNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Absolute position",
+      "Takes the block out of the content flow and places it by X and Y inside the section."
+     ]
+    },
+    {
+     "title": "ResponsiveNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Hide on Desktop",
+      "Hide on Tablet",
+      "Hide on Mobile",
+      "Hidden blocks stay visible (faded) in the editor so you can still edit them."
+     ]
+    },
+    {
+     "title": "Advanced",
+     "controls": [
+      "HTML anchor",
+      "input[text]=",
+      "Enter a word or two—without spaces—to make a unique web address just for this block, called an “anchor”. Then, you’ll be able to link directly to this section of your page. Learn more about anchors↗",
+      "Additional CSS class(es)",
+      "Separate multiple classes with spaces.",
+      "Additional CSS",
+      "Add your own CSS to customize the appearance of the Paragraph block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;.",
+      "Styles",
+      "Review and apply this block’s typography, spacing, dimensions, and color styles to all Paragraph blocks."
+     ]
+    }
+   ],
+   "Styles": []
+  },
+  "core/buttons": {
+   "tabs": [
+    "List View",
+    "Settings",
+    "Styles"
+   ],
+   "List View": [
+    {
+     "title": "",
+     "controls": [
+      "[Options]",
+      "[Add button]"
+     ]
+    }
+   ],
+   "Settings": [
+    {
+     "title": "AnimationNew",
+     "controls": [
+      "Entry animation",
+      "select= (|fadeIn|fadeInUp|fadeInDown|fadeInLeft|fadeInRight|zoomIn|slideInUp|slideInDown|slideInLeft|slideInRight|bounceIn|flipInX)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Loop AnimationNew",
+     "controls": [
+      "Loop animation",
+      "select= (|pulse|bounce)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Hover & ClickNew",
+     "controls": [
+      "On hover",
+      "select= (|scale|lift|fade)",
+      "On click",
+      "select= (|url|scroll)",
+      "Buttons already link. Use this only to add a scroll or a second action.",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Layout & SizingNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Fit to Content",
+      "Shrinks the block to hug its content instead of stretching full width."
+     ]
+    },
+    {
+     "title": "PositionNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Absolute position",
+      "Takes the block out of the content flow and places it by X and Y inside the section."
+     ]
+    },
+    {
+     "title": "ResponsiveNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Hide on Desktop",
+      "Hide on Tablet",
+      "Hide on Mobile",
+      "Hidden blocks stay visible (faded) in the editor so you can still edit them."
+     ]
+    },
+    {
+     "title": "Advanced",
+     "controls": [
+      "HTML anchor",
+      "input[text]=",
+      "Enter a word or two—without spaces—to make a unique web address just for this block, called an “anchor”. Then, you’ll be able to link directly to this section of your page. Learn more about anchors↗",
+      "Additional CSS class(es)",
+      "Separate multiple classes with spaces.",
+      "Additional CSS",
+      "Add your own CSS to customize the appearance of the Buttons block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;.",
+      "Styles",
+      "Review and apply this block’s typography, spacing, dimensions, and color styles to all Buttons blocks."
+     ]
+    }
+   ],
+   "Styles": []
+  },
+  "core/button": {
+   "tabs": [
+    "Settings",
+    "Styles"
+   ],
+   "Settings": [
+    {
+     "title": "TypographyNew",
+     "controls": [
+      "Font"
+     ]
+    },
+    {
+     "title": "AnimationNew",
+     "controls": [
+      "Entry animation",
+      "select= (|fadeIn|fadeInUp|fadeInDown|fadeInLeft|fadeInRight|zoomIn|slideInUp|slideInDown|slideInLeft|slideInRight|bounceIn|flipInX)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Loop AnimationNew",
+     "controls": [
+      "Loop animation",
+      "select= (|pulse|bounce)",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Hover & ClickNew",
+     "controls": [
+      "On hover",
+      "select= (|scale|lift|fade)",
+      "On click",
+      "select= (|url|scroll)",
+      "Buttons already link. Use this only to add a scroll or a second action.",
+      "Go for Pro Plan",
+      "Remove barriers and unlock premium features."
+     ]
+    },
+    {
+     "title": "Layout & SizingNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Fit to Content",
+      "Shrinks the block to hug its content instead of stretching full width."
+     ]
+    },
+    {
+     "title": "PositionNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Absolute position",
+      "Takes the block out of the content flow and places it by X and Y inside the section."
+     ]
+    },
+    {
+     "title": "ResponsiveNew",
+     "controls": [
+      "input[checkbox]=false",
+      "Hide on Desktop",
+      "Hide on Tablet",
+      "Hide on Mobile",
+      "Hidden blocks stay visible (faded) in the editor so you can still edit them."
+     ]
+    },
+    {
+     "title": "Advanced",
+     "controls": [
+      "HTML anchor",
+      "input[text]=",
+      "Enter a word or two—without spaces—to make a unique web address just for this block, called an “anchor”. Then, you’ll be able to link directly to this section of your page. Learn more about anchors↗",
+      "Additional CSS class(es)",
+      "Separate multiple classes with spaces.",
+      "Additional CSS",
+      "Add your own CSS to customize the appearance of the Button block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;.",
+      "HTML element",
+      "input[text]=a",
+      "The <a> element should be used for links that navigate to a different page or to a different section within the same page.",
+      "Link relation",
+      "The Link Relation attribute defines the relationship between a linked resource and the current document.",
+      "Styles",
+      "Review and apply this block’s typography, spacing, dimensions, and color styles to all Button blocks."
+     ]
+    }
+   ],
+   "Styles": []
+  }
+ },
+ "toolbar": {
+  "section": [
+   "Video Background",
+   "Align block",
+   "Vertical alignment",
+   "Align text",
+   "Options"
+  ],
+  "header": [
+   "Block Inserter",
+   "Undo",
+   "Redo",
+   "Document Overview",
+   "Video Background Templates",
+   "VBB TEST ui· Page",
+   "Save draft",
+   "View",
+   "Settings",
+   "Publish",
+   "Options"
+  ]
+ },
+ "library": "Video Background TemplatesPatternsFavoritesFilters & CategoriesAllFreeProCategoriesAll66App & Mobile2Automotive3Business & Corporate3Coming Soon & Launch2Construction & Industrial2Creative & Portfolio3Digital Agency2eCommerce & Products3Education & Courses3Entertainment & Media3Events & Conferences2Fashion & Beauty3Finance & Investment3Fitness & Wellness4Healthcare & Medical3Hotel & Hospitality2Nature & Environment3Nonprofit & Charity2Photography & Video2Real Estate & Architecture3Restaurant & Food4SaaS & Technology3Startup & Innovation2Travel & Tourism3Wedding1Templates load from templates.bplugins.com.DisconnectEvent & Wedding – Luxury Wedding PlanningImportTravel – Adventure & Trekking ToursGet AccessTravel – Tropical Island EscapeImportTravel & Tourism – Discover the MediterraneanImportStartup – Deep-Tech Innovation LabImportStartup – Idea to Launch StudioImportSaaS & Technology – Cybersecurity SolutionsGet AccessSaaS & Technology – Cloud Platform ShowcaseGet AccessTechnology & SaaS – AI Analytics PlatformImportLoad More",
+ "admin": {
+  "routes": [
+   "#/welcome",
+   "#/demos",
+   "#/pricing",
+   "#/feature-comparison",
+   "#/settings"
+  ],
+  "dashboard#/": {
+   "headings": [
+    "Video Background Block",
+    "Welcome to Video Background Block",
+    "Getting Started",
+    "Add the Block",
+    "Set Your Video",
+    "Add Your Content",
+    "Align & Publish",
+    "Create a Video Background",
+    "Build & Publish",
+    "Copy the Shortcode",
+    "Paste & Display",
+    "Create a Video Background",
+    "Edit with Elementor",
+    "Add Shortcode Widget",
+    "Paste Shortcode",
+    "Get the ID",
+    "Copy PHP Function",
+    "Insert in Template",
+    "Replace ID & Save",
+    "Read the Full Documentation",
+    "Release Notes(Changelog)...",
+    "Go Video Background Block Pro & Unlock Everything!"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings",
+    "Gutenberg",
+    "Shortcode",
+    "Elementor",
+    "PHP"
+   ],
+   "controls": [
+    "Toggle navigation",
+    "Gutenberg",
+    "Shortcode",
+    "Elementor",
+    "PHP"
+   ]
+  },
+  "dashboard#/welcome": {
+   "headings": [
+    "Video Background Block",
+    "Welcome to Video Background Block",
+    "Getting Started",
+    "Add the Block",
+    "Set Your Video",
+    "Add Your Content",
+    "Align & Publish",
+    "Create a Video Background",
+    "Build & Publish",
+    "Copy the Shortcode",
+    "Paste & Display",
+    "Create a Video Background",
+    "Edit with Elementor",
+    "Add Shortcode Widget",
+    "Paste Shortcode",
+    "Get the ID",
+    "Copy PHP Function",
+    "Insert in Template",
+    "Replace ID & Save",
+    "Read the Full Documentation",
+    "Release Notes(Changelog)...",
+    "Go Video Background Block Pro & Unlock Everything!"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings",
+    "Gutenberg",
+    "Shortcode",
+    "Elementor",
+    "PHP"
+   ],
+   "controls": [
+    "Toggle navigation",
+    "Gutenberg",
+    "Shortcode",
+    "Elementor",
+    "PHP"
+   ]
+  },
+  "dashboard#/demos": {
+   "headings": [
+    "Video Background Block",
+    "See the Video Background Block in action",
+    "Default",
+    "Pattern Overly (Pro)",
+    "Blend Mode (Pro)",
+    "Animated Overly (Pro)",
+    "Cinematic Vignette (Pro)",
+    "PlayBack Speed(2x) And Poster Loader (Pro)",
+    "Event & Wedding – Luxury Wedding Planning",
+    "Travel – Tropical Island Escape",
+    "Travel & Tourism – Discover the Mediterranean",
+    "Startup – Deep-Tech Innovation Lab",
+    "Startup – Idea to Launch Studio",
+    "Technology & SaaS – AI Analytics Platform",
+    "Restaurant – Wine Bar & Tasting Room",
+    "Restaurant – Artisan Bakery & Patisserie",
+    "Restaurant – Elegant Fine Dining",
+    "Photography – Portrait & Fashion Studio",
+    "Environment – Ocean & Reef Protection",
+    "Environment – Forest Conservation Trust",
+    "Hospitality – Boutique Hotel Suites",
+    "Healthcare – Medical Research Laboratory",
+    "Wellness – Yoga & Meditation Studio",
+    "Fashion – Clean Beauty & Skincare Brand",
+    "Fashion – Runway Collection Launch",
+    "Fashion & Lifestyle – New Season Collection",
+    "Events – Music Festival Line-Up",
+    "Media – Film Production Company",
+    "eCommerce – Fine Jewelry Collection",
+    "eCommerce – Seasonal Online Sale",
+    "Portfolio – Fine Artist & Painter",
+    "Creative Studio – Brand & Type Design",
+    "Coming Soon – Grand Opening Celebration",
+    "Business – Executive Leadership & Culture",
+    "Construction – General Contractor & Builders",
+    "Automotive – Motorcycle Tours & Custom Bikes",
+    "Automotive – Electric Vehicle & Charging",
+    "App – Wearable Health Tracker",
+    "Travel – Adventure & Trekking Tours",
+    "SaaS & Technology – Cybersecurity Solutions"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings",
+    "All",
+    "Default",
+    "Pattern Overly (Pro)",
+    "Blend Mode (Pro)",
+    "Animated Overly (Pro)",
+    "Cinematic Vignette (Pro)",
+    "PlayBack Speed(2x) And Poster Loader (Pro)",
+    "Essential Collection",
+    "Premium Collection"
+   ],
+   "controls": [
+    "Toggle navigation",
+    "All",
+    "Default",
+    "Pattern Overly (Pro)",
+    "Blend Mode (Pro)",
+    "Animated Overly (Pro)",
+    "Cinematic Vignette (Pro)",
+    "PlayBack Speed(2x) And Poster Loader (Pro)",
+    "Essential Collection",
+    "Premium Collection"
+   ]
+  },
+  "dashboard#/pricing": {
+   "headings": [
+    "Video Background Block",
+    "Pick the plan that fits your project",
+    "Single Site",
+    "3 Sites",
+    "Unlimited Sites",
+    "Everything you get, on every license",
+    "Frequently asked questions"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings"
+   ],
+   "controls": [
+    "Toggle navigation",
+    "Can I upgrade my plan later?",
+    "Will I receive updates if I purchase a lifetime license?",
+    "Do you offer refunds?"
+   ]
+  },
+  "dashboard#/feature-comparison": {
+   "headings": [
+    "Video Background Block",
+    "Free vs Pro at a glance",
+    "Free",
+    "Pro",
+    "Feature breakdown",
+    "Want the Pro features?"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings"
+   ],
+   "controls": [
+    "Toggle navigation"
+   ]
+  },
+  "dashboard#/settings": {
+   "headings": [
+    "Video Background Block",
+    "Manage plugin preferences",
+    "Your data is protected",
+    "Load Google Fonts",
+    "Delete plugin data on uninstall"
+   ],
+   "nav": [
+    "Welcome → #/welcome",
+    "Demos → #/demos",
+    "Pricing → #/pricing",
+    "Feature Comparison → #/feature-comparison",
+    "Settings → #/settings"
+   ],
+   "controls": [
+    "Toggle navigation",
+    "checkbox=false"
+   ]
+  },
+  "menu": [
+   "Video Background Video BackgroundShortcodesHelp and Demos",
+   "Video Background",
+   "Shortcodes",
+   "Help and Demos"
+  ],
+  "shortcodes-list": {
+   "headings": [
+    "Shortcodes",
+    "Filter posts list",
+    "Posts list"
+   ],
+   "nav": [],
+   "controls": [
+    "Shortcode",
+    "checkbox=true",
+    "Date",
+    "Number of items per page:",
+    "Compact view",
+    "Extended view",
+    "Screen Options",
+    "Search Shortcodes:",
+    "Select bulk action",
+    "Filter by date",
+    "Current Page",
+    "checkbox=false",
+    "Select All",
+    "Select VBB TEST reg shortcode",
+    "Quick Edit",
+    "Show more details",
+    "Title",
+    "Month 01-Jan 02-Feb 03-Mar 04-Apr 05-May 06-Jun 07-Jul 08-Aug 09-Sep 10-Oct 11-Nov 12-Dec",
+    "Day",
+    "Year",
+    "Hour",
+    "Minute",
+    "Password",
+    "Private",
+    "Status Published Scheduled Pending Review Draft",
+    "Update",
+    "Cancel",
+    "Status — No Change — Published Private Pending Review Draft"
+   ]
+  },
+  "shortcodes-new": {
+   "blocks": [
+    "vbb/video-bg"
+   ],
+   "innerBlocks": [
+    "core/heading",
+    "core/paragraph",
+    "core/buttons"
+   ],
+   "templateLock": "all",
+   "sectionLock": false,
+   "canInsertParagraphInside": true
+  },
+  "plugins": {
+   "slug": "video-background-block",
+   "links": [
+    "Deactivate → plugins.php?action=deactivate&plugin=video-background-block-free%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=1cae5d32ff",
+    "Upgrade to Pro → https://bplugins.com/products/video-background-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026",
+    "bPlugins → https://bplugins.com",
+    "View details → plugin-install.php?tab=plugin-information&plugin=video-background-block&TB_iframe=true&width=600&height=550"
+   ]
+  }
+ },
+ "logs": [
+  "warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J",
+  "warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.",
+  "warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se"
+ ]
+}

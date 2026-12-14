@@ -250,7 +250,8 @@ import ClipBoard from './ClipBoard';
 				<div className='vbbVideoOverlay' style={overlayStyle}></div>
 
 				<div className='vbbVideoContent'>
-					<InnerBlocks template={[
+					{/* Shortcodes (vbb post type): the post type locks its root section, but blocks can be added inside it */}
+					<InnerBlocks templateLock={'vbb' === CPTType ? false : undefined} template={[
 						['core/heading', {
 							content: 'Video Background by bPlugins',
 							style: {
