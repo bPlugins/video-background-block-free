@@ -18,7 +18,7 @@ For the WP.org release review (26 fails, plan for 3.0.2), see [WPORG-RELEASE-CHE
 | 7 | Medium | Deactivating the plugin likely invalidates layered core blocks | Won't fix (inherent; changing it invalidates saved content) |
 | 8 | Low | Editor overlay fallback differs from the site | Fixed `7eaf246` |
 | 9 | Low | YouTube/Vimeo preview in the editor follows the admin window width | Fixed `7eaf246` (follows device preview) |
-| 10 | Low | Asset versions use the WordPress version | Partly fixed: `block.json` `version` added; `VBB_VERSION`/freemius-lite `time()` remain (checklist ADM-2) |
+| 10 | Low | Asset versions use the WordPress version | Fixed (2026-12-14, uncommitted): `block.json` `version`, plain `VBB_VERSION`, freemius-lite removed |
 | 11 | Low | `vbbDeleteDataOnUninstall` is never used | Fixed `7eaf246` (uninstall hook when the toggle is on) |
 | 12 | Low | Template library offline fallback files are missing | Open: needs the data files from bPlugins |
 | 13 | Low | Imported template media from bblockswp.com stay hot-linked | Fixed `7eaf246` (posters copied; videos stay remote by decision) |
@@ -27,7 +27,7 @@ For the WP.org release review (26 fails, plan for 3.0.2), see [WPORG-RELEASE-CHE
 | 16 | Low | `core/buttons` showed no inspector panels | Not a bug (WordPress behaviour) |
 | 17 | Low | Unstable section ids `vbbVideoBG-N` | Won't fix (would break custom CSS on `#vbbVideoBG-N`) |
 | 18 | Low | Dead code | Partly fixed: `isPremiumActive` removed; string branches and `--vbb-overlay-noise` kept (harmless) |
-| 19 | Low | Docs and metadata mismatches | Partly fixed: license, Tested up to; text domain and Free/Pro lists still open (checklist STD-4, RDM-1) |
+| 19 | Low | Docs and metadata mismatches | Fixed (2026-12-14, uncommitted): text domain, Free/Pro lists in readme and dashboard. Version 3.0.2 still to do |
 | 20 | Low | Build/release script problems | Fixed `7eaf246` (zip paths, gulp deps, version) |
 
 ---

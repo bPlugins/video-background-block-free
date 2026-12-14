@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP.org checklist fixes: test report (Video Background Block, 2026-12-14)</title>
+<style>
+	:root { --ink:#1d2327; --muted:#5b6470; --line:#e3e6ea; --ok:#127a3c; --okbg:#e7f6ec; --warn:#8a5a00; --warnbg:#fff4d6; --no:#a12a2a; --nobg:#fdeaea; --accent:#2f5bea; }
+	* { box-sizing:border-box; }
+	body { margin:0; font:15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#f6f7f9; }
+	main { max-width:1180px; margin:0 auto; padding:32px 24px 64px; }
+	h1 { font-size:28px; margin:0 0 4px; }
+	h2 { font-size:21px; margin:40px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+	h3 { font-size:16px; margin:24px 0 8px; }
+	.sub { color:var(--muted); margin:0 0 20px; }
+	.verdict { background:var(--okbg); border:1px solid #b9e3c7; border-radius:10px; padding:16px 20px; margin:20px 0; }
+	.verdict strong { color:var(--ok); font-size:17px; }
+	.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin:16px 0; }
+	.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+	.card b { display:block; font-size:24px; }
+	.card span { color:var(--muted); font-size:13px; }
+	table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:8px 0 16px; font-size:14px; }
+	th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+	th { background:#f0f2f5; font-weight:600; }
+	tr:last-child td { border-bottom:0; }
+	code { background:#eef0f3; padding:1px 5px; border-radius:4px; font-size:13px; }
+	.tag { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; font-weight:600; white-space:nowrap; }
+	.ok { background:var(--okbg); color:var(--ok); }
+	.warn { background:var(--warnbg); color:var(--warn); }
+	.no { background:var(--nobg); color:var(--no); }
+	.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 20px; }
+	.pair figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; }
+	.pair img, figure.one img { width:100%; height:auto; display:block; border-radius:6px; }
+	figcaption { font-size:12px; color:var(--muted); padding:6px 2px 0; }
+	figure.one { margin:8px 0 20px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; max-width:760px; }
+	.note { background:#fff; border-left:4px solid var(--accent); padding:10px 14px; margin:12px 0; border-radius:4px; }
+	ul { margin:6px 0 12px; padding-left:22px; }
+	li { margin:3px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>WP.org checklist fixes: test report</h1>
+<p class="sub">Video Background Block (Free) · local site <code>plugins.local</code> (WordPress 7.2, PHP 8.2, Twenty Twenty-Five) · 2026-12-14 ·
+code on <code>development</code> <code>cc5e7ce</code> plus uncommitted changes · bpl-tools <code>v3.0.0</code> (<code>26a18fe</code>) · production build.
+No version change, no commit, no push.</p>
+
+<div class="verdict">
+	<strong>Result: old users see the same pages, styles, functions and editor.</strong><br>
+	For every old-user page (19 fixture pages + 3 real site pages, desktop, tablet and mobile) the frontend HTML, ~40 computed CSS properties per element,
+	video and iframe state, console output and editor validity match the baseline taken before this work (<code>d79f865</code>).
+	The only differences are the intended ones listed below.
+</div>
+
+<div class="cards">
+	<div class="card"><b>22 × 3</b><span>pages × devices compared with the baseline, plus the editor of each</span></div>
+	<div class="card"><b>0</b><span>blocks that became invalid in the editor</span></div>
+	<div class="card"><b>0</b><span>PHP notices or warnings from the plugin while rendering 23 posts, a shortcode and the admin hooks</span></div>
+	<div class="card"><b>0</b><span>requests to api.bplugins.com, freemius or any other server from the dashboard pages</span></div>
+	<div class="card"><b>0</b><span>phpcs security errors (it was 6)</span></div>
+</div>
+
+<h2>1. What was fixed</h2>
+<p>All items from the WP.org checklist (<code>.claude/WPORG-RELEASE-CHECKLIST.md</code>) that can be fixed in code without a version change.
+Free and Pro behaviour for users stays the same.</p>
+
+<table>
+	<tr><th>ID</th><th>Issue</th><th>Fix</th><th>Status</th></tr>
+	<tr><td>ADM-1, ADM-2, ADM-4, REM-2, STD-12, LIB-2</td><td>freemius-lite: opt-in redirect, scripts on every admin page, deactivating other plugins, remote logo, printed scripts</td><td><b>freemius-lite removed completely</b> (<code>vendor/</code>, <code>bvbb_fs</code>, activation hook, <code>gulpfile.mjs</code>, fs-deploy), structure as in animated-text-block. The Pro checkout links stay plain links.</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>ADM-2, RDM-5</td><td><code>time()</code> asset versions, <code>localhost</code>/<code>plugins.local</code> branches, dev host in <code>Image.php</code></td><td><code>VBB_VERSION</code> is the plain version; dashboard CSS uses the build hash; dev host removed</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>PRV-1, PRV-2</td><td>Dashboard fetched <code>api.bplugins.com</code></td><td>Pricing and Feature Comparison read bundled JSON (<code>product-20161.json</code>), Deal page removed</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>REM-1</td><td>Google Fonts loaded with no opt-in</td><td>New setting <b>Load Google Fonts</b> (dashboard → Settings). <b>Sites whose saved sections already use a Google font get it ON on update</b>, so their pages look the same; new sites start OFF.</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>SEC-2, SEC-9</td><td>Unsanitized template import, raw <code>HTTP_HOST</code></td><td>Template HTML goes through <code>wp_kses_post</code> for users without <code>unfiltered_html</code> (same as saving a post); <code>HTTP_HOST</code> no longer read</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>SEC-3</td><td>Unescaped output</td><td><code>esc_url</code> on every URL in <code>render.php</code>, <code>esc_attr</code> on the overlay style, escaped plugin-row link</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>SEC-10</td><td>No direct-access guard</td><td><code>ABSPATH</code> check in <code>render.php</code>, <code>GetCSS.php</code>, all <code>*.asset.php</code></td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>STD-4</td><td>Text domain was <code>video-background</code></td><td><code>video-background-block</code> everywhere, also in bpl-tools strings (build loader); new <code>languages/video-background-block.pot</code> (414 strings)</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>STD-5</td><td>Hard-coded <code>/wp-admin/</code> links</td><td>Relative <code>admin.php?…</code> links</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>STD-7, STD-8</td><td>Unprefixed names, <code>function_exists</code> on own code</td><td>Licence handlers gone; render helpers moved to <code>VBB\Render</code>; main class <code>Video_Background_Block_Plugin</code>; uninstall in <code>uninstall.php</code></td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>Outside checklist</td><td><code>extract( $attributes )</code>, <code>LIKE</code> without <code>esc_like</code>, dead fallback code</td><td>Explicit attribute reads with the same defaults; <code>$wpdb->esc_like</code>; dead template fallback code removed</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>TRL-1, TRL-4</td><td>Pro option lists and lock controls in Free</td><td>Done earlier (<code>cc5e7ce</code>); runtime kept so saved Pro content still renders</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>RDM-1, PRV-3, SVC-1, SVC-4</td><td>Free/Pro mixed up, services missing</td><td>Readme and dashboard texts say what is Free and what is Pro; readme External services lists Template Library, Google Fonts, YouTube/Vimeo, Freemius checkout; logos bundled in <code>assets/images</code></td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>LIB-1, LIB-3, LIB-4</td><td>No library list, unused files</td><td>Readme <code>== Third-Party Libraries ==</code>; production build (no source maps, no icon chunks, no Ace editor, no unused Pro CSS)</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>LIC-2, LIC-4</td><td>Source traceability</td><td>Readme Source Code section names bpl-tools <b>3.0.0</b>, and the build now really uses 3.0.0</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>PROC-4</td><td>CI</td><td>Workflow updated for the new file list (<code>assets</code>, <code>uninstall.php</code>)</td><td><span class="tag ok">Fixed</span></td></tr>
+	<tr><td>RDM-3</td><td>Version bump to 3.0.2 + changelog</td><td>Not done: you asked for no version change</td><td><span class="tag warn">Left for release</span></td></tr>
+	<tr><td>LIC-3</td><td>Git tag <code>3.0.2</code></td><td>Not done: needs commit and push</td><td><span class="tag warn">Left for release</span></td></tr>
+	<tr><td>TRL-3</td><td>Several upsell cards in one sidebar</td><td>Not changed: would change the editor UI; needs your decision</td><td><span class="tag warn">Decision</span></td></tr>
+	<tr><td>TRL-5, REM-3, SVC-2</td><td>Shortcode lock, template videos on bblockswp.com, SiteGround captcha</td><td>Kept by design / outside the code (disclosed in the readme)</td><td><span class="tag warn">By design</span></td></tr>
+</table>
+
+<h2>2. Old users: regression test</h2>
+<p>Kit: <code>.claude/testing/regression</code>. Fixtures cover 1.0.x content, string-saved attributes, Pro-saved sections, YouTube, Vimeo,
+nested sections, embeds and forms, hostile values, Free and Pro layers, the default block and the shortcode, plus the site's own pages.
+Each page was captured on desktop, tablet and mobile and opened in the editor, then compared with <code>baseline/current-d79f865.json</code>.</p>
+
+<table>
+	<tr><th>Check</th><th>Result</th></tr>
+	<tr><td>Frontend HTML, computed CSS, video sources, iframes, assets, console (22 pages × 3 devices)</td><td><span class="tag ok">Same</span> except the 3 items below</td></tr>
+	<tr><td>Editor: block validity, "unsaved changes" state, canvas (22 pages)</td><td><span class="tag ok">Same</span> (no invalid block)</td></tr>
+	<tr><td>Editor UI: every sidebar panel and label, toolbars, layer panels, Shortcodes editor</td><td><span class="tag ok">Same</span></td></tr>
+	<tr><td>Screenshots</td><td><span class="tag ok">Block area same</span>. Tablet shots move down because the theme menu got two more pages (page 486 and a "Sticky Content" demo page that were added to the site), not because of the plugin</td></tr>
+</table>
+
+<h3>Differences found, and why they are fine</h3>
+<table>
+	<tr><th>Where</th><th>What</th><th>Verdict</th></tr>
+	<tr><td>Overlay "noise" (Pro-saved section)</td><td>The production CSS minifier rewrote the gradient stops. It drew the same, but the computed value changed.</td><td><span class="tag ok">Fixed</span> with <code>cssnano.config.js</code> (gradients kept as written). Re-checked in Chrome: computed value is again identical to the baseline.</td></tr>
+	<tr><td><code>badEmbeds</code>, <code>hostile</code> fixtures</td><td>Broken URLs are now cleaned by <code>esc_url</code> in <code>data-*</code> attributes: <code>not a url</code> → <code>http://not%20a%20url</code>, <code>a.jpg) no-repeat;}</code> → <code>a.jpg)%20no-repeat;</code></td><td><span class="tag ok">Intended</span> (SEC-3). Only invalid values change; the result on the page is the same (no video, same poster). Every valid URL in every fixture is unchanged.</td></tr>
+	<tr><td>Page 350 (imported template)</td><td>More CORS errors for bblockswp.com posters in the console</td><td><span class="tag ok">Not the plugin</span>: bblockswp.com captcha (known SVC-2), varies per run</td></tr>
+</table>
+
+<div class="pair">
+	<figure><img src="img/front-proSelfFull-desktop-before.jpg" alt="Pro-saved section before"><figcaption>Pro-saved section (noise overlay, Pro fields): before</figcaption></figure>
+	<figure><img src="img/front-proSelfFull-desktop-after.jpg" alt="Pro-saved section after"><figcaption>after</figcaption></figure>
+	<figure><img src="img/front-layersPro-desktop-before.jpg" alt="Pro layers before"><figcaption>Pro layers (word by word, counter, repeat): before</figcaption></figure>
+	<figure><img src="img/front-layersPro-desktop-after.jpg" alt="Pro layers after"><figcaption>after</figcaption></figure>
+	<figure><img src="img/front-legacy1x-desktop-before.jpg" alt="1.0.x content before"><figcaption>1.0.x content: before</figcaption></figure>
+	<figure><img src="img/front-legacy1x-desktop-after.jpg" alt="1.0.x content after"><figcaption>after</figcaption></figure>
+	<figure><img src="img/front-layersFree-mobile-before.jpg" alt="Free layers mobile before"><figcaption>Free layers, mobile: before</figcaption></figure>
+	<figure><img src="img/front-layersFree-mobile-after.jpg" alt="Free layers mobile after"><figcaption>after</figcaption></figure>
+	<figure><img src="img/editor-layersPro-editor-desktop-before.jpg" alt="Editor before"><figcaption>Editor, Pro layers: before</figcaption></figure>
+	<figure><img src="img/editor-layersPro-editor-desktop-after.jpg" alt="Editor after"><figcaption>after (block valid, nothing marked as changed)</figcaption></figure>
+	<figure><img src="img/ui-layer-core-heading-settings-00-typographynew-before.jpg" alt="Typography panel before"><figcaption>Layer Typography panel: before</figcaption></figure>
+	<figure><img src="img/ui-layer-core-heading-settings-00-typographynew-after.jpg" alt="Typography panel after"><figcaption>after (same; Google Fonts setting is ON on this site)</figcaption></figure>
+</div>
+
+<h2>3. Admin UI: intended changes</h2>
+<table>
+	<tr><th>Screen</th><th>Change</th></tr>
+	<tr><td>Plugins screen</td><td>The freemius <b>Opt In</b> link is gone. <b>Upgrade to Pro</b> link unchanged.</td></tr>
+	<tr><td>Dashboard header</td><td>No <b>Our Plugins</b> link (same as animated-text-block). An old <code>#/our-plugins</code> link opens Welcome.</td></tr>
+	<tr><td>Welcome</td><td>Description, supports chips and Getting Started steps say Free = self-hosted video, layers, templates; YouTube/Vimeo/advanced overlays = Pro. Pro features list without items that are free.</td></tr>
+	<tr><td>Pricing / Feature Comparison</td><td>Same design, data from the plugin (no server call). Three rows that are free in both plans (overlay colour, height, padding) are no longer listed as plan differences.</td></tr>
+	<tr><td>Settings</td><td>New <b>Load Google Fonts</b> card above the Danger Zone.</td></tr>
+	<tr><td>Template Library</td><td>Unchanged. It shows the Connect screen on this site because the site is disconnected (<code>template_consent: false</code>), as before this work.</td></tr>
+</table>
+
+<div class="pair">
+	<figure><img src="img/ui-admin-dashboard-welcome-before.jpg" alt="Welcome before"><figcaption>Welcome: before</figcaption></figure>
+	<figure><img src="img/ui-admin-dashboard-welcome-after.jpg" alt="Welcome after"><figcaption>after</figcaption></figure>
+	<figure><img src="img/ui-admin-dashboard-settings-before.jpg" alt="Settings before"><figcaption>Settings: before</figcaption></figure>
+	<figure><img src="img/dash-settings.jpg" alt="Settings after"><figcaption>after: Load Google Fonts card</figcaption></figure>
+	<figure><img src="img/ui-admin-dashboard-pricing-before.jpg" alt="Pricing before"><figcaption>Pricing (live API): before</figcaption></figure>
+	<figure><img src="img/ui-admin-dashboard-pricing-after.jpg" alt="Pricing after"><figcaption>after (bundled data)</figcaption></figure>
+	<figure><img src="img/ui-admin-plugins-before.jpg" alt="Plugins before"><figcaption>Plugins screen: before (Opt In link)</figcaption></figure>
+	<figure><img src="img/ui-admin-plugins-after.jpg" alt="Plugins after"><figcaption>after</figcaption></figure>
+</div>
+
+<h2>4. Targeted tests</h2>
+<table>
+	<tr><th>Test</th><th>Result</th></tr>
+	<tr><td>Dashboard pages Welcome, Demos, Pricing, Feature Comparison, Settings: outside requests</td><td><span class="tag ok">Pass</span> none from the plugin (only the WordPress admin-bar Gravatar)</td></tr>
+	<tr><td>Dashboard logo and thumbnail from <code>assets/images</code></td><td><span class="tag ok">Pass</span> both load</td></tr>
+	<tr><td><code>#/our-plugins</code></td><td><span class="tag ok">Pass</span> opens <code>#/welcome</code></td></tr>
+	<tr><td>Google Fonts first value on update</td><td><span class="tag ok">Pass</span> ON here, because page 350 uses Google fonts (the scan found fonts only on page 350; the other 3 pages with a section have none)</td></tr>
+	<tr><td>Google Fonts ON → frontend of page 350</td><td><span class="tag ok">Pass</span> 7 font stylesheets, 13 font requests (same as before)</td></tr>
+	<tr><td>Toggle OFF (AJAX) → frontend</td><td><span class="tag ok">Pass</span> 0 links, 0 requests to Google; message "Google Fonts are off…"</td></tr>
+	<tr><td>Toggle OFF → editor</td><td><span class="tag ok">Pass</span> no font links; the editor gets the "off" flag with the link to the setting</td></tr>
+	<tr><td>Toggle ON again → frontend and editor</td><td><span class="tag ok">Pass</span> fonts load again (14 links in the editor)</td></tr>
+	<tr><td>Save with a wrong nonce</td><td><span class="tag ok">Pass</span> HTTP 403</td></tr>
+	<tr><td>Uninstall, "Delete data" toggle missing / off</td><td><span class="tag ok">Pass</span> nothing deleted</td></tr>
+	<tr><td>Uninstall, toggle on</td><td><span class="tag ok">Pass</span> the 4 plugin options deleted; pages, posts and media kept</td></tr>
+	<tr><td>Uninstall, toggle on while Pro is active</td><td><span class="tag ok">Pass</span> nothing deleted (Pro uses the same options)</td></tr>
+	<tr><td>Activate Pro (local copy) while Free is active</td><td><span class="tag ok">Pass</span> no fatal error, no warnings; next request runs Pro only (Free stays inactive), pages load Pro's files, HTTP 200 everywhere</td></tr>
+	<tr><td>Deactivate Pro</td><td><span class="tag ok">Pass</span> Free runs again and renders the pages</td></tr>
+	<tr><td>Render every post with full error reporting</td><td><span class="tag ok">Pass</span> 0 notices/warnings from the plugin</td></tr>
+	<tr><td><code>php -l</code>, eslint, phpcs PHP 7.4 compatibility, phpcs security sniffs</td><td><span class="tag ok">Pass</span> security: 0 errors (5 warnings for WordPress's own <code>?title=</code>/<code>?content=</code> new-page prefill)</td></tr>
+</table>
+
+<figure class="one"><img src="img/editor-fonts-off.jpg" alt="Editor with Google Fonts off"><figcaption>Editor with Google Fonts OFF: text falls back to the theme's fonts, nothing is loaded from Google. On this site the setting was switched back ON after the test.</figcaption></figure>
+
+<h2>5. What you need to know</h2>
+<ul>
+	<li><b>Restart <code>npm start</code>.</b> The running watcher still uses the old webpack config and writes development files into <code>build/</code> as soon as something in <code>src/</code> or bpl-tools changes. The <code>build/</code> in the folder now is the tested production build.</li>
+	<li><b>Release steps still to do:</b> version 3.0.2 and a changelog entry (RDM-3), commit, then git tag <code>3.0.2</code> (LIC-3). Build with bpl-tools v3.0.0, as the readme says.</li>
+	<li><b>Pro plugin:</b> Pro still contains freemius and checks <code>function_exists( 'bvbb_fs' )</code>. Free no longer defines it, which is fine: Free stays inactive while Pro is active (tested). Pro needs its own WP.org-style clean-up later.</li>
+	<li><b>Template import as a non-admin</b> (kses path) was not run in the browser: this site is disconnected from the Template Library and bblockswp.com shows a captcha to this machine. Administrators keep the full HTML, as before.</li>
+	<li>The Danger Zone list (bpl-tools text) still names "posts", "taxonomy terms" and "tracking data", but the plugin only deletes its 4 options. This was already so before; not changed.</li>
+	<li>The "Upgrade to Pro" link still has <code>utm_campaign=bfcm2026</code> (marketing decision, not changed).</li>
+</ul>
+
+<h2>6. Raw data</h2>
+<ul>
+	<li><a href="data/frontend-diff-vs-baseline.txt">Frontend diff vs baseline</a> (taken before the gradient fix; the gradient line is fixed since)</li>
+	<li><a href="data/ui-diff-vs-baseline.txt">UI diff vs baseline</a></li>
+	<li><a href="data/targeted-tests.json">Targeted tests (JSON)</a></li>
+	<li><a href="data/screenshot-pixel-diff.json">Screenshot pixel difference per shot</a></li>
+	<li>New capture after the fixes: <code>.claude/baseline/after-wporg-fixes.json</code>, <code>.claude/baseline/ui-after-wporg-fixes.json</code></li>
+</ul>
+
+</main>
+</body>
+</html>

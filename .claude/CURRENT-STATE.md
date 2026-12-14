@@ -10,6 +10,14 @@ consent round) and now give **identical** frontend HTML, computed CSS, videos, i
 devices, and identical editor results. The only differences were fixture text wording and an editor sidebar that was open in
 the older run. A second capture of three pages 15 minutes later was also identical (the kit is deterministic).
 
+> **Update 2026-12-14 (uncommitted WP.org fix round):** freemius-lite removed, Google Fonts opt-in, bundled product data,
+> text domain `video-background-block`, `esc_url` in `render.php`, production build. Old users' frontend and editor were
+> re-captured and match this baseline except the intended changes listed in
+> [screenshots/wporg-fixes/index.html](screenshots/wporg-fixes/index.html). New captures:
+> [baseline/after-wporg-fixes.json](baseline/after-wporg-fixes.json), [baseline/ui-after-wporg-fixes.json](baseline/ui-after-wporg-fixes.json).
+> Expected diffs vs `current-d79f865.json` from now on: `badEmbeds`/`hostile` `data-*` URLs (esc_url), Welcome texts,
+> Settings Google Fonts card, no "Opt In" plugin-row link.
+
 This file supersedes the parts of [OLD-USER-BASELINE.md](OLD-USER-BASELINE.md) and [EDITOR-ALL-OPTIONS.md](EDITOR-ALL-OPTIONS.md)
 that changed since `2ceea8e`. Everything else in those files is still true.
 

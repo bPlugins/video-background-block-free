@@ -9,204 +9,95 @@
  * Author URI: https://bplugins.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: video-background
- * @fs_free_only /vendor/freemius-lite
+ * Text Domain: video-background-block
  */
 
 // ABS PATH
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/**
- * Optional: deactivate free/pro duplicates on activation (your logic kept)
- */
-register_activation_hook( __FILE__, function () {
-	if ( ! function_exists( 'is_plugin_active' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	}
-
-	if ( is_plugin_active( 'video-background-block/index.php' ) ) {
-		deactivate_plugins( 'video-background-block/index.php' );
-	}
-	if ( is_plugin_active( 'video-background-block-pro/index.php' ) ) {
-		deactivate_plugins( 'video-background-block-pro/index.php' );
-	}
-});
-
-if ( function_exists( 'bvbb_fs' ) ) {
-	bvbb_fs()->set_basename( true, __FILE__ );
-} else {
+// When Video Background Block Pro is active it replaces this free plugin, so the free code does not load.
+// Pro declares the same constants, classes and functions (VBB_DIR_PATH, VBB\GetCSS, VBB_Admin_Menu, …), so they must
+// never be loaded twice. Keep the VBB_* constant names and the includes/ file paths: while Pro is being activated
+// next to this plugin, Pro's require_once calls go through VBB_DIR_PATH to these same files and skip them.
+if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( 'active_plugins', [] ), true ) || ( is_multisite() && array_key_exists( 'video-background-block-pro/index.php', (array) get_site_option( 'active_sitewide_plugins', [] ) ) ) ) ) {
 
 	// Constant
-	define(
-		'VBB_VERSION',
-		isset( $_SERVER['HTTP_HOST'] ) &&
-		(
-			'localhost' === $_SERVER['HTTP_HOST'] ||
-			'plugins.local' === $_SERVER['HTTP_HOST']
-		)
-			? time()
-			: '3.0.1'
-	);
-
+	define( 'VBB_VERSION', '3.0.1' );
 	define( 'VBB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'VBB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-
-
-	if ( ! function_exists( 'bvbb_fs' ) ) {
-		function bvbb_fs() {
-			global $bvbb_fs;
-
-			if ( ! isset( $bvbb_fs ) ) {
-				$fs_lite = VBB_DIR_PATH . '/vendor/freemius-lite/start.php';
-				if ( file_exists( $fs_lite ) ) {
-					require_once $fs_lite;
-				} else {
-					// Freemius files missing -> avoid fatal
-					return null;
-				}
-
-				$bvbbConfig = array(
-					'id'                  => '20161',
-					'slug'                => 'video-background-block',
-					'premium_slug'        => 'video-background-block-pro',
-					'type'                => 'plugin',
-					'public_key'          => 'pk_c450cd26984f6b711540a633d4fa1',
-					'is_premium'          => false,
-					'premium_suffix'      => 'Pro',
-					'has_premium_version' => true,
-					'has_addons'          => false,
-					'has_paid_plans'      => true,
-					'menu'                => array(
-						'slug'       => 'video-background-block-dashboard',
-						'first-path' => 'admin.php?page=video-background-block-dashboard#/welcome',
-						'contact'    => false,
-						'support'    => false,
-					),
-				);
-
-				$bvbb_fs =  fs_lite_dynamic_init( $bvbbConfig );
-			}
-
-			return $bvbb_fs;
-		}
-
-		// Init Freemius.
-		bvbb_fs();
-		do_action( 'bvbb_fs_loaded' );
-	}
-
-	
-
 	// Required files
 	require_once VBB_DIR_PATH . 'includes/GetCSS.php';
+	require_once VBB_DIR_PATH . 'includes/Render.php';
 	require_once VBB_DIR_PATH . 'includes/Layers.php';
 	require_once VBB_DIR_PATH . 'includes/Templates/Templates.php';
 	require_once VBB_DIR_PATH . 'includes/adminMenu.php';
-	require_once VBB_DIR_PATH . 'includes/class-vbb-promo-banner.php';
-	require_once VBB_DIR_PATH . 'includes/admin/Deal.php';
 
 
-	if ( ! class_exists( 'VBBPlugin' ) ) {
-		class VBBPlugin {
-			public function __construct() {
-				add_action( 'init', array( $this, 'onInit' ) );
-				add_action( 'enqueue_block_editor_assets', array( $this, 'enqueueTemplateLibrary' ) );
+	// Declared directly (no class_exists() wrapper): the name carries this plugin's full prefix, and the Pro plugin uses its own class (VBBPlugin).
+	class Video_Background_Block_Plugin {
+		public function __construct() {
+			add_action( 'init', array( $this, 'onInit' ) );
+			add_action( 'enqueue_block_editor_assets', array( $this, 'enqueueTemplateLibrary' ) );
 
-				add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
+			add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
 			add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
 			add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
 
-				// "Delete data on uninstall" (dashboard → Settings). When a plugin is deleted, WordPress loads this file and
-				// fires uninstall_{basename}, so the cleanup listens to that action. No uninstall.php on purpose: WordPress
-				// would then skip the uninstall callback that the Freemius SDK registers for sites that opted in.
-				add_action( 'uninstall_' . plugin_basename( __FILE__ ), [ __CLASS__, 'onUninstall' ] );
-				add_action( 'admin_init', [ $this, 'registerUninstall' ] );
+			// "Delete data on uninstall" (dashboard → Settings) is handled by uninstall.php.
+		}
+
+
+		public function onInit() {
+			register_block_type( __DIR__ . '/build' );
+		}
+
+		/** "Video Background Templates" header button (src/template-library, includes/Templates/Templates.php). */
+		public function enqueueTemplateLibrary() {
+			if ( ! current_user_can( 'edit_posts' ) ) {
+				return;
 			}
 
-			/**
-			 * WordPress fires the uninstall action only if the plugin has an uninstall callback. Register one when the admin
-			 * asked for data deletion and none exists yet; an existing callback (Freemius) is never replaced.
-			 */
-			public function registerUninstall() {
-				if ( ! get_option( 'vbbDeleteDataOnUninstall', false ) ) {
-					return;
-				}
-				$registered = (array) get_option( 'uninstall_plugins', [] );
-				if ( empty( $registered[ plugin_basename( __FILE__ ) ] ) ) {
-					register_uninstall_hook( __FILE__, [ __CLASS__, 'onUninstall' ] );
-				}
+			$assetFile = VBB_DIR_PATH . 'build/template-library.asset.php';
+
+			if ( ! file_exists( $assetFile ) ) {
+				return;
 			}
 
-			/** Removes only the plugin's own settings. Pages, posts, "Shortcodes" (vbb) posts and media are kept. */
-			public static function onUninstall() {
-				$sites = is_multisite() ? get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) : [ 0 ];
-				foreach ( $sites as $siteId ) {
-					if ( $siteId ) {
-						switch_to_blog( $siteId );
-					}
-					if ( get_option( 'vbbDeleteDataOnUninstall', false ) ) {
-						delete_option( 'vbbFavoritesTemplates' );
-						delete_option( 'vbbOptions' ); // Template Library connection (template_consent)
-						delete_option( 'vbbDeleteDataOnUninstall' );
-					}
-					if ( $siteId ) {
-						restore_current_blog();
-					}
-				}
-			}
+			$asset = require $assetFile;
 
+			wp_enqueue_script(
+				'vbb-template-library',
+				VBB_DIR_URL . 'build/template-library.js',
+				array_merge( $asset['dependencies'], [ 'wp-util' ] ),
+				$asset['version'],
+				false
+			);
 
-			public function onInit() {
-				register_block_type( __DIR__ . '/build' );
-			}
+			wp_enqueue_style(
+				'vbb-template-library',
+				VBB_DIR_URL . 'build/template-library.css',
+				[],
+				$asset['version']
+			);
 
-			/** "Video Background Templates" header button (src/template-library, includes/Templates/Templates.php). */
-			public function enqueueTemplateLibrary() {
-				if ( ! current_user_can( 'edit_posts' ) ) {
-					return;
-				}
+			wp_set_script_translations( 'vbb-template-library', 'video-background-block', VBB_DIR_PATH . 'languages' );
 
-				$assetFile = VBB_DIR_PATH . 'build/template-library.asset.php';
+			// The nonce, and the Template Library's connection state (nothing is requested from the template server
+			// until an administrator clicks Connect; see includes/Templates/Templates.php).
+			wp_add_inline_script(
+				'vbb-template-library',
+				'const vbbtemplatenonce = "' . esc_js( wp_create_nonce( 'vbb_template' ) ) . '"; window.vbbTemplateLibrary = ' . wp_json_encode( [
+					'consent' => [
+						'granted'  => \VBB\Templates\Templates::has_consent(),
+						'canGrant' => current_user_can( 'manage_options' ),
+					],
+				] ) . ';',
+				'before'
+			);
+		}
 
-				if ( ! file_exists( $assetFile ) ) {
-					return;
-				}
-
-				$asset = require $assetFile;
-
-				wp_enqueue_script(
-					'vbb-template-library',
-					VBB_DIR_URL . 'build/template-library.js',
-					array_merge( $asset['dependencies'], [ 'wp-util' ] ),
-					$asset['version'],
-					false
-				);
-
-				wp_enqueue_style(
-					'vbb-template-library',
-					VBB_DIR_URL . 'build/template-library.css',
-					[],
-					$asset['version']
-				);
-
-				wp_set_script_translations( 'vbb-template-library', 'video-background', VBB_DIR_PATH . 'languages' );
-
-				// The nonce, and the Template Library's connection state (nothing is requested from the template server
-				// until an administrator clicks Connect; see includes/Templates/Templates.php).
-				wp_add_inline_script(
-					'vbb-template-library',
-					'const vbbtemplatenonce = "' . esc_js( wp_create_nonce( 'vbb_template' ) ) . '"; window.vbbTemplateLibrary = ' . wp_json_encode( [
-						'consent' => [
-							'granted'  => \VBB\Templates\Templates::has_consent(),
-							'canGrant' => current_user_can( 'manage_options' ),
-						],
-					] ) . ';',
-					'before'
-				);
-			}
-		
-			function defaultTitle( $title, $post ) {
+		function defaultTitle( $title, $post ) {
 			if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
 				return sanitize_text_field( wp_unslash( $_GET['title'] ) );
 			}
@@ -222,33 +113,18 @@ if ( function_exists( 'bvbb_fs' ) ) {
 
 		function pluginActionLinks( $links, $file ) {
 			if( plugin_basename( __FILE__ ) === $file ) {
-				if ( \VBB\Admin\Deal::isActive() ) {
-					$links['bfcm-deal'] = sprintf(
-						'<a href="%s" style="%s">%s</a>',
-						esc_url( \VBB\Admin\Deal::url() ),
-						'color: #dc2626; font-weight: 700;',
-						sprintf(
-							/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-							__( 'Get Pro Now and Save %s in this BFCM!', 'video-background' ),
-							\VBB\Admin\Deal::offText()
-						)
-					);
-				} else {
-					$goProLink = 'https://bplugins.com/products/video-background-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+				$goProLink = 'https://bplugins.com/products/video-background-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
 
-					$links['help-and-demos'] = sprintf(
-						'<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-						esc_url( $goProLink ),
-						'color:#d63638;font-weight:bold;',
-						__( 'Upgrade to Pro', 'video-background' )
-					);
-				}
+				$links['help-and-demos'] = sprintf(
+					'<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+					esc_url( $goProLink ),
+					'color:#d63638;font-weight:bold;',
+					esc_html__( 'Upgrade to Pro', 'video-background-block' )
+				);
 			}
- 
+
 			return $links;
 		}
-
-		}
-		new VBBPlugin;
 	}
+	new Video_Background_Block_Plugin;
 }

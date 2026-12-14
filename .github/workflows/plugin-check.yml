@@ -20,9 +20,9 @@ env:
   # wordpress.org slug; the repo folder is named video-background-block-free.
   PLUGIN_SLUG: video-background-block
   # Shipped files, as in `npm run zip`.
-  RELEASE_FILES: build includes languages vendor index.php readme.txt
+  RELEASE_FILES: assets build includes languages index.php uninstall.php readme.txt
   # Shipped PHP for phpcs.
-  PHP_FILES: index.php includes build/render.php vendor
+  PHP_FILES: index.php uninstall.php includes build/render.php
 
 jobs:
   plugin-check:

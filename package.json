@@ -12,22 +12,17 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/video-background.pot --exclude=\"src\" && cp ./languages/video-background.pot ./languages/video-background-en_US.po",
+		"i18n-pot": "wp i18n make-pot . languages/video-background-block.pot --exclude=\"src,build-tools,.claude,.github\"",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "zip -r video-background-block.zip build includes languages vendor index.php readme.txt",
-		"bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
-		"fs-deploy": "gulp freemius-deploy"
+		"zip": "rm -f video-background-block.zip && zip -r video-background-block.zip assets build includes languages index.php uninstall.php readme.txt",
+		"bundle": "npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^31.4.0",
-		"del": "^8.0.1",
-		"dotenv": "^16.6.1",
-		"eslint-webpack-plugin": "^5.0.2",
-		"gulp": "^5.0.1",
-		"gulp-freemius-deploy": "^1.0.11"
+		"eslint-webpack-plugin": "^5.0.2"
 	},
 	"dependencies": {
 		"animate.css": "^4.1.1",

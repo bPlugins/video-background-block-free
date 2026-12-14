@@ -39,11 +39,11 @@ class Templates {
 	/** Connect (allow=1) or disconnect (allow=0) the Template Library. Administrators only. */
 	public function templateConsent() {
 		if ( ! check_ajax_referer( 'vbb_template', '_wpnonce', false ) ) {
-			wp_send_json_error( __( 'Invalid Request', 'video-background' ) );
+			wp_send_json_error( __( 'Invalid Request', 'video-background-block' ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'Only an administrator can connect the Template Library.', 'video-background' ) );
+			wp_send_json_error( __( 'Only an administrator can connect the Template Library.', 'video-background-block' ) );
 		}
 
 		$options = (array) get_option( self::OPTIONS_KEY, [] );
@@ -91,28 +91,6 @@ class Templates {
 
 	private static function api() {
 		return untrailingslashit( (string) apply_filters( 'vbb_template_library_api', self::API ) );
-	}
-
-	private static function getLocalData() {
-		static $data = null;
-		if ( null === $data ) {
-			$file = __DIR__ . '/templates-data.json';
-			if ( file_exists( $file ) ) {
-				$data = json_decode( file_get_contents( $file ) );
-			}
-		}
-		return $data;
-	}
-
-	private static function getLocalTaxonomies() {
-		static $tax = null;
-		if ( null === $tax ) {
-			$file = __DIR__ . '/taxonomies-data.json';
-			if ( file_exists( $file ) ) {
-				$tax = json_decode( file_get_contents( $file ) );
-			}
-		}
-		return $tax;
 	}
 
 	private static function get( $path, $query = [] ) {
@@ -178,12 +156,6 @@ class Templates {
 			}
 		}
 
-		// Fallback to bundled local taxonomies (26 categories for video-background-block)
-		$localTax = self::getLocalTaxonomies();
-		if ( $localTax && isset( $localTax->{$typeFilter} ) ) {
-			wp_send_json_success( $localTax );
-		}
-
 		wp_send_json_error( 'Failed to load template categories' );
 	}
 
@@ -207,17 +179,6 @@ class Templates {
 				}
 			}
 			self::$catCounts = array_count_values( $categories );
-			return array_unique( $categories );
-		}
-
-		$local = self::getLocalData();
-		if ( $local && isset( $local->patterns ) ) {
-			$categories = [];
-			foreach ( $local->patterns as $pattern ) {
-				if ( isset( $pattern->category ) && is_array( $pattern->category ) ) {
-					$categories = array_merge( $categories, $pattern->category );
-				}
-			}
 			return array_unique( $categories );
 		}
 
@@ -254,43 +215,6 @@ class Templates {
 			wp_send_json_success( self::lockPro( $body ) );
 		}
 
-		// Fallback to bundled local templates
-		$local = self::getLocalData();
-		if ( $local && isset( $local->patterns ) ) {
-			$items = $local->patterns;
-
-			if ( 'all' !== $category && '' !== $category ) {
-				$items = array_values( array_filter( $items, function ( $item ) use ( $category ) {
-					return isset( $item->category ) && is_array( $item->category ) && in_array( $category, $item->category, true );
-				} ) );
-			}
-
-			if ( '' !== $search ) {
-				$terms = array_filter( array_map( 'trim', explode( ' ', strtolower( $search ) ) ) );
-				$items = array_values( array_filter( $items, function ( $item ) use ( $terms ) {
-					$cats = isset( $item->category ) && is_array( $item->category ) ? implode( ' ', $item->category ) : '';
-					$keys = isset( $item->keywords ) && is_array( $item->keywords ) ? implode( ' ', $item->keywords ) : '';
-					$haystack = strtolower( ( $item->title ?? '' ) . ' ' . $cats . ' ' . $keys );
-					foreach ( $terms as $t ) {
-						if ( false !== strpos( $haystack, $t ) ) {
-							return true;
-						}
-					}
-					return false;
-				} ) );
-			}
-
-			$total = count( $items );
-			$paged = array_slice( $items, $start * $perPage, $perPage );
-
-			$response = (object) [
-				'count'    => $total,
-				'patterns' => $paged,
-			];
-
-			wp_send_json_success( self::lockPro( $response ) );
-		}
-
 		wp_send_json_error( 'Failed to load templates' );
 	}
 
@@ -313,8 +237,14 @@ class Templates {
 		self::guard( true ); // copies the template's images from the template host into the media library
 
 		try {
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks above.
-			$content = wp_unslash( $_POST['original_content'] ?? '' );
+			// The nonce is verified in guard(); the content is filtered below.
+			$content = isset( $_POST['original_content'] ) && is_string( $_POST['original_content'] ) ? wp_unslash( $_POST['original_content'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+			// The same filter WordPress applies when this user saves a post: users without unfiltered_html get
+			// wp_kses_post() (it keeps the block comments), users with it keep the markup as it is.
+			if ( ! current_user_can( 'unfiltered_html' ) ) {
+				$content = wp_kses_post( $content );
+			}
 
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
 
@@ -341,12 +271,6 @@ class Templates {
 
 		if ( ! is_wp_error( $body ) && $body && isset( $body->patterns ) && ! empty( $body->patterns ) ) {
 			wp_send_json_success( self::computeCounts( $body->patterns ) );
-		}
-
-		// Fallback to bundled local templates
-		$local = self::getLocalData();
-		if ( $local && isset( $local->patterns ) ) {
-			wp_send_json_success( self::computeCounts( $local->patterns ) );
 		}
 
 		wp_send_json_error( 'Failed to fetch templates' );

@@ -36,7 +36,7 @@ const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 	const layer = attributes?.vbbLayer || {};
 
 	// Free plugin: free controls are in the panels, Pro ones are replaced by an AdvertiseCard.
-	const badge = __('New', 'video-background');
+	const badge = __('New', 'video-background-block');
 
 	/** `replace` for controls that return their whole value (Typography), where cleared means absent. */
 	const update = (section, changes, replace = false) => setAttributes({
@@ -51,44 +51,44 @@ const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 		{/* Only while selected, or every block's panels would pile into the sidebar. */}
 		{isSelected && <InspectorControls>
 			<AccordionGroup>
-				{canCarryTypography(name) && <PanelBody title={__('Typography', 'video-background')} initialOpen={false} badge={badge}>
+				{canCarryTypography(name) && <PanelBody title={__('Typography', 'video-background-block')} initialOpen={false} badge={badge}>
 					<TypographyPanel {...panelProps} />
 				</PanelBody>}
 
-				<PanelBody title={__('Animation', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Animation', 'video-background-block')} initialOpen={false} badge={badge}>
 					<AnimationPanel {...panelProps} />
 				</PanelBody>
 
-				<PanelBody title={__('Loop Animation', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Loop Animation', 'video-background-block')} initialOpen={false} badge={badge}>
 					<LoopPanel {...panelProps} />
 				</PanelBody>
 
-				{WORD_STAGGER_BLOCKS.includes(name) && <PanelBody title={__('Word by Word', 'video-background')} initialOpen={false} badge={badge}>
+				{WORD_STAGGER_BLOCKS.includes(name) && <PanelBody title={__('Word by Word', 'video-background-block')} initialOpen={false} badge={badge}>
 					<WordStaggerPanel {...panelProps} />
 				</PanelBody>}
 
-				{canCarryCounter(name) && <PanelBody title={__('Number Counter', 'video-background')} initialOpen={false} badge={badge}>
+				{canCarryCounter(name) && <PanelBody title={__('Number Counter', 'video-background-block')} initialOpen={false} badge={badge}>
 					<CountPanel {...panelProps} />
 				</PanelBody>}
 
-				<PanelBody title={__('Hover & Click', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Hover & Click', 'video-background-block')} initialOpen={false} badge={badge}>
 					<InteractivityPanel {...panelProps} />
 				</PanelBody>
 
-				<PanelBody title={__('Layout & Sizing', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Layout & Sizing', 'video-background-block')} initialOpen={false} badge={badge}>
 					<ToggleControl
-						label={__('Fit to Content', 'video-background')}
+						label={__('Fit to Content', 'video-background-block')}
 						checked={Boolean(layer.fitContent)}
 						onChange={val => update('fitContent', val, true)}
-						help={__('Shrinks the block to hug its content instead of stretching full width.', 'video-background')}
+						help={__('Shrinks the block to hug its content instead of stretching full width.', 'video-background-block')}
 					/>
 				</PanelBody>
 
-				<PanelBody title={__('Position', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Position', 'video-background-block')} initialOpen={false} badge={badge}>
 					<PositionPanel {...panelProps} />
 				</PanelBody>
 
-				<PanelBody title={__('Responsive', 'video-background')} initialOpen={false} badge={badge}>
+				<PanelBody title={__('Responsive', 'video-background-block')} initialOpen={false} badge={badge}>
 					<ResponsivePanel {...panelProps} />
 				</PanelBody>
 			</AccordionGroup>

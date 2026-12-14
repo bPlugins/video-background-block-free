@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array(), 'version' => 'b50d605c2142d5baf8c5');
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return array('dependencies' => array(), 'version' => '0c0b42938f8101a7365a');

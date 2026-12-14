@@ -9,11 +9,11 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add self-hosted, YouTube, or Vimeo video backgrounds with customizable overlays and responsive controls.
+Add self-hosted video backgrounds to any section, with layer animations and a template library. YouTube, Vimeo and advanced overlays in Pro.
 
-=== Description ===
+== Description ==
 
-[Video Background Block](https://bplugins.com/products/video-background-block/)  lets you create beautiful sections with background videos directly in the Gutenberg editor. You can use self-hosted videos, YouTube videos, or Vimeo videos to build engaging hero sections, banners, landing pages, and promotional content without writing any code.
+[Video Background Block](https://bplugins.com/products/video-background-block/)  lets you create beautiful sections with background videos directly in the Gutenberg editor. You can use self-hosted videos (YouTube and Vimeo videos with Pro) to build engaging hero sections, banners, landing pages, and promotional content without writing any code.
 
 [Video Background](https://bplugins.com/products/video-background-block/) | [Live Demos](https://bplugins.com/products/video-background-block/#demos) | [Pricing](https://bplugins.com/products/video-background-block/pricing/)
 
@@ -21,7 +21,7 @@ The plugin is lightweight, easy to use, and works with the Block Editor. It also
 
 Whether you're creating a business website, portfolio, agency site, product landing page, or personal blog, Video Background Block helps you create eye-catching sections that improve the visual experience.
 
-=== Key Features – Free Version ===
+= Key Features – Free Version =
 
 The free version includes everything you need to get started with video backgrounds.
 
@@ -35,11 +35,11 @@ The free version includes everything you need to get started with video backgrou
 - **Loop Animations** – Add Pulse or Bounce loops with Slow, Normal, or Fast speed.
 - **Hover Effects** – Grow, Lift, or Fade blocks on hover with adjustable amount and speed.
 - **Click Actions** – Open a link or smoothly scroll to a section when a block is clicked.
-- **Layer Typography** – Pick Google Fonts for blocks inside the section.
+- **Layer Typography** – Pick Google Fonts for blocks inside the section. They load from Google only after an administrator turns on **Load Google Fonts** (Video Background > Help and Demos > Settings).
 - **Fit to Content & Absolute Position** – Size layers to their content or place them freely with X/Y offsets and z-index.
 - **Responsive Layer Controls** – Hide layers or turn off animations on desktop, tablet, or mobile.
 
-=== Video Background Block Pro – Unlock Premium Features ===
+= Video Background Block Pro – Get More Features =
 
 [Upgrade to pro](https://bplugins.com/products/video-background-block/pricing/) to unlock more customization and advanced video background controls.
 
@@ -71,7 +71,7 @@ The free version includes everything you need to get started with video backgrou
 
 [Try the Pro Version](https://bplugins.com/products/video-background-block/pricing/) – Unlock all premium features today!
 
-=== How to Use Video Background Block – Quick Start Guide ===
+= How to Use Video Background Block – Quick Start Guide =
 
 Getting started is easy!
 
@@ -81,7 +81,7 @@ Getting started is easy!
 
 3. Add the Video Background block.
 
-4. Select your video source and customize the settings from the right sidebar.
+4. Add your video and customize the settings from the right sidebar.
 
 5. Publish or update your page and enjoy your new video background.
 
@@ -89,7 +89,7 @@ For step-by-step installation instructions, see the **Installation** tab below.
 
 [Live Demos](https://bplugins.com/products/video-background-block/#demos) | [Explore Premium Features](https://bplugins.com/products/video-background-block/pricing/)
 
-=== Why Use Video Background Block? ===
+= Why Use Video Background Block? =
 
 * Works with **any WordPress theme**, out of the box
 * **Universal Shortcodes** — use it inside any page builder, not just Gutenberg
@@ -115,15 +115,42 @@ Have a feature request, found a bug, or just want to say hello? [Send us your fe
 
 == External services ==
 
-This plugin can connect to the service below. It is contacted only after the action described for it, and never just because the plugin is installed and active.
+This plugin can connect to the services below. Each one is contacted only in the case described for it, and never just because the plugin is installed and active.
+
+The prices and plan details on the Pricing and Feature Comparison pages of the plugin's dashboard (Video Background > Help and Demos) and the dashboard's images are bundled with the plugin: these pages make no request to bplugins.com, wordpress.org or any other server. The plugin has no usage tracking.
 
 = bPlugins Template Library (templates.bplugins.com) =
-Loads ready-made Video Background sections into the "Video Background Templates" library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
+The "Video Background Templates" button in the block editor opens a library of ready-made Video Background sections. The templates are stored on templates.bplugins.com, a service run by bPlugins (the plugin author).
 
-* **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails load from the same server in your browser without a referrer. When you import a template, its images are downloaded from bPlugins' template hosts (bplugins.com, bblockswp.com) into your Media Library; its videos stay on bblockswp.com and are loaded by your visitors' browsers.
+**The library asks for permission first.** Until an administrator allows it, opening the library only shows a "Connect to the Template Library" screen that lists what will be shared, and nothing is requested from the server. Templates load only after an administrator clicks **Connect**. Other users see "Only an administrator can connect the Template Library." The choice applies to the whole site, and an administrator can withdraw it at any time with **Disconnect** at the bottom of the library's sidebar; after that, nothing is requested until someone connects it again.
+
+* **When:** Only after an administrator clicked Connect, and only while someone opens, browses or searches the library, or imports a template.
+* **Data sent:** The plugin name and version, the template type, category, search keywords and results page. Your site address and your content are never sent. Template thumbnails load from the same server in your browser without a referrer, so the server sees your IP address, as any website does. Favorites are saved on your own site, and imports are not reported to the server.
+* **Importing a template:** Its images are copied from bPlugins' template hosts (bplugins.com, bblockswp.com) into your Media Library. Its videos stay on bblockswp.com and are loaded by your visitors' browsers.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= Google Fonts (fonts.googleapis.com, fonts.gstatic.com) =
+A block inside a Video Background section can use a Google font, chosen in its Typography settings. Google Fonts is a service run by Google.
+
+* **When:** Only while **Load Google Fonts** is on (Video Background > Help and Demos > Settings). It is off on new sites. On a site that already showed a Google font in a section before this setting existed, it starts on, so those pages look the same; an administrator can turn it off. While it is on, the font is loaded on the pages that show such a block, and in the block editor while the block is edited.
+* **Data sent:** The visitor's or editor's browser requests the font files, so Google receives its IP address, browser details and the requested font. Nothing else is sent. When the setting is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor's device has it.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= YouTube and Vimeo (youtube.com, youtube-nocookie.com, player.vimeo.com) =
+Choosing a YouTube or Vimeo video as a section background is a Pro feature. The free plugin still shows sections that were saved with one (for example while Pro was active), so they keep working.
+
+* **When:** Only on pages with a section whose video source is YouTube or Vimeo. The video's embedded player is loaded on those pages and in the block editor's preview. With "Use no-cookie domain" on, YouTube videos load from youtube-nocookie.com.
+* **Data sent:** The visitor's browser loads the player from YouTube or Vimeo, which receive its IP address, browser details and the video ID, and may set cookies. Vimeo videos are loaded with Vimeo's "do not track" option.
+* **YouTube:** terms of service https://www.youtube.com/t/terms, privacy policy https://policies.google.com/privacy
+* **Vimeo:** terms of service https://vimeo.com/terms, privacy policy https://vimeo.com/privacy
+
+= Freemius checkout (checkout.freemius.com) =
+The **Buy Now** buttons on the dashboard's Pricing and Feature Comparison pages open the Pro checkout, run by Freemius (bPlugins' payment provider), in a new browser tab. Nothing is sent before a button is clicked; the plugin itself sends nothing to Freemius.
+
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
 == Source Code ==
 
@@ -139,6 +166,21 @@ To build the plugin yourself, put both repositories side by side in one folder, 
 `git clone https://github.com/bPlugins/video-background-block-free.git`
 `cd bpl-tools && npm install && cd ..`
 `cd video-background-block-free && npm install && npm run build`
+
+The build uses `@wordpress/scripts` (webpack), configured in `package.json` and `webpack.config.js`; the small webpack helpers it uses are in `build-tools`.
+
+== Third-Party Libraries ==
+
+This plugin uses the following third-party libraries:
+
+* [Animate.css](https://github.com/animate-css/animate.css) 4.1.1 - MIT License. Compiled into `build/view.css`; gives the layer entry animations.
+* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.13.0 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 1.1.1 (https://github.com/jshttp/cookie) and set-cookie-parser (https://github.com/nfriedly/set-cookie-parser), and the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress). All MIT License.
+
+= bpl-tools =
+* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* License: GPL-2.0-or-later - https://www.gnu.org/licenses/gpl-2.0.html
+* Purpose: Shared library with the admin dashboard components and common block editor controls.
+* External services: The library contacts no service by itself in this plugin. Its only external link in use is the Freemius hosted checkout (see External services); product data is bundled with the plugin.
 
 == Installation ==
 
@@ -188,11 +230,11 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 1. Block settings panel — overview
 2. Block settings panel — advanced options
 3. Default video background view
-4. Pattern overlay in action
-5. Blend mode overlay example
-6. Animated overlay effect
-7. Cinematic vignette effect
-8. Playback speed set to 2x
+4. Pattern overlay in action (Pro)
+5. Blend mode overlay example (Pro)
+6. Animated overlay effect (Pro)
+7. Cinematic vignette effect (Pro)
+8. Playback speed set to 2x (Pro)
 9. Mobile App Launch
 10. Wearable Health Tracker
 11. Showroom Performance GT Collection

@@ -15,7 +15,7 @@ import { videoBGIcon } from '../utils/icons';
  * AdvertiseCard instead of leaving the editor.
  */
 
-const PLAN_LINK = '/wp-admin/admin.php?page=video-background-block-dashboard#/pricing';
+const PLAN_LINK = 'admin.php?page=video-background-block-dashboard#/pricing';
 
 /** A lookalike button until clicked: the shared component fetches on mount, so it only mounts on demand. */
 const TemplateLibrary = () => {
@@ -24,7 +24,7 @@ const TemplateLibrary = () => {
 	if (!opened) {
 		return <button className='bPlTemplatesButton' onClick={() => setOpened(true)}>
 			{videoBGIcon}
-			{__('Video Background Templates', 'video-background')}
+			{__('Video Background Templates', 'video-background-block')}
 		</button>;
 	}
 
@@ -63,8 +63,8 @@ const Library = () => {
 		<BPLTemplateLibrary
 			prefix='vbb'
 			logo={videoBGIcon}
-			buttonLabel={__('Video Background Templates', 'video-background')}
-			modalTitle={__('Video Background Templates', 'video-background')}
+			buttonLabel={__('Video Background Templates', 'video-background-block')}
+			modalTitle={__('Video Background Templates', 'video-background-block')}
 
 			// One tab: each template is one Video Background section.
 			types={['patterns']}
@@ -93,7 +93,7 @@ const Library = () => {
 
 		{showAd && <Modal
 			className='vbbTemplateProModal'
-			title={__('Pro Template', 'video-background')}
+			title={__('Pro Template', 'video-background-block')}
 			onRequestClose={() => setShowAd(false)}
 			size='small'
 		>

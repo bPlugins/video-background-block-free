@@ -1,0 +1,297 @@
+{
+	"id": "20161",
+	"slug": "video-background-block",
+	"title": "Video Background Block",
+	"plans": [
+		{
+			"id": "33440",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "ShortCode to use Video Background anywhere",
+					"description": null
+				},
+				{
+					"title": "Background Video Section",
+					"description": null
+				},
+				{
+					"title": "Self-Hosted Video Backgrounds",
+					"description": null
+				},
+				{
+					"title": "Fallback Image Option",
+					"description": null
+				},
+				{
+					"title": "Template Library button in the editor header",
+					"description": null
+				},
+				{
+					"title": "30 free ready-made templates",
+					"description": null
+				},
+				{
+					"title": "Template search, categories, live preview & favorites",
+					"description": null
+				},
+				{
+					"title": "One-click template import",
+					"description": null
+				},
+				{
+					"title": "Layer panels for blocks inside a section",
+					"description": null
+				},
+				{
+					"title": "Typography: Google Fonts, size, style, spacing & more",
+					"description": "Google Fonts, weight, per-device size, style, transform, decoration, line height, letter spacing"
+				},
+				{
+					"title": "12 entry animations (fade, zoom, slide, bounce, flip)",
+					"description": null
+				},
+				{
+					"title": "Animation \"Start after\" presets (0.2s / 0.5s / 1s)",
+					"description": null
+				},
+				{
+					"title": "Preview animation in the editor",
+					"description": null
+				},
+				{
+					"title": "Loop animations: Pulse & Bounce with speed",
+					"description": null
+				},
+				{
+					"title": "Hover effects: Grow, Lift, Fade with amount & speed",
+					"description": null
+				},
+				{
+					"title": "Click actions: open a link (new tab) or scroll to a section",
+					"description": null
+				},
+				{
+					"title": "Fit to Content",
+					"description": null
+				},
+				{
+					"title": "Absolute position with X/Y per device & layer order",
+					"description": null
+				},
+				{
+					"title": "Hide on desktop / tablet / mobile",
+					"description": null
+				},
+				{
+					"title": "Turn animation off per device",
+					"description": null
+				},
+				{
+					"title": "Reduced-motion friendly",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "33454",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 69
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "ShortCode to use Video Background anywhere",
+					"description": null
+				},
+				{
+					"title": "Background Video Section",
+					"description": null
+				},
+				{
+					"title": "Self-Hosted Video Backgrounds",
+					"description": null
+				},
+				{
+					"title": "Fallback Image Option",
+					"description": null
+				},
+				{
+					"title": "Template Library button in the editor header",
+					"description": null
+				},
+				{
+					"title": "30 free ready-made templates",
+					"description": null
+				},
+				{
+					"title": "Template search, categories, live preview & favorites",
+					"description": null
+				},
+				{
+					"title": "One-click template import",
+					"description": null
+				},
+				{
+					"title": "Layer panels for blocks inside a section",
+					"description": null
+				},
+				{
+					"title": "Typography: Google Fonts, size, style, spacing & more",
+					"description": "Google Fonts, weight, per-device size, style, transform, decoration, line height, letter spacing"
+				},
+				{
+					"title": "12 entry animations (fade, zoom, slide, bounce, flip)",
+					"description": null
+				},
+				{
+					"title": "Animation \"Start after\" presets (0.2s / 0.5s / 1s)",
+					"description": null
+				},
+				{
+					"title": "Preview animation in the editor",
+					"description": null
+				},
+				{
+					"title": "Loop animations: Pulse & Bounce with speed",
+					"description": null
+				},
+				{
+					"title": "Hover effects: Grow, Lift, Fade with amount & speed",
+					"description": null
+				},
+				{
+					"title": "Click actions: open a link (new tab) or scroll to a section",
+					"description": null
+				},
+				{
+					"title": "Fit to Content",
+					"description": null
+				},
+				{
+					"title": "Absolute position with X/Y per device & layer order",
+					"description": null
+				},
+				{
+					"title": "Hide on desktop / tablet / mobile",
+					"description": null
+				},
+				{
+					"title": "Turn animation off per device",
+					"description": null
+				},
+				{
+					"title": "Reduced-motion friendly",
+					"description": null
+				},
+				{
+					"title": "YouTube &amp; Vimeo Backgrounds",
+					"description": null
+				},
+				{
+					"title": "Responsive Video Sources",
+					"description": null
+				},
+				{
+					"title": "Responsive Poster Images",
+					"description": null
+				},
+				{
+					"title": "Blur &amp; Dominant Color Posters",
+					"description": null
+				},
+				{
+					"title": "YouTube No-Cookie Option",
+					"description": null
+				},
+				{
+					"title": "Overlay Color &amp; Gradient",
+					"description": null
+				},
+				{
+					"title": "Overlay Patterns &amp; Opacity",
+					"description": null
+				},
+				{
+					"title": "Animated Overlay Effects",
+					"description": null
+				},
+				{
+					"title": "Noise Texture Overlay",
+					"description": null
+				},
+				{
+					"title": "Cinematic Vignette Effect",
+					"description": null
+				},
+				{
+					"title": "Min Height &amp; Padding Controls",
+					"description": null
+				},
+				{
+					"title": "Cover, Contain &amp; Fill Fit",
+					"description": null
+				},
+				{
+					"title": "Video Segment Loop Control",
+					"description": null
+				},
+				{
+					"title": "Playback Speed Adjustment",
+					"description": null
+				},
+				{
+					"title": "36 premium templates",
+					"description": null
+				},
+				{
+					"title": "Rotate, Spin & Flip entry animations (6 more)",
+					"description": null
+				},
+				{
+					"title": "Replay every time in view, or repeat with count & pause",
+					"description": null
+				},
+				{
+					"title": "Fine-tune timing: exact delay, duration & distance",
+					"description": null
+				},
+				{
+					"title": "Loop animations: Float, Flash, Shake, Swing",
+					"description": null
+				},
+				{
+					"title": "Loop count",
+					"description": null
+				},
+				{
+					"title": "Word by Word text animation",
+					"description": null
+				},
+				{
+					"title": "Number Counter with progress ring",
+					"description": null
+				},
+				{
+					"title": "Hover colour change: text, background or gradient",
+					"description": null
+				}
+			]
+		}
+	]
+}

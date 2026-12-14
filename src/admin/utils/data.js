@@ -1,9 +1,7 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 const slug = "video-background-block";
 
 export const dashboardInfo = (info) => {
-  const { version, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+  const { version, adminUrl, pluginUrl = '', deleteDataOnUninstall, uninstallNonce, googleFonts = false, googleFontsNonce = '' } = info;
 
 
 
@@ -11,15 +9,15 @@ export const dashboardInfo = (info) => {
     name: `Video Background Block`,
     displayName: `Video Background Block - Use video backgrounds in sections`,
     description:
-      "Add YouTube, Vimeo, or self-hosted video as section backgrounds.",
+      "Add self-hosted video backgrounds to any section, with layer animations and a template library. YouTube, Vimeo and advanced overlays are in Pro.",
     slug,
     version,
 
-    displayOurPlugins: true,
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://ps.w.org/video-background-block/assets/icon.svg?rev=3623383`,
+      // Bundled with the plugin (assets/images), so the dashboard loads no remote media: the same icons
+      // browsers got from ps.w.org/video-background-block/assets/. (No component displays a banner.)
+      logo: `${pluginUrl}assets/images/icon-128x128.png`,
+      thumbnail: `${pluginUrl}assets/images/icon.svg`,
       isYoutube: false,
     },
     pages: {
@@ -34,8 +32,11 @@ export const dashboardInfo = (info) => {
       public_key: "pk_c450cd26984f6b711540a633d4fa1",
     },
     adminUrl,
+    pluginUrl,
     deleteDataOnUninstall,
     uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
     startCreate: {
       title: "Video Background Block",
       content: "<!-- wp:vbb/video-bg /-->",
@@ -43,58 +44,9 @@ export const dashboardInfo = (info) => {
   };
 };
 
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (VBB\Admin\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo({ version });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'Video Background Block',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'video-background'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      cycles: ['lifetime'],
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock YouTube & Vimeo backgrounds, responsive video sources and cinematic overlay effects.', 'video-background')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('YouTube & Vimeo Backgrounds', 'video-background'), description: __('Play YouTube or Vimeo videos behind any section', 'video-background') },
-          { title: __('Responsive Video Sources', 'video-background'), description: __('Different videos for desktop, tablet and mobile', 'video-background') },
-          { title: __('Overlay Color & Gradient', 'video-background'), description: __('Colour or gradient overlays with opacity and blend', 'video-background') },
-          { title: __('Cinematic Overlay Effects', 'video-background'), description: __('Animated overlays, noise texture and vignette', 'video-background') },
-          { title: __('Video Segment Loop Control', 'video-background'), description: __('Loop just part of a video with start and end times', 'video-background') },
-          { title: __('Playback Speed Adjustment', 'video-background'), description: __('Slow down or speed up the background video', 'video-background') }
-        ]
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'video-background'),
-        endDate
-      )
-    }
-  };
-};
-
 export const welcomeInfo = (adminUrl = "") => ({
   // Hero card keyword chips
-  keywords: ["YouTube", "Vimeo", "Self-hosted"],
+  keywords: ["Self-hosted", "Templates", "Animations"],
   keywordsLabel: "Supports",
 
   // Getting Started tabbed steps
@@ -113,17 +65,17 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Set Your Video",
-            body: "Add a <strong>YouTube</strong>, <strong>Vimeo</strong>, or self-hosted video as the background.",
+            body: "Add a self-hosted <strong>MP4</strong> video (WebM and OGG optional) and a poster image as the background. YouTube and Vimeo backgrounds are in Pro.",
           },
           {
             num: 3,
-            title: "Add Overlays",
-            body: "Configure overlay color/gradient, patterns, blend modes, and vignette.",
+            title: "Add Your Content",
+            body: "Add headings, text and buttons inside the section, then style and animate them in the block settings.",
           },
           {
             num: 4,
-            title: "Style & Publish",
-            body: "Adjust min height, padding, video fit, and playback options, then publish.",
+            title: "Align & Publish",
+            body: "Place the content at the top, center or bottom, choose the text alignment, then publish.",
           },
         ],
       },
@@ -140,7 +92,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Build & Publish",
-            body: "Configure the video and overlay, then <strong>Publish</strong> the post.",
+            body: "Set the video and add your content, then <strong>Publish</strong> the post.",
           },
           {
             num: 3,
@@ -267,14 +219,13 @@ export const welcomeInfo = (adminUrl = "") => ({
   changelogsLimit: 6,
   changelogsReadMoreLabel: "View More Changelogs",
 
+  // Pro-only features (shortcodes, self-hosted video, the desktop poster, the Template Library and the layer panels are free)
   proFeatures: [
     "Everything in Free, plus advanced Pro features",
-    "Universal Shortcodes: Compatible with all page builders",
-    "Self-hosted video background (MP4/WebM/OGG)",
     "YouTube video as background",
     "Vimeo video as background",
-    "Responsive video sources (desktop/tablet/mobile)",
-    "Poster image support (desktop/tablet/mobile)",
+    "Separate video sources for tablet and mobile",
+    "Separate poster images for tablet and mobile",
     "Poster options: show/hide, blur with blur amount, dominant color (auto/manual)",
     "YouTube background support with no-cookie domain option",
     "Vimeo background support",
@@ -287,9 +238,8 @@ export const welcomeInfo = (adminUrl = "") => ({
     "Video fit options: cover, contain, fill",
     "Segment loop control (start/end)",
     "Playback speed control",
-    "Template Library: 66 ready-made templates, including 36 Pro designs",
-    "Layer controls for blocks inside a section: typography, hover & click, position, fit to content, responsive hide",
-    "18 entry animations, including rotate, spin and flip effects",
+    "36 premium templates in the Template Library",
+    "6 more entry animations: rotate, spin and flip",
     "Replay animations every time they scroll into view, or repeat with count and pause",
     "Fine-tune animation timing: exact delay, duration and distance",
     "Loop animations: float, flash, shake and swing, with loop count",
@@ -700,7 +650,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
   pluginId: 20161,
   planId: 33454,
   licenses: [1, 3, null],
@@ -710,14 +659,13 @@ export const pricingInfo = {
   featured: {
     selected: 3,
   },
+  // Pro-only features (shortcodes, self-hosted video and the desktop poster are free)
   features: [
     "Everything in Free, plus advanced Pro features",
-    "Universal Shortcodes: Compatible with all page builders",
-    "Self-hosted video background (MP4/WebM/OGG)",
     "YouTube video as background",
     "Vimeo video as background",
-    "Responsive video sources (desktop/tablet/mobile)",
-    "Poster image support (desktop/tablet/mobile)",
+    "Separate video sources for tablet and mobile",
+    "Separate poster images for tablet and mobile",
     "Poster options: show/hide, blur with blur amount, dominant color (auto/manual)",
     "YouTube background support with no-cookie domain option",
     "Vimeo background support",

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Background Block checklist status</title>
+<meta name="claude:search" content="Status page for the 78 rules of a WordPress.org release checklist for a video background block plugin, showing which rules were fixed, which pass and which are still open after a fix round. A before and after bar sums it up, followed by the two items that still block release and a filterable table of every rule with what was done. Looks like an audit report on white with a yellow highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#55606b,#a3adb8);--line:light-dark(#e2e5e9,#27303a);
+--card:light-dark(#f5f6f8,#171d24);--hi:#ffd84a;--hiInk:#101418;
+--done:light-dark(#1d7a46,#6fd39b);--doneBg:light-dark(#e3f3ea,#173326);
+--fixed:light-dark(#0b5cad,#8cc2ff);--fixedBg:light-dark(#e3eefb,#16283d);
+--part:light-dark(#8a5a00,#f2bb5c);--partBg:light-dark(#fdf1dc,#3a2a10);
+--open:light-dark(#b42318,#ff8d83);--openBg:light-dark(#fde8e6,#3a1a18);
+--na:light-dark(#5b6474,#9aa3b2);--naBg:light-dark(#eceef2,#232a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:18px;color:var(--muted)}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.big{background:var(--hi);color:var(--hiInk);border-radius:14px;padding:22px 26px;display:inline-block;margin:6px 0 14px}
+.big b{font-size:clamp(44px,7vw,72px);line-height:1;font-weight:800;display:block}
+.big span{font-weight:600}
+.bars{display:grid;gap:22px}
+.bar h3{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.bar h3 span{color:var(--muted);font-weight:600}
+.track{display:flex;height:46px;border-radius:8px;overflow:hidden;background:var(--card)}
+.track div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c-done{background:var(--doneBg);color:var(--done)}.c-fixed{background:var(--fixedBg);color:var(--fixed)}
+.c-part{background:var(--partBg);color:var(--part)}.c-open{background:var(--openBg);color:var(--open)}.c-na{background:var(--naBg);color:var(--na)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border-radius:12px;padding:18px 20px}
+.box.red{background:var(--openBg)}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:600 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--fixed);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.was{color:var(--muted);font-size:14px;white-space:nowrap}
+.foot{color:var(--muted);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="in hero">
+	<div>
+		<h1>Video Background Block: 24 of 26 fails fixed</h1>
+		<p class="lead">Status of the WP.org release checklist (78 rules, report of 12 Dec 2026 on 3.0.1) after the fix round of 14 Dec 2026. Old users' pages, styles, functions and editor were tested and stay the same.</p>
+		<div class="big"><b>2</b><span>blocking items left: version 3.0.2 and the git tag</span></div>
+		<p class="foot">Code: <code>development</code> <code>cc5e7ce</code> + uncommitted changes, bpl-tools v3.0.0. Not committed, not pushed, version unchanged (as asked).</p>
+	</div>
+	<div class="bars" id="bars"></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--card)">
+<div class="in">
+	<h2>What is still open</h2>
+	<div class="grid2">
+		<div class="box red">
+			<h3>Blocks release (do at release time)</h3>
+			<ul>
+				<li><b>RDM-3:</b> bump every version field to 3.0.2 and add a changelog entry. Not done because no version change was allowed.</li>
+				<li><b>LIC-3:</b> commit, then push an annotated git tag <code>3.0.2</code>, and name it in the readme Source Code section. Needs commit and push.</li>
+			</ul>
+		</div>
+		<div class="box">
+			<h3>Needs a decision or a person</h3>
+			<ul>
+				<li><b>TRL-3:</b> merge the upsell-only panels into one card? Changes the editor UI.</li>
+				<li><b>PROC-1, PROC-6:</b> the review email and closure date.</li>
+				<li><b>PROC-3:</b> second-model cross-check, if your process needs it.</li>
+				<li><b>PROC-5:</b> Pro still has freemius. Free and Pro work together (tested), but Pro needs the same clean-up.</li>
+			</ul>
+		</div>
+		<div class="box">
+			<h3>Kept on purpose or outside the code</h3>
+			<ul>
+				<li><b>TRL-5:</b> Shortcodes editor lock is intentional; changing it would change the UI.</li>
+				<li><b>SVC-2:</b> bblockswp.com shows a SiteGround captcha to some IPs. Server setting, not plugin code.</li>
+				<li><b>SEC-9 (partly):</b> template import now runs through <code>wp_kses_post</code> for users without <code>unfiltered_html</code>. Importing every free template was not run here (site disconnected, captcha).</li>
+			</ul>
+		</div>
+		<div class="box">
+			<h3>Tell the reviewer</h3>
+			<ul>
+				<li><b>TRL-1:</b> Pro option values are gone from the Free editor; the runtime stays only so content saved by Pro or templates still renders.</li>
+				<li><b>STD-8:</b> stored names keep the <code>vbb</code> prefix (<code>vbb/video-bg</code>, <code>vbb</code> CPT and shortcode, <code>vbb*</code> options); renaming them would break existing sites.</li>
+			</ul>
+		</div>
+	</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+	<h2>Every rule</h2>
+	<div class="filters" role="group" aria-label="Filter rules by status" id="filters"></div>
+	<div class="scroll">
+		<table class="stack">
+			<thead><tr><th>Rule</th><th>Was</th><th>Now</th><th>What was done</th></tr></thead>
+			<tbody id="rules"></tbody>
+		</table>
+	</div>
+	<p class="foot" style="margin-top:18px">Outside the checklist, also fixed: <code>extract()</code> in <code>render.php</code> and <code>GetCSS.php</code> replaced by explicit reads with the same defaults; freemius-lite bugs (static uninstall callback, thrown string, <code>secret_key</code> in the browser) gone with freemius-lite. Not changed: template favourites stay one site-wide option, because moving them per user would lose saved favourites.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--card)">
+<div class="in">
+	<h2>How old users were tested</h2>
+	<div class="grid2">
+		<div class="box" style="background:var(--bg)"><h3>Frontend and editor</h3><p>22 pages (19 old-user fixtures + the site's own) on desktop, tablet and mobile: HTML, about 40 computed styles per element, video, iframes and console match the baseline from before the work. 0 blocks invalid in the editor.</p></div>
+		<div class="box" style="background:var(--bg)"><h3>Only intended differences</h3><p>Broken URLs cleaned by <code>esc_url</code> in two hostile fixtures; new Welcome texts; Google Fonts card in Settings; no freemius Opt In link. A gradient changed by the minifier was put back (computed value identical again).</p></div>
+		<div class="box" style="background:var(--bg)"><h3>Targeted checks</h3><p>No dashboard request to any server; Google Fonts on/off in frontend and editor; uninstall with toggle off, on and Pro active; Free + Pro active together; 0 PHP notices; phpcs security 0 errors.</p></div>
+	</div>
+</div>
+</section>
+
+<script>
+{
+const ST={done:['Pass','c-done'],fixed:['Fixed','c-fixed'],part:['Partly','c-part'],open:['Open','c-open'],na:['N/A','c-na']};
+const R=[
+['PROC-1','verify','open','No review email to tick off yet.'],
+['PROC-2','pass','done','Every rule has a status.'],
+['PROC-3','verify','open','Second-model cross-check: process step.'],
+['PROC-4','fail','fixed','GitHub Actions workflow runs Plugin Check and phpcs on the release files.'],
+['PROC-5','verify','open','Free + Pro activation tested (no conflict); Pro itself still has freemius and needs the same clean-up.'],
+['PROC-6','verify','open','Closure date unknown.'],
+['LIC-1','pass','done','Licences fine; now also listed in the readme.'],
+['LIC-2','fail','fixed','Readme Source Code section: plugin repo, bpl-tools repo and version 3.0.0, build steps. Build really uses bpl-tools 3.0.0; both repos are public.'],
+['LIC-3','fail','open','Needs commit + tag 3.0.2 and the tag named in the readme.'],
+['LIC-4','fail','fixed','Readme explains that src imports bpl-tools from a sibling folder.'],
+['LIC-5','pass','done','Library headers kept.'],
+['LIC-6','pass','done','No obfuscation.'],
+['LIC-7','pass','done','GPLv2 or later.'],
+['TRL-1','fail','fixed','Pro option lists removed from the Free editor; runtime kept only to render saved Pro content (explain to the reviewer).'],
+['TRL-2','pass','done','No Pro caps.'],
+['TRL-3','verify','open','Merging upsell-only panels needs a decision (editor UI change).'],
+['TRL-4','fail','fixed','AdvertiseCard imported directly; lock controls and lock CSS gone from the build; licence handlers removed.'],
+['TRL-5','verify','open','Shortcodes editor lock kept on purpose.'],
+['TRL-6','pass','done','Readme heading now "Get More Features".'],
+['TRL-7','pass','done','Readme matches the code.'],
+['PRV-1','fail','fixed','Pricing and Feature Comparison use bundled JSON; Deal page removed. No call to api.bplugins.com.'],
+['PRV-2','fail','fixed','Same as PRV-1.'],
+['PRV-3','fail','fixed','Readme lists every service and what is Free or Pro.'],
+['PRV-4','pass','done','No SweetAlert2.'],
+['PRV-5','pass','done','Embeds only when chosen.'],
+['REM-1','fail','fixed','"Load Google Fonts" setting; on update it is ON only for sites whose sections already use a Google font, so their pages look the same.'],
+['REM-2','verify','fixed','Freemius logo gone with freemius-lite; dashboard logos bundled.'],
+['REM-3','verify','fixed','Template videos stay on bblockswp.com by decision; disclosed in the readme.'],
+['REM-4','pass','done','No admin iframes.'],
+['REM-5','pass','done','No update overrides.'],
+['SVC-1','fail','fixed','External services: Template Library, Google Fonts, YouTube/Vimeo, Freemius checkout.'],
+['SVC-2','verify','open','bblockswp.com captcha is a server setting.'],
+['SVC-3','pass','done','Capabilities match the readme.'],
+['SVC-4','fail','fixed','ps.w.org images bundled in assets/images; Freemius assets gone.'],
+['SVC-5','pass','done','Readme sections short.'],
+['SEC-1','pass','done','Nonce and capability on every AJAX handler (new Google Fonts handler too).'],
+['SEC-2','fail','fixed','Template HTML through wp_kses_post for users without unfiltered_html; HTTP_HOST no longer read.'],
+['SEC-3','fail','fixed','esc_url on every URL in render.php, esc_attr on the overlay style, escaped plugin-row link.'],
+['SEC-4','pass','done','Inline CSS sanitizers unchanged.'],
+['SEC-5','pass','done','Shortcode checks unchanged.'],
+['SEC-6','pass','done','No request-chosen methods.'],
+['SEC-7','na','na','No registration flow.'],
+['SEC-8','pass','done','The .local dev host was removed.'],
+['SEC-9','verify','part','kses added; importing every free template not run here.'],
+['SEC-10','fail','fixed','ABSPATH guard in render.php, GetCSS.php and all *.asset.php; freemius-lite gone.'],
+['SEC-11','pass','done','LIKE now uses $wpdb->esc_like.'],
+['SEC-12','pass','done','Sideload unchanged.'],
+['SEC-13','pass','done','Nothing risky.'],
+['ADM-1','fail','fixed','No opt-in redirect (freemius-lite removed).'],
+['ADM-2','fail','fixed','No admin-wide scripts; no time() versions.'],
+['ADM-3','pass','done','Promo banner removed entirely.'],
+['ADM-4','fail','fixed','No activation hook, no set_basename, no Our Plugins installer. Free stays inactive while Pro is active.'],
+['ADM-5','pass','done','Menu position fine.'],
+['ADM-6','pass','done','Review links fine.'],
+['ADM-7','pass','done','No front-end credit.'],
+['STD-1','verify','fixed','0 PHP notices or warnings from the plugin on 23 posts, shortcode and admin hooks.'],
+['STD-2','pass','done','PHP 7.4 compatible (phpcs check).'],
+['STD-3','verify','fixed','Tested up to 7.2 is the current WordPress.'],
+['STD-4','fail','fixed','Text domain video-background-block everywhere, bpl-tools strings included; new .pot with 414 strings.'],
+['STD-5','fail','fixed','Relative admin.php links.'],
+['STD-6','pass','done','No bundled core libraries.'],
+['STD-7','fail','fixed','Licence AJAX, apbAdmin, unique_id and fs_init gone; new names use video_background_block_.'],
+['STD-8','fail','fixed','Render helpers in VBB\\Render; no exists-checks on own code. Stored vbb names kept (explain to the reviewer).'],
+['STD-9','pass','done','apiVersion 3.'],
+['STD-10','na','na','No ob_start.'],
+['STD-11','pass','done','Nothing forbidden.'],
+['STD-12','fail','fixed','No printed style or script tags (banner and freemius-lite removed).'],
+['LIB-1','verify','fixed','Readme Third-Party Libraries with versions.'],
+['LIB-2','verify','fixed','freemius-lite removed.'],
+['LIB-3','verify','fixed','Libraries named in the readme.'],
+['LIB-4','fail','fixed','Production build: no maps, icon chunks, Ace or unused Pro CSS; dead PHP and en_US copy removed.'],
+['RDM-1','fail','fixed','Readme and dashboard say what is Free and what is Pro.'],
+['RDM-2','pass','done','Tags fine.'],
+['RDM-3','fail','open','Version 3.0.2 and changelog: release step.'],
+['RDM-4','pass','done','Create tags/3.0.2 in SVN at release.'],
+['RDM-5','verify','fixed','Dev host, localhost branches and unminified build removed.'],
+['RDM-6','pass','done','Sub-headings now use ==.'],
+['RDM-7','pass','done','Name fine.']
+];
+const cnt=k=>R.filter(r=>r[2]===k).length, was=k=>R.filter(r=>r[1]===k).length;
+const seg=(n,cls,label)=>n?`<div class="${cls}" style="width:${n/78*100}%" title="${label}: ${n}">${n}</div>`:'';
+document.getElementById('bars').innerHTML=
+`<div class="bar"><h3>Before (12 Dec) <span>78 rules</span></h3><div class="track">${seg(was('pass'),'c-done','Pass')}${seg(was('fail'),'c-open','Fail')}${seg(was('verify'),'c-part','Verify')}${seg(was('na'),'c-na','N/A')}</div>
+<div class="key"><span><i class="c-done"></i>Pass ${was('pass')}</span><span><i class="c-open"></i>Fail ${was('fail')}</span><span><i class="c-part"></i>Verify by hand ${was('verify')}</span><span><i class="c-na"></i>N/A ${was('na')}</span></div></div>
+<div class="bar"><h3>Now (14 Dec) <span>78 rules</span></h3><div class="track">${seg(cnt('done'),'c-done','Pass')}${seg(cnt('fixed'),'c-fixed','Fixed')}${seg(cnt('part'),'c-part','Partly')}${seg(cnt('open'),'c-open','Open')}${seg(cnt('na'),'c-na','N/A')}</div>
+<div class="key"><span><i class="c-done"></i>Passed before ${cnt('done')}</span><span><i class="c-fixed"></i>Fixed now ${cnt('fixed')}</span><span><i class="c-part"></i>Partly ${cnt('part')}</span><span><i class="c-open"></i>Open ${cnt('open')}</span><span><i class="c-na"></i>N/A ${cnt('na')}</span></div></div>`;
+const WAS={pass:'Pass',fail:'Fail',verify:'Verify',na:'N/A'};
+const F=[['all','All '+R.length],['fixed','Fixed '+cnt('fixed')],['open','Open '+cnt('open')],['part','Partly '+cnt('part')],['done','Passed before '+cnt('done')]];
+const fb=document.getElementById('filters'), tb=document.getElementById('rules');
+fb.innerHTML=F.map(([k,l])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="false">${l}</button>`).join('');
+tb.innerHTML=R.map(([id,w,n,t])=>`<tr data-s="${n}"><td>${id}</td><td class="was">${WAS[w]}</td><td><span class="pill ${ST[n][1]}">${ST[n][0]}</span></td><td>${t}</td></tr>`).join('');
+const apply=f=>{fb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));tb.querySelectorAll('tr').forEach(tr=>{tr.hidden=!(f==='all'||tr.dataset.s===f)});try{localStorage.setItem('vbb-status-filter',f)}catch(e){}};
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.f)});
+let s='all';try{s=localStorage.getItem('vbb-status-filter')||'all'}catch(e){}
+apply(F.some(f=>f[0]===s)?s:'all');
+}
+</script>
+</body>
+</html>

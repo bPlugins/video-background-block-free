@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Video Background Block icon">
+  <title>Video Background Block — hero section with looping video background</title>
+  <style>
+    :root { --vbb: 3.6s; }
+    .vbb-pan   { animation: vbb-pan var(--vbb) linear infinite; }
+    .vbb-ring  { transform-box: fill-box; transform-origin: center; animation: vbb-ring var(--vbb) ease-out infinite; }
+    .vbb-play  { transform-box: fill-box; transform-origin: center; animation: vbb-play var(--vbb) ease-in-out infinite; }
+    @keyframes vbb-pan  { from { transform: translateX(0); } to { transform: translateX(-188px); } }
+    @keyframes vbb-ring {
+      0%   { transform: scale(.7); opacity: .55; }
+      55%  { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    @keyframes vbb-play {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vbb-pan,.vbb-ring,.vbb-play { animation: none; }
+      .vbb-ring { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="vbb-bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff4a3d"/>
+      <stop offset="1" stop-color="#b30b52"/>
+    </linearGradient>
+    <linearGradient id="vbb-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd1c4"/>
+      <stop offset="1" stop-color="#c8305a"/>
+    </linearGradient>
+    <clipPath id="vbb-tile"><rect width="256" height="256" rx="56"/></clipPath>
+    <clipPath id="vbb-screen"><rect x="34" y="40" width="188" height="176" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#vbb-tile)">
+    <rect width="256" height="256" fill="url(#vbb-bg)"/>
+    <circle cx="70" cy="60" r="96" fill="#ffffff" opacity=".08"/>
+
+    <!-- screen / hero section showing the video background -->
+    <g clip-path="url(#vbb-screen)">
+      <rect x="34" y="40" width="188" height="176" fill="url(#vbb-sky)"/>
+      <!-- panning scenery = the moving video -->
+      <g class="vbb-pan">
+        <g>
+          <circle cx="96" cy="92" r="20" fill="#ffe9b0" opacity=".9"/>
+          <path d="M34 176 Q80 138 128 168 T222 158 V216 H34 Z" fill="#8a1440" opacity=".9"/>
+          <path d="M34 196 Q90 168 140 190 T222 184 V216 H34 Z" fill="#5c0d34"/>
+          <circle cx="60" cy="72" r="3" fill="#fff" opacity=".5"/>
+          <circle cx="150" cy="66" r="2.5" fill="#fff" opacity=".45"/>
+        </g>
+        <g transform="translate(188,0)">
+          <circle cx="96" cy="92" r="20" fill="#ffe9b0" opacity=".9"/>
+          <path d="M34 176 Q80 138 128 168 T222 158 V216 H34 Z" fill="#8a1440" opacity=".9"/>
+          <path d="M34 196 Q90 168 140 190 T222 184 V216 H34 Z" fill="#5c0d34"/>
+          <circle cx="60" cy="72" r="3" fill="#fff" opacity=".5"/>
+          <circle cx="150" cy="66" r="2.5" fill="#fff" opacity=".45"/>
+        </g>
+      </g>
+      <!-- readability overlay -->
+      <rect x="34" y="40" width="188" height="176" fill="#2a0016" opacity=".22"/>
+
+      <!-- play button over the video -->
+      <g>
+        <circle class="vbb-ring" cx="128" cy="112" r="30" fill="none" stroke="#fff" stroke-width="4"/>
+        <g class="vbb-play">
+          <circle cx="128" cy="112" r="28" fill="#ffffff"/>
+          <path d="M120 100 L142 112 L120 124 Z" fill="#e11530"/>
+        </g>
+      </g>
+
+      <!-- hero content (text over the video) -->
+      <rect x="52" y="166" width="86" height="9" rx="4.5" fill="#ffffff" opacity=".95"/>
+      <rect x="52" y="183" width="120" height="7" rx="3.5" fill="#ffffff" opacity=".7"/>
+      <rect x="52" y="199" width="52" height="15" rx="7.5" fill="#ffe9b0"/>
+    </g>
+  </g>
+</svg>

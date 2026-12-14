@@ -20,8 +20,8 @@ class VBB_Admin_Menu {
 		$slug = 'video-background-block-dashboard';
 
 		add_menu_page(
-			__( 'Video Background Block', 'video-background' ),
-			__( 'Video Background', 'video-background' ),
+			__( 'Video Background Block', 'video-background-block' ),
+			__( 'Video Background', 'video-background-block' ),
 			$cap,
 			$slug,
 			[ $this, 'renderDashboardPage' ],
@@ -31,8 +31,8 @@ class VBB_Admin_Menu {
 
 		add_submenu_page(
 			$slug,
-			__( 'Help and Demos', 'video-background' ),
-			__( 'Help and Demos', 'video-background' ),
+			__( 'Help and Demos', 'video-background-block' ),
+			__( 'Help and Demos', 'video-background-block' ),
 			$cap,
 			$slug,
 			[ $this, 'renderDashboardPage' ]
@@ -45,8 +45,11 @@ class VBB_Admin_Menu {
 			data-info="<?php echo esc_attr( wp_json_encode( [
 				'version'   => ( function_exists( 'get_plugin_data' ) ? get_plugin_data( dirname( __DIR__ ) . '/index.php', false, false )['Version'] : '' ) ?: '3.0.0',
 				'adminUrl'  => admin_url(),
+				'pluginUrl' => VBB_DIR_URL,
 				'deleteDataOnUninstall' => (bool) get_option( 'vbbDeleteDataOnUninstall', false ),
 				'uninstallNonce' => wp_create_nonce( 'vbb_save_uninstall_option' ),
+				'googleFonts' => \VBB\Layers::googleFonts(),
+				'googleFontsNonce' => wp_create_nonce( 'video_background_block_save_google_fonts' ),
 
 			] ) ); ?>"
 		></div>
@@ -58,11 +61,11 @@ class VBB_Admin_Menu {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
 		if ( ! wp_verify_nonce( $nonce, 'vbb_save_uninstall_option' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'video-background' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'video-background-block' ) ], 403 );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'video-background' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'video-background-block' ) ], 403 );
 		}
 
 		$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
@@ -73,23 +76,23 @@ class VBB_Admin_Menu {
 		wp_send_json_success( [
 			'enabled' => $enabled,
 			'message' => $enabled
-				? __( 'Data deletion enabled.', 'video-background' )
-				: __( 'Data will be preserved on uninstall.', 'video-background' ),
+				? __( 'Data deletion enabled.', 'video-background-block' )
+				: __( 'Data will be preserved on uninstall.', 'video-background-block' ),
 		] );
 	}
 
 	public function onInit() {
 		register_post_type( $this->post_type, [
 			'labels' => [
-				'name'          => __( 'Shortcodes', 'video-background' ),
-				'singular_name' => __( 'Shortcode', 'video-background' ),
-				'add_new'       => __( 'Add New', 'video-background' ),
-				'add_new_item'  => __( 'Add New Shortcode', 'video-background' ),
-				'edit_item'     => __( 'Edit Shortcode', 'video-background' ),
-				'new_item'      => __( 'New Shortcode', 'video-background' ),
-				'view_item'     => __( 'View Shortcode', 'video-background' ),
-				'search_items'  => __( 'Search Shortcodes', 'video-background' ),
-				'not_found'     => __( 'No Shortcodes found.', 'video-background' ),
+				'name'          => __( 'Shortcodes', 'video-background-block' ),
+				'singular_name' => __( 'Shortcode', 'video-background-block' ),
+				'add_new'       => __( 'Add New', 'video-background-block' ),
+				'add_new_item'  => __( 'Add New Shortcode', 'video-background-block' ),
+				'edit_item'     => __( 'Edit Shortcode', 'video-background-block' ),
+				'new_item'      => __( 'New Shortcode', 'video-background-block' ),
+				'view_item'     => __( 'View Shortcode', 'video-background-block' ),
+				'search_items'  => __( 'Search Shortcodes', 'video-background-block' ),
+				'not_found'     => __( 'No Shortcodes found.', 'video-background-block' ),
 			],
 			'public'              => false,
 			'show_ui'             => true,
@@ -148,8 +151,8 @@ class VBB_Admin_Menu {
 
 	public function managePostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = __( 'Shortcode', 'video-background' );
-		$defaults['date']      = __( 'Date', 'video-background' );
+		$defaults['shortcode'] = __( 'Shortcode', 'video-background-block' );
+		$defaults['date']      = __( 'Date', 'video-background-block' );
 		return $defaults;
 	}
 
@@ -158,7 +161,7 @@ class VBB_Admin_Menu {
 			$sc = sprintf( '[vbb id="%d"]', (int) $post_ID );
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
 				<input readonly value="' . esc_attr( $sc ) . '" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
-				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'video-background' ) . '</span>
+				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'video-background-block' ) . '</span>
 			</div>';
 		}
 	}
@@ -175,9 +178,9 @@ class VBB_Admin_Menu {
 			if ( file_exists( VBB_DIR_PATH . 'build/admin-dashboard.asset.php' ) ) {
 				$asset = include VBB_DIR_PATH . 'build/admin-dashboard.asset.php';
 				$deps  = array_unique( array_merge( $asset['dependencies'], [ 'wp-util' ] ) );
-				wp_enqueue_style( 'vbb-admin-dashboard', VBB_DIR_URL . 'build/admin-dashboard.css', [], VBB_VERSION );
+				wp_enqueue_style( 'vbb-admin-dashboard', VBB_DIR_URL . 'build/admin-dashboard.css', [], $asset['version'] );
 				wp_enqueue_script( 'vbb-admin-dashboard', VBB_DIR_URL . 'build/admin-dashboard.js', $deps, $asset['version'], true );
-				wp_set_script_translations( 'vbb-admin-dashboard', 'video-background', VBB_DIR_PATH . 'languages' );
+				wp_set_script_translations( 'vbb-admin-dashboard', 'video-background-block', VBB_DIR_PATH . 'languages' );
 			}
 			return;
 		}
@@ -191,9 +194,9 @@ class VBB_Admin_Menu {
 			$asset = file_exists( VBB_DIR_PATH . 'build/admin-post.asset.php' )
 				? include VBB_DIR_PATH . 'build/admin-post.asset.php'
 				: [ 'dependencies' => [], 'version' => VBB_VERSION ];
-			wp_enqueue_style( 'vbb-admin-post', VBB_DIR_URL . 'build/admin-post.css', [], VBB_VERSION );
+			wp_enqueue_style( 'vbb-admin-post', VBB_DIR_URL . 'build/admin-post.css', [], $asset['version'] );
 			wp_enqueue_script( 'vbb-admin-post', VBB_DIR_URL . 'build/admin-post.js', $asset['dependencies'], $asset['version'], true );
-			wp_set_script_translations( 'vbb-admin-post', 'video-background', VBB_DIR_PATH . 'languages' );
+			wp_set_script_translations( 'vbb-admin-post', 'video-background-block', VBB_DIR_PATH . 'languages' );
 		}
 	}
 }

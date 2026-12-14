@@ -81,6 +81,12 @@ Statements in the topic docs that are no longer true (checked 2026-12-12):
 | License / Tested up to / version mismatches (PROJECT-OVERVIEW, FREE-PRO-FEATURES) | GPL-2.0-or-later everywhere, Tested up to 7.2, `package.json` 3.0.1. Text domain and Free/Pro lists still mismatched | `7eaf246` |
 | `isPremiumActive()` in `src/Layers/utils.js` (COMPLETE-FILE-STRUCTURE, JAVASCRIPT-ARCHITECTURE) | Removed | `7eaf246` |
 | Option names to keep (DEVELOPMENT-RULES) | Add `vbbOptions` (array; `template_consent`) to the never-rename list | `d79f865` |
+| Free loads freemius-lite (`bvbb_fs`, opt-in, activation hook) (PLUGIN-ARCHITECTURE, PHP-ARCHITECTURE, BUILD-AND-DEPENDENCIES) | Removed. Free does nothing while Pro is active (guard in `index.php`); uninstall in `uninstall.php` | uncommitted 2026-12-14 |
+| Text domain `video-background` (all docs) | `video-background-block`; bpl-tools strings get it from `build-tools/bpl-tools-i18n-loader.js`; `languages/video-background-block.pot` | uncommitted 2026-12-14 |
+| Google Fonts always load (LAYER-SYSTEM, FRONTEND-ALL-FEATURES) | Only when option `video_background_block_google_fonts` is 1 (dashboard → Settings). Set to 1 on update for sites already using a Google font | uncommitted 2026-12-14 |
+| Render helpers `vbb_*` in `render.php`, `extract()` (PHP-ARCHITECTURE) | `includes/Render.php` (`VBB\Render`), explicit attribute reads, `esc_url` on URLs | uncommitted 2026-12-14 |
+| Dashboard fetches product data (TEMPLATES-AND-ADMIN) | Bundled `src/admin/utils/product-20161.json`; Deal page and Our Plugins removed | uncommitted 2026-12-14 |
+| Development build committed (BUILD-AND-DEPENDENCIES) | Production build; `cssnano.config.js` keeps gradients as written (old pages' computed CSS) | uncommitted 2026-12-14 |
 | Build with any bpl-tools (BUILD-AND-DEPENDENCIES) | Needs bpl-tools ≥ v2.0.0 (`consent` prop). wp.org 3.0.1 was built with `4f63ee3`; local is v2.3.1 `5e007c5` | — |
 
 Known outside-of-code facts:

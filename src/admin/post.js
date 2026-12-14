@@ -6,8 +6,8 @@ window.copyBPlAdminShortcode = id => {
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'video-background');
+	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'video-background-block');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'video-background');
+		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'video-background-block');
 	}, 1500);
 }

@@ -50,27 +50,27 @@ const AnimationPanel = ({ layer, update, clientId }) => {
 
 	return <>
 		<SelectControl
-			label={__('Entry animation', 'video-background')}
+			label={__('Entry animation', 'video-background-block')}
 			value={entry.effect || ''}
 			options={entryEffectOpt}
 			onChange={val => update('entry', { effect: val })}
-			help={entry.effect ? __('Plays once, when the section scrolls into view.', 'video-background') : undefined}
+			help={entry.effect ? __('Plays once, when the section scrolls into view.', 'video-background-block') : undefined}
 		/>
 
 		{entry.effect && <>
 			<SelectControl
 				className='mt15'
-				label={__('Start after', 'video-background')}
+				label={__('Start after', 'video-background-block')}
 				value={String(PRESET_DELAYS.includes(entry.delay) ? entry.delay : 0)}
 				options={entryDelayOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('entry', { delay: parseFloat(val) || undefined })}
 			/>
 
 			<Button className='mt15' variant='secondary' onClick={() => previewEntry(clientId, entry.effect)}>
-				{__('Preview animation', 'video-background')}
+				{__('Preview animation', 'video-background-block')}
 			</Button>
 
-			<p className='vbbHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'video-background')}</p>
+			<p className='vbbHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'video-background-block')}</p>
 		</>}
 
 		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />

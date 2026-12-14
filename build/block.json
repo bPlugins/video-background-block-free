@@ -10,7 +10,7 @@
     "background",
     "video"
   ],
-  "textdomain": "video-background",
+  "textdomain": "video-background-block",
   "attributes": {
     "sourceType": {
       "type": "string",

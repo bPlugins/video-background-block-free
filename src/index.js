@@ -5,6 +5,7 @@ import './editor.scss';
 import metadata from './block.json';
 import Edit from './Components/Backend/Edit';
 import { videoBGIcon } from './utils/icons';
+import './Layers/googleFonts';
 import './Layers';
 
 registerBlockType(metadata, {

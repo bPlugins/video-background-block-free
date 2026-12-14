@@ -10,7 +10,7 @@ const LoopPanel = ({ layer, update }) => {
 
 	return <>
 		<SelectControl
-			label={__('Loop animation', 'video-background')}
+			label={__('Loop animation', 'video-background-block')}
 			value={loop.effect || ''}
 			options={loopEffectOpt}
 			onChange={val => update('loop', { effect: val })}
@@ -19,14 +19,14 @@ const LoopPanel = ({ layer, update }) => {
 		{loop.effect && <>
 			<SelectControl
 				className='mt15'
-				label={__('Speed', 'video-background')}
+				label={__('Speed', 'video-background-block')}
 				value={String(loop.speed ?? 2)}
 				options={loopSpeedOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('loop', { speed: parseFloat(val) })}
 			/>
 
 			{entry.effect && <p className='vbbHint'>
-				{__('Starts after the entry animation finishes.', 'video-background')}
+				{__('Starts after the entry animation finishes.', 'video-background-block')}
 			</p>}
 		</>}
 

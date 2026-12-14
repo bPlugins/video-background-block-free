@@ -15,7 +15,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 	return <>
 		<SelectControl
-			label={__('On hover', 'video-background')}
+			label={__('On hover', 'video-background-block')}
 			value={hover.effect || ''}
 			options={hoverEffectOpt}
 			onChange={val => update('hover', { effect: val, amount: HOVER_RANGE[val]?.initial })}
@@ -33,7 +33,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		{range && <RangeControl
 			className='mt15'
-			label={__('Speed (seconds)', 'video-background')}
+			label={__('Speed (seconds)', 'video-background-block')}
 			value={hover.speed ?? 0.3}
 			onChange={val => update('hover', { speed: val })}
 			min={0.05}
@@ -43,24 +43,24 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		<SelectControl
 			className='mt20'
-			label={__('On click', 'video-background')}
+			label={__('On click', 'video-background-block')}
 			value={click.action || ''}
 			options={clickActionOpt}
 			onChange={val => update('click', { action: val })}
-			help={isAlreadyLink ? __('Buttons already link. Use this only to add a scroll or a second action.', 'video-background') : undefined}
+			help={isAlreadyLink ? __('Buttons already link. Use this only to add a scroll or a second action.', 'video-background-block') : undefined}
 		/>
 
 		{'url' === click.action && <>
 			<TextControl
 				className='mt15'
-				label={__('Link', 'video-background')}
+				label={__('Link', 'video-background-block')}
 				value={click.url || ''}
 				onChange={val => update('click', { url: val })}
 				placeholder='https://'
 			/>
 			<ToggleControl
 				className='mt15'
-				label={__('Open in a new tab', 'video-background')}
+				label={__('Open in a new tab', 'video-background-block')}
 				checked={Boolean(click.newTab)}
 				onChange={val => update('click', { newTab: val })}
 			/>
@@ -68,11 +68,11 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		{'scroll' === click.action && <TextControl
 			className='mt15'
-			label={__('Section to scroll to', 'video-background')}
+			label={__('Section to scroll to', 'video-background-block')}
 			value={click.selector || ''}
 			onChange={val => update('click', { selector: val })}
 			placeholder='#contact'
-			help={__('A CSS selector, usually the HTML anchor of a block, like #contact.', 'video-background')}
+			help={__('A CSS selector, usually the HTML anchor of a block, like #contact.', 'video-background-block')}
 		/>}
 
 		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />
