@@ -407,19 +407,6 @@
   color: #15803d;
   background: rgba(22, 163, 74, 0.14);
 }
-.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active {
-  border-color: #d97706;
-  background: rgba(217, 119, 6, 0.08);
-  color: #b45309;
-}
-.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active .tick {
-  border-color: #d97706;
-  background: #d97706;
-}
-.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active .catCount {
-  color: #b45309;
-  background: rgba(217, 119, 6, 0.16);
-}
 .bPlTemplatesModal .modalBodySidebar .sidebarHeading {
   font-size: 11px;
   font-weight: 700;
@@ -835,9 +822,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
   border-radius: 20px;
-  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.4);
 }
 .bPlTemplatesGallery .template {
   /* Top-right actions: Preview link + Favorite — revealed on card hover */
@@ -892,7 +877,7 @@
   color: var(--bpl-template-primary-dark-color, #0b53c7);
 }
 .bPlTemplatesGallery .template {
-  /* Bottom bar: title left, Import / Get Pro right */
+  /* Bottom bar: title left, Import / Get Access right */
 }
 .bPlTemplatesGallery .template .templateFooter {
   display: flex;
@@ -947,12 +932,6 @@
 }
 .bPlTemplatesGallery .template .templateFooter .templateImportBtn:hover {
   filter: brightness(1.08);
-}
-.bPlTemplatesGallery .template .templateFooter .templateImportBtn {
-  /* Get Pro — orange */
-}
-.bPlTemplatesGallery .template .templateFooter .templateImportBtn.isPro {
-  background: #d97706;
 }
 .bPlTemplatesGallery .template .templateFooter .templateImportBtn.disabled {
   pointer-events: none;
@@ -1094,6 +1073,26 @@
     font-size: 11px;
     padding: 5px 12px;
   }
+}
+.bPlTemplatesModal.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+}
+.bPlTemplatesModal.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active .tick {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+.bPlTemplatesModal.bPlTemplatesModal .modalBodySidebar .sidebarAccess button.is-pro.active .catCount {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.16);
+}
+.bPlTemplatesModal.bPlTemplatesModal .template .templateProBadge {
+  background: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+}
+.bPlTemplatesModal.bPlTemplatesModal .template .templateFooter .templateImportBtn.toPricing {
+  background: #2563eb;
 }
 /*!**********************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/ProControls/style.scss ***!

@@ -125,6 +125,21 @@ Loads ready-made Video Background sections into the "Video Background Templates"
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
+== Source Code ==
+
+The JavaScript and CSS files in the plugin's `build` folder are compiled. Their human-readable source is public:
+
+* **Plugin source:** [github.com/bPlugins/video-background-block-free](https://github.com/bPlugins/video-background-block-free). The `src` folder holds the block, editor, admin dashboard and template library source; `build/render.php` is a copy of `src/render.php`.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
+
+To build the plugin yourself, put both repositories side by side in one folder, with bpl-tools checked out at the version named above, and run (Node.js 18.12 or newer). Replace `vX.Y.Z` with the bpl-tools version named above:
+
+`git clone https://github.com/bPlugins/bpl-tools.git`
+`git -C bpl-tools checkout vX.Y.Z`
+`git clone https://github.com/bPlugins/video-background-block-free.git`
+`cd bpl-tools && npm install && cd ..`
+`cd video-background-block-free && npm install && npm run build`
+
 == Installation ==
 
 = Option 1: From the Gutenberg Editor =
