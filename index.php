@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Video Background Block
  * Description: Use video as background in section.
- * Version: 3.0.1
+ * Version: 3.0.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author: bPlugins
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( 'active_plugins', [] ), true ) || ( is_multisite() && array_key_exists( 'video-background-block-pro/index.php', (array) get_site_option( 'active_sitewide_plugins', [] ) ) ) ) ) {
 
 	// Constant
-	define( 'VBB_VERSION', '3.0.1' );
+	define( 'VBB_VERSION', '3.0.2' );
 	define( 'VBB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'VBB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

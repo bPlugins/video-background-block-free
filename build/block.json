@@ -1,7 +1,7 @@
 {
   "apiVersion": 3,
   "name": "vbb/video-bg",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "title": "Video Background",
   "description": "Use video as background in section.",
   "category": "widgets",

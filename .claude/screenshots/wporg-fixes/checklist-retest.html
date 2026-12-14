@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Video Background Block Checklist: re-test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Same layout as the 12 Dec checklist: verdict band, callouts, counts, what ships, open fails, filterable rule ledger, hand checks. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2230; --muted:#5b6474; --line:#dde1e8; --code-bg:#eef1f5;
+  --accent:#1f5fa8;
+  --pass:#1d7a46; --pass-bg:#e3f3ea;
+  --fail:#b42318; --fail-bg:#fde8e6;
+  --verify:#9a5b00; --verify-bg:#fdf1dc;
+  --na:#5b6474; --na-bg:#eceef2;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --surface:#181d26; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2a313d; --code-bg:#1f2530;
+  --accent:#7fb2ee;
+  --pass:#6fd39b; --pass-bg:#173326; --fail:#ff8d83; --fail-bg:#3a1a18;
+  --verify:#f2bb5c; --verify-bg:#3a2a10; --na:#9aa3b2; --na-bg:#232a35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181d26; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2a313d; --code-bg:#1f2530;
+  --accent:#7fb2ee;
+  --pass:#6fd39b; --pass-bg:#173326; --fail:#ff8d83; --fail-bg:#3a1a18;
+  --verify:#f2bb5c; --verify-bg:#3a2a10; --na:#9aa3b2; --na-bg:#232a35; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:0}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--code-bg);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--f-mono);font-size:.82rem;background:var(--code-bg);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0;line-height:1.5}
+pre code{background:none;padding:0;font-size:inherit}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.88rem}
+.meta b{color:var(--fg);font-weight:500}
+header{display:flex;flex-direction:column;gap:12px}
+.verdict{display:flex;gap:16px;align-items:flex-start;background:var(--verify-bg);border:1px solid color-mix(in srgb,var(--verify) 35%,transparent);border-radius:8px;padding:16px 18px}
+.verdict .tag{font-family:var(--f-display);font-weight:700;color:var(--verify);font-size:1.1rem;white-space:nowrap}
+.verdict p{max-width:68ch}
+.callout{border-left:3px solid var(--verify);background:var(--verify-bg);padding:10px 14px;border-radius:0 6px 6px 0;max-width:80ch}
+.callout.green{border-left-color:var(--pass);background:var(--pass-bg)}
+section{display:flex;flex-direction:column;gap:16px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.count{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.count .n{font-family:var(--f-display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.count.pass .n{color:var(--pass)} .count.fail .n{color:var(--fail)} .count.verify .n{color:var(--verify)} .count.na .n{color:var(--na)}
+.count .l{font-size:.85rem;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600}
+.z{color:var(--muted);opacity:.6}
+.was{color:var(--muted);font-size:.8rem}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:500;padding:.15em .55em;border-radius:999px;white-space:nowrap}
+.v-pass{color:var(--pass);background:var(--pass-bg)} .v-fail{color:var(--fail);background:var(--fail-bg)}
+.v-verify{color:var(--verify);background:var(--verify-bg)} .v-na{color:var(--na);background:var(--na-bg)}
+.sev{font-family:var(--f-mono);font-size:.72rem;white-space:nowrap}
+.sev::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.sev.hi::before{background:var(--fail)} .sev.md::before{background:var(--verify)} .sev.lo::before{background:var(--pass)}
+.ships{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcol{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dcol ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.fails{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.card-h .id{font-family:var(--f-mono);font-weight:500}
+.card h4{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card ul,.card ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.card .blk{display:flex;flex-direction:column;gap:6px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 .85rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ledger td:first-child{font-family:var(--f-mono);font-size:.82rem;white-space:nowrap}
+.ledger td:last-child{min-width:280px}
+.todo{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.note{color:var(--muted);font-size:.88rem}
+@media (max-width:760px){.ships{grid-template-columns:1fr}}
+@media (max-width:640px){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.verdict{flex-direction:column;gap:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">bPlugins WP.org Release Checklist · 78 rules · re-test</span>
+  <h1>Video Background Block (next release 3.0.2)</h1>
+  <div class="meta">
+    <span>Slug <b>video-background-block</b></span>
+    <span>Build <b>free</b>, production</span>
+    <span>Text domain <b>video-background-block</b></span>
+    <span>Source <b>git <code>development</code> = <code>main</code>, 89662ef</b></span>
+    <span>Checked <b>14 Dec 2026</b></span>
+  </div>
+  <div class="verdict">
+    <span class="tag">Release steps left</span>
+    <p>24 of the 26 fails from 12 Dec are fixed and tested. Only release steps remain: the version bump to 3.0.2 with a changelog (<b>RDM-3</b>) and git tags for the plugin (<b>LIC-3</b>). <b>2 fails</b> left, both done at release time, and 7 hand checks.</p>
+  </div>
+  <p class="callout green"><b>Tested.</b> Plugin Check 2.2.0 on the release files: 0 errors, 1 warning (readme vs header plugin name). GitHub Actions (Plugin Check and phpcs) pass on all three branches. Old-user regression (21 pages × 3 devices + editor + UI): no change against the baselines.</p>
+  <p class="callout"><b>Ship as 3.0.2.</b> SVN has <code>tags/3.0.1</code> with different code, and the GitHub repo still has no tags. Bump every version field, tag both git and SVN at 3.0.2, and never modify <code>tags/3.0.1</code>.</p>
+</header>
+
+<section>
+  <h2>Results</h2>
+  <div class="counts">
+    <div class="count pass"><span class="n">67</span><span class="l">Pass (was 34)</span></div>
+    <div class="count fail"><span class="n">2</span><span class="l">Fail, release steps (was 26)</span></div>
+    <div class="count verify"><span class="n">7</span><span class="l">Verify by hand (was 16)</span></div>
+    <div class="count na"><span class="n">2</span><span class="l">Not applicable</span></div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Section</th><th class="num">Pass</th><th class="num">Fail</th><th class="num">Verify</th><th class="num">N/A</th></tr></thead>
+      <tbody>
+        <tr><td>PROC · process</td><td class="num">2</td><td class="num z">0</td><td class="num">4</td><td class="num z">0</td></tr>
+        <tr><td>LIC · licensing &amp; source</td><td class="num">6</td><td class="num">1</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>TRL · trialware</td><td class="num">5</td><td class="num z">0</td><td class="num">2</td><td class="num z">0</td></tr>
+        <tr><td>PRV · privacy &amp; phoning home</td><td class="num">5</td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>REM · remote files</td><td class="num">5</td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>SVC · external services</td><td class="num">5</td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>SEC · security</td><td class="num">11</td><td class="num z">0</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td>ADM · admin behaviour</td><td class="num">7</td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>STD · coding standards</td><td class="num">11</td><td class="num z">0</td><td class="num z">0</td><td class="num">1</td></tr>
+        <tr><td>LIB · libraries &amp; files</td><td class="num">4</td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td>RDM · readme</td><td class="num">6</td><td class="num">1</td><td class="num z">0</td><td class="num z">0</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total (78)</td><td class="num">67</td><td class="num">2</td><td class="num">7</td><td class="num">2</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>What ships</h2>
+  <p class="note">No <code>.distignore</code>. The <code>package.json:20</code> zip script packs <code>assets build includes languages index.php uninstall.php readme.txt</code> (34 files, about 200 KB zipped). <code>vendor/</code> is gone.</p>
+  <div class="ships">
+    <div class="dcol">
+      <h3><span class="pill v-pass">Ships</span></h3>
+      <ul>
+        <li><code>index.php</code>, <code>uninstall.php</code>, <code>readme.txt</code>, <code>includes/</code> (GetCSS, Layers, Render, Templates, adminMenu)</li>
+        <li><code>build/</code>: production build, 5 JS bundles (admin-dashboard, admin-post, index, template-library, view), CSS and RTL CSS, <code>render.php</code>, <code>block.json</code>. No <code>.map</code> files, no icon chunks</li>
+        <li><code>languages/video-background-block.pot</code> (414 strings)</li>
+        <li><code>assets/images/</code>: plugin icon used by the dashboard (no ps.w.org hotlink)</li>
+      </ul>
+    </div>
+    <div class="dcol">
+      <h3><span class="pill v-na">Repo only</span></h3>
+      <ul>
+        <li><code>src/</code>, <code>webpack.config.js</code>, <code>cssnano.config.js</code>, <code>package*.json</code></li>
+        <li><code>.github/workflows/plugin-check.yml</code> (Plugin Check + phpcs)</li>
+        <li><code>.claude/</code> docs, regression kit, baselines and reports (no credentials or tokens)</li>
+      </ul>
+      <p class="note">Release through <code>npm run build</code> (production) with a sibling <code>../bpl-tools</code> at v3.0.0, as the readme's Source Code section says. A running <code>npm start</code> writes a dev build with maps: rebuild before zipping.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Critical fails</h2>
+  <div class="fails">
+    <article class="card">
+      <div class="card-h"><span class="id">LIC-3</span><span class="sev hi">Critical</span><span class="pill v-fail">Open, release step</span><h3>No git tags</h3></div>
+      <div class="blk">
+        <p><code>git ls-remote --tags origin</code> still returns nothing. The readme names bpl-tools <code>v3.0.0</code> (which exists on GitHub) but not a tag for this plugin.</p>
+        <p><b>Fix at release:</b> after the 3.0.2 commit, create an annotated tag <code>3.0.2</code>, push it, and add the tag link to the readme's Source Code section (<code>…/video-background-block-free/tree/3.0.2</code>). Never move an existing tag.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-h"><span class="id">LIC-2 · TRL-1 · PRV-1 · REM-1</span><span class="sev hi">Critical</span><span class="pill v-pass">Fixed</span><h3>The other four critical fails</h3></div>
+      <div class="blk">
+        <ul>
+          <li><b>LIC-2:</b> readme <code>== Source Code ==</code> links both public repos, names bpl-tools v3.0.0 and gives the build steps.</li>
+          <li><b>TRL-1:</b> <code>PRO_ENTRY_EFFECTS</code>, <code>PRO_LOOP_EFFECTS</code>, <code>PRO_PLAY_MODES</code> are gone from <code>src/</code>; the Free editor offers only Free options. The runtime stays only to render content Pro saved (explain to the reviewer).</li>
+          <li><b>PRV-1:</b> no <code>api.bplugins.com</code> anywhere in the shipped files; Pricing and Feature Comparison use bundled data; Deal page removed.</li>
+          <li><b>REM-1:</b> "Load Google Fonts" setting (<code>video_background_block_google_fonts</code>), off on new sites and switched on during the update only where a section already uses a Google font; PHP and editor both respect it.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Major fails</h2>
+  <div class="fails">
+    <article class="card">
+      <div class="card-h"><span class="id">RDM-3</span><span class="sev md">Major</span><span class="pill v-fail">Open, release step</span><h3>No version bump</h3></div>
+      <div class="blk">
+        <p>Code changed a lot since 3.0.1, but every field still says 3.0.1: <code>index.php</code> header and <code>VBB_VERSION</code>, readme <code>Stable tag</code>, <code>src/block.json</code> and <code>build/block.json</code>, <code>package.json</code>.</p>
+        <p><b>Fix at release:</b> bump all of them to 3.0.2, add a 3.0.2 changelog entry, rebuild in production, and create <code>tags/3.0.2</code> in SVN.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-h"><span class="id">17 major + 4 minor</span><span class="sev md">Major</span><span class="pill v-pass">Fixed</span><h3>Everything else from 12 Dec</h3></div>
+      <div class="blk">
+        <ul>
+          <li><b>ADM-1, ADM-2, ADM-4:</b> freemius-lite removed; no opt-in redirect, no admin-wide scripts, no <code>time()</code> versions, no activation hook or <code>deactivate_plugins</code>, no Our Plugins installer.</li>
+          <li><b>SEC-2, SEC-3, SEC-10:</b> template HTML through <code>wp_kses_post</code> for users without <code>unfiltered_html</code>; <code>esc_url</code> on every URL in <code>render.php</code>; ABSPATH guard on every shipped PHP file; no <code>HTTP_HOST</code>.</li>
+          <li><b>STD-4, STD-5, STD-7, STD-8, STD-12:</b> text domain <code>video-background-block</code> everywhere (0 old-domain calls); no hard-coded <code>/wp-admin/</code>; no unprefixed AJAX or <code>apbAdmin</code>; render helpers in <code>VBB\Render</code>; no printed <code>&lt;script&gt;</code>/<code>&lt;style&gt;</code>.</li>
+          <li><b>TRL-4:</b> <code>bplProIdentifier</code> 0 times in <code>build/</code>; licence handlers removed.</li>
+          <li><b>RDM-1, PRV-3, SVC-1:</b> readme and dashboard say what is Free and what is Pro; External services lists the Template Library, Google Fonts, YouTube/Vimeo and Freemius checkout.</li>
+          <li><b>LIB-4:</b> production build without maps, icon chunks or Ace; dead PHP and the en_US copy removed.</li>
+          <li><b>Minor PROC-4, LIC-4, PRV-2, SVC-4:</b> CI workflow (green on all branches); readme explains the sibling bpl-tools; no browser fetch to bPlugins; dashboard icon bundled.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Every rule</h2>
+  <div class="filters" role="group" aria-label="Filter rules by verdict">
+    <button type="button" data-f="all" aria-pressed="true">All 78</button>
+    <button type="button" data-f="fail" aria-pressed="false">Fail 2</button>
+    <button type="button" data-f="verify" aria-pressed="false">Verify 7</button>
+    <button type="button" data-f="pass" aria-pressed="false">Pass 67</button>
+    <button type="button" data-f="na" aria-pressed="false">N/A 2</button>
+  </div>
+  <div class="tbl">
+    <table class="ledger">
+      <thead><tr><th>Rule</th><th>Severity</th><th>Verdict</th><th>Evidence (14 Dec)</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Check by hand</h2>
+  <ol class="todo">
+    <li><b>PROC-1</b> · Get the review email for this closure and tick each item.</li>
+    <li><b>PROC-3</b> · Cross-check with another model if your process needs it.</li>
+    <li><b>PROC-5</b> · Pro still bundles freemius and needs the same clean-up. Also: with this Free active, activating Pro prints 3 PHP warnings (<code>VBB_VERSION</code>, <code>VBB_DIR_URL</code>, <code>VBB_DIR_PATH</code> already defined) and WordPress shows "unexpected output during activation". The end state is right (Free deactivated, Pro active, pages fine). Fix in Pro: check <code>defined()</code> before each <code>define()</code>.</li>
+    <li><b>PROC-6</b> · Confirm the closure date; reply and upload within 60 days.</li>
+    <li><b>TRL-3</b> · Decide whether to merge the upsell-only panels (Audio, Display Conditions, Word by Word, Number Counter) into one card; this changes the editor UI.</li>
+    <li><b>TRL-5</b> · The Shortcodes editor keeps <code>template_lock => 'all'</code> (<code>adminMenu.php:109</code>) on purpose; explain it to the reviewer or unlock it.</li>
+    <li><b>SEC-9</b> · Import every free template as an administrator and as an editor (without <code>unfiltered_html</code>) and confirm nothing needed is stripped.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Outside the checklist</h2>
+  <div class="card">
+    <div class="blk"><h4>Plugin Check 2.2.0</h4>
+      <p>Release files, all checks including low-severity and experimental: <b>0 errors, 1 warning</b>, <code>mismatched_plugin_name</code>: readme title "Video Background Block – Add Stunning Video Backgrounds to Any Section" vs header "Video Background Block". Not blocking; making them the same needs a naming decision. Runtime checks (size, scope, loading strategy): no findings. Intentional patterns carry <code>phpcs</code> comments with reasons.</p>
+    </div>
+    <div class="blk"><h4>Old users</h4>
+      <p>Regression kit (19 old-user fixtures + the site's published pages, desktop/tablet/mobile, editor validity, UI): same as the baselines apart from the approved fixes. TasteWP: wordpress.org 3.0.1 → this build in place, 13 pages: no invalid blocks, differences only from approved fixes. Free + Pro side by side: no fatal error in any order.</p>
+    </div>
+    <div class="blk"><h4>From the 12 Dec list</h4>
+      <ul>
+        <li><code>extract()</code>: gone from <code>render.php</code> and <code>GetCSS.php</code>.</li>
+        <li>freemius-lite bugs (uninstall callback, <code>throw</code> string, <code>secret_key</code> in the browser): gone with freemius-lite.</li>
+        <li><code>Image.php</code> LIKE uses <code>$wpdb-&gt;esc_like()</code>.</li>
+        <li>Still open, minor: favourites stay a site-wide option (<code>vbbFavoritesTemplates</code>) any <code>edit_posts</code> user can overwrite.</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>Links</h4>
+      <p>All 30 readme links answer 200/301/302, including <code>https://bblockswp.com</code> (was 202). bblockswp.com still shows a captcha to some IPs, so imported template videos may not play there; that's a server setting.</p>
+    </div>
+  </div>
+  <p class="note">Method: rules re-checked against the code at <code>89662ef</code> (grep and file review), Plugin Check run on the 34 release files, GitHub Actions results read from the public API, readme links fetched, and the old-user regression kit run on the local site. No code was changed for this report.</p>
+</section>
+</div>
+
+<script>
+const S={hi:["hi","Critical"],md:["md","Major"],lo:["lo","Minor"]};
+const V={pass:"Pass",fail:"Fail",verify:"Verify",na:"N/A"};
+// [id, severity, verdict now, verdict on 12 Dec, evidence]
+const R=[
+["PROC-1","md","verify","verify","No review email yet."],
+["PROC-2","md","pass","pass","All 78 rules have a verdict."],
+["PROC-3","lo","verify","verify","Process step; can't tell from the code."],
+["PROC-4","lo","pass","fail","`.github/workflows/plugin-check.yml` runs Plugin Check and phpcs; green on `development`, `test` and `main`."],
+["PROC-5","md","verify","verify","Free + Pro tested: no fatal. Activating Pro next to this Free prints 3 constant warnings; Pro still bundles freemius."],
+["PROC-6","md","verify","verify","Closure date unknown."],
+["LIC-1","hi","pass","pass","Licences fine; listed in the readme's Third-Party Libraries."],
+["LIC-2","hi","pass","fail","Readme `== Source Code ==`: plugin and bpl-tools repos (both public), bpl-tools v3.0.0, build steps."],
+["LIC-3","hi","fail","fail","Still no git tags on the remote; tag 3.0.2 at release and name it in the readme."],
+["LIC-4","lo","pass","fail","Readme explains that `src` imports bpl-tools from a sibling folder."],
+["LIC-5","lo","pass","pass","Library headers kept."],
+["LIC-6","md","pass","pass","No obfuscation; Plugin Check `code_obfuscation` clean."],
+["LIC-7","md","pass","pass","GPLv2 or later in header and readme."],
+["TRL-1","hi","pass","fail","No `PRO_*` lists in `src/`; Free editor offers Free options only; runtime kept to render saved Pro content."],
+["TRL-2","hi","pass","pass","No Pro caps."],
+["TRL-3","hi","verify","verify","Upsell-only panels: decision needed (editor UI change)."],
+["TRL-4","md","pass","fail","`bplProIdentifier` 0 in `build/`; AdvertiseCard imported directly; licence handlers removed."],
+["TRL-5","md","verify","verify","Shortcodes CPT `template_lock => 'all'` kept on purpose."],
+["TRL-6","md","pass","pass","Readme heading \"Get More Features\"."],
+["TRL-7","md","pass","pass","Readme features match the code."],
+["PRV-1","hi","pass","fail","0 `api.bplugins.com` in shipped files; bundled product data; Deal page removed."],
+["PRV-2","lo","pass","fail","Same as PRV-1."],
+["PRV-3","md","pass","fail","Readme External services lists every service and what is Free or Pro."],
+["PRV-4","md","pass","pass","No SweetAlert2."],
+["PRV-5","md","pass","pass","Embeds only when chosen; `view.js` only where the block is used."],
+["REM-1","hi","pass","fail","\"Load Google Fonts\" setting gates PHP and editor; on for updated sites only where a Google font is already used."],
+["REM-2","hi","pass","verify","Freemius logo gone with freemius-lite; dashboard icon bundled in `assets/images/`."],
+["REM-3","hi","pass","verify","Template videos stay on bblockswp.com by decision; disclosed in the readme."],
+["REM-4","hi","pass","pass","No admin iframes."],
+["REM-5","md","pass","pass","No update overrides; Plugin Check `plugin_updater` clean."],
+["SVC-1","md","pass","fail","External services: Template Library, Google Fonts, YouTube/Vimeo, Freemius checkout, with terms and privacy links."],
+["SVC-2","md","pass","verify","All readme links answer; `https://bblockswp.com` now 200 (was 202)."],
+["SVC-3","md","pass","pass","Connect needs `manage_options`; browse/import `edit_posts`; sideload `upload_files`."],
+["SVC-4","lo","pass","fail","Dashboard icon bundled; Freemius assets gone."],
+["SVC-5","lo","pass","pass","Readme sections short."],
+["SEC-1","md","pass","pass","Nonce and capability on every AJAX handler, Google Fonts handler included."],
+["SEC-2","md","pass","fail","`original_content` through `wp_kses_post` for users without `unfiltered_html`; no `HTTP_HOST`."],
+["SEC-3","md","pass","fail","`esc_url` on every URL in `render.php`; overlay style escaped; phpcs security sniffs pass in CI."],
+["SEC-4","md","pass","pass","Inline CSS sanitizers unchanged."],
+["SEC-5","md","pass","pass","Shortcode status and permission checks unchanged."],
+["SEC-6","md","pass","pass","No request-chosen methods or options."],
+["SEC-7","md","na","na","No registration or user-update flow."],
+["SEC-8","md","pass","pass","Fixed template API, host allow-list; `.local` dev host removed."],
+["SEC-9","md","verify","verify","kses added (SEC-2); importing every free template not yet done."],
+["SEC-10","md","pass","fail","ABSPATH guard on every shipped PHP file (checked all)."],
+["SEC-11","md","pass","pass","`prepare()` on both queries; LIKE uses `esc_like`."],
+["SEC-12","md","pass","pass","Sideload through `media_handle_sideload` plus an allow-list."],
+["SEC-13","md","pass","pass","No `unserialize`, request redirects or input paths."],
+["ADM-1","md","pass","fail","No opt-in redirect (freemius-lite removed)."],
+["ADM-2","md","pass","fail","No admin-wide scripts; 0 `time()` versions."],
+["ADM-3","md","pass","pass","Promo banner removed."],
+["ADM-4","md","pass","fail","No activation hook, `deactivate_plugins` or `set_basename`; no Our Plugins installer."],
+["ADM-5","md","pass","pass","Menu position fine."],
+["ADM-6","md","pass","pass","Review links without `filter=5`."],
+["ADM-7","md","pass","pass","No front-end credit."],
+["STD-1","md","pass","verify","No PHP notices or warnings from the plugin in the regression runs (PHP error log)."],
+["STD-2","md","pass","pass","PHP 7.4 compatibility sniff passes in CI."],
+["STD-3","md","pass","verify","`Tested up to: 7.2` is the current WordPress."],
+["STD-4","md","pass","fail","Text domain `video-background-block` everywhere; 0 calls with the old domain; .pot with 414 strings."],
+["STD-5","md","pass","fail","0 hard-coded `/wp-admin/` URLs."],
+["STD-6","md","pass","pass","No bundled core libraries."],
+["STD-7","md","pass","fail","No unprefixed AJAX, `apbAdmin`, `unique_id` or `fs_init`."],
+["STD-8","md","pass","fail","Helpers in `VBB\\Render`; no exists-wrapped declarations. Stored `vbb` names kept (explain to the reviewer)."],
+["STD-9","md","pass","pass","`apiVersion` 3."],
+["STD-10","md","na","na","No `ob_start()`."],
+["STD-11","md","pass","pass","Nothing forbidden; Plugin Check `php_error_reporting` clean."],
+["STD-12","md","pass","fail","0 printed `<script>`/`<style>` in PHP."],
+["LIB-1","md","pass","verify","Readme Third-Party Libraries with versions."],
+["LIB-2","md","pass","verify","freemius-lite removed."],
+["LIB-3","lo","pass","verify","Libraries named in the readme."],
+["LIB-4","md","pass","fail","No maps, icon chunks or Ace in `build/`; dead PHP and en_US copy removed."],
+["RDM-1","md","pass","fail","Readme and dashboard separate Free and Pro correctly."],
+["RDM-2","md","pass","pass","Tags fine."],
+["RDM-3","md","fail","fail","Every version field still 3.0.1; bump to 3.0.2 and add the changelog at release."],
+["RDM-4","md","pass","pass","SVN has tags up to 3.0.1; create `tags/3.0.2` at release."],
+["RDM-5","md","pass","verify","Dev host, localhost branches and unminified build removed."],
+["RDM-6","md","pass","pass","Readme parses; sub-headings use `==`. Plugin Check: readme title differs from the header name (warning)."],
+["RDM-7","md","pass","pass","No third-party brand in the name."]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const tb=document.getElementById("rules");
+tb.innerHTML=R.map(([id,s,v,was,e])=>`<tr data-v="${v}"><td>${id}</td><td><span class="sev ${S[s][0]}">${S[s][1]}</span></td><td><span class="pill v-${v}">${V[v]}</span>${was!==v?`<br><span class="was">was ${V[was]}</span>`:""}</td><td>${fmt(e)}</td></tr>`).join("");
+const btns=[...document.querySelectorAll(".filters button")];
+function apply(f){
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));
+  tb.querySelectorAll("tr").forEach(tr=>{tr.hidden=!(f==="all"||tr.dataset.v===f)});
+}
+btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.f)));
+apply("all");
+</script>
+</body>
+</html>

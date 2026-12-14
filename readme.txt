@@ -4,7 +4,7 @@ Donate link: https://gum.co/wpdonate/
 Tags: video background, background video, video, block, gutenberg
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -304,6 +304,10 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 
 == Changelog ==
 
+= 3.0.2 - 14 December 2026 =
+* New: Template Library connect step and a "Load Google Fonts" setting.
+* Fixed: Nested sections, embeds inside sections and mobile settings; removed the Freemius Lite SDK.
+
 = 3.0.1 - 02 December 2026 =
 * New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
 
@@ -358,6 +362,9 @@ Visit our [support forum](https://wordpress.org/support/plugin/video-background-
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.0.2 =
+Fixes nested sections, embeds inside sections and mobile settings; adds a Template Library connect step and a Google Fonts setting; removes the Freemius Lite SDK. Your sections, settings and fonts stay as they are. Recommended for all users.
 
 = 3.0.0 =
 Major update introducing the Template Library and a new layer system for animating and styling blocks inside video background sections. Recommended for all users.

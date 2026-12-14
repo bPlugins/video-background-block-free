@@ -167,6 +167,14 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "3.0.2",
+      type: "update",
+      list: [
+        "<strong>New:</strong> Template Library connect step and a \"Load Google Fonts\" setting.",
+        "<strong>Fixed:</strong> Nested sections, embeds inside sections and mobile settings; removed the Freemius Lite SDK.",
+      ],
+    },
+    {
       version: "3.0.1",
       type: "new",
       list: [

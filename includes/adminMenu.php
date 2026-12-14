@@ -43,7 +43,7 @@ class VBB_Admin_Menu {
 		<div
 			id="video-background-block-dashboard"
 			data-info="<?php echo esc_attr( wp_json_encode( [
-				'version'   => ( function_exists( 'get_plugin_data' ) ? get_plugin_data( dirname( __DIR__ ) . '/index.php', false, false )['Version'] : '' ) ?: '3.0.0',
+				'version'   => ( function_exists( 'get_plugin_data' ) ? get_plugin_data( dirname( __DIR__ ) . '/index.php', false, false )['Version'] : '' ) ?: '3.0.2',
 				'adminUrl'  => admin_url(),
 				'pluginUrl' => VBB_DIR_URL,
 				'deleteDataOnUninstall' => (bool) get_option( 'vbbDeleteDataOnUninstall', false ),
