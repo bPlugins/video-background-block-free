@@ -11,6 +11,28 @@ Our re-check confirms every blocking fail. Where it adds or corrects something, 
 > **The one rule still applies:** a fix must not change what existing users' saved pages look like or do.
 > Each item has an **Old users** note. Items marked ⚠ conflict with that rule as the report words them; they need a decision first.
 
+## Status after the fix round of 2026-12-14 (uncommitted, on top of `cc5e7ce`)
+
+Report: [screenshots/wporg-fixes/index.html](screenshots/wporg-fixes/index.html). Old-user regression: same as the baseline
+except intended changes (see the report). No version change, no commit, no push (per the request).
+
+| Item | Status |
+|---|---|
+| ADM-1, ADM-2, ADM-4, REM-2, STD-12, LIB-2, freemius-lite bugs (§5) | **Fixed: freemius-lite removed** (`vendor/`, `bvbb_fs`, activation hook, `gulpfile.mjs`, fs-deploy), structure as in animated-text-block. Free stays inert while `video-background-block-pro/index.php` is active (`index.php` guard); tested with the Pro copy |
+| ADM-2 / RDM-5 | Fixed: `VBB_VERSION` = plain version, dashboard CSS uses the asset hash, dev host and `HTTP_HOST` branch removed |
+| PRV-1, PRV-2, SVC-4 | Fixed: bundled `src/admin/utils/product-20161.json`, Deal page removed, logos in `assets/images` |
+| REM-1 | Fixed: option `video_background_block_google_fonts`, Settings card, editor flag `window.videoBackgroundBlockGoogleFonts`. First value is 1 when a saved section already uses a Google font (`Layers::siteShowsGoogleFont`), else 0 |
+| SEC-2, SEC-9 | Fixed: template import `wp_kses_post` for users without `unfiltered_html` |
+| SEC-3, SEC-10 | Fixed: `esc_url`/`esc_attr` in `render.php`, escaped plugin-row link, `ABSPATH` guards incl. `*.asset.php` |
+| STD-4 | Fixed: text domain `video-background-block` everywhere (+ bpl-tools via `build-tools/bpl-tools-i18n-loader.js`), `languages/video-background-block.pot` |
+| STD-5, STD-7, STD-8 | Fixed: relative links; `VBB\Render` class; `Video_Background_Block_Plugin`; `uninstall.php` |
+| §5 `extract()`, `esc_like`, dead fallback code | Fixed |
+| RDM-1, PRV-3, SVC-1, LIB-1/3/4, LIC-2/4, PROC-4 | Fixed (readme sections, dashboard texts, production build, CI file list) |
+| RDM-3 version 3.0.2 + changelog, LIC-3 tag | **Open** (no version change / no commit allowed) |
+| TRL-3 | Open: needs a decision (changes the editor UI) |
+| TRL-5, REM-3, SVC-2 | By design / outside the code |
+| Template favourites per user (§5) | Not changed: would lose the saved site-wide favourites |
+
 ## Urgent, before anything else
 
 1. **The live 3.0.1 on WordPress.org contacts `templates.bplugins.com` with no consent step.** The repo fix (`d79f865`) has

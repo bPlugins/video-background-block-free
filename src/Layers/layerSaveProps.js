@@ -125,7 +125,7 @@ const withLayerProps = createHigherOrderComponent(BlockListBlock => props => {
 		wrapperProps={{
 			...props.wrapperProps,
 			...dataAttrs,
-			...(hiddenOn.length ? { 'data-vbb-hidden-on': `${__('Hidden on', 'video-background')} ${hiddenOn.join(', ')}` } : {}),
+			...(hiddenOn.length ? { 'data-vbb-hidden-on': `${__('Hidden on', 'video-background-block')} ${hiddenOn.join(', ')}` } : {}),
 			style: { ...props.wrapperProps?.style, ...style }
 		}}
 	/>;

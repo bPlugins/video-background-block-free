@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteWP test: wp.org 3.0.1 vs fixed build</title>
+<style>
+	body { margin:0; font:15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#1d2327; background:#f6f7f9; }
+	main { max-width:1180px; margin:0 auto; padding:32px 20px 64px; }
+	h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:21px; margin:36px 0 10px; padding-top:8px; border-top:1px solid #e3e6ea; }
+	.sub { color:#5b6470; margin:0 0 18px; }
+	.ok { background:#e7f6ec; border:1px solid #b9e3c7; border-radius:10px; padding:14px 18px; }
+	table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e3e6ea; font-size:14px; margin:8px 0 16px; }
+	th, td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid #e3e6ea; } th { background:#f0f2f5; }
+	code { background:#eef0f3; padding:1px 5px; border-radius:4px; font-size:13px; }
+	.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 18px; }
+	figure { margin:0; background:#fff; border:1px solid #e3e6ea; border-radius:8px; padding:8px; } img { width:100%; height:auto; display:block; }
+	figcaption { font-size:12px; color:#5b6470; padding-top:6px; }
+	.scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>TasteWP test: WordPress.org 3.0.1 → fixed build</h1>
+<p class="sub">Site <code>improvisezinc.s6-tastewp.com</code> (WordPress 7.2, Twenty Twenty-Five) · 2026-12-14 · fixed build = <code>development</code> <code>f48259d</code> (production build, zipped as <code>video-background-block</code>, uploaded with "Replace current with uploaded"). Run in a visible browser.</p>
+
+<div class="ok"><b>Result: no problem for old users.</b> 13 pages made with 3.0.1 (2 designed in the editor, 1 imported template, 10 with content from older versions and Pro) were captured on desktop, tablet and mobile and in the editor, before and after the upload. Every block stays valid, nothing is marked as changed, and the pages look the same. All differences are the approved fixes or the WP.org changes listed below.</div>
+
+<h2>Steps</h2>
+<ol>
+	<li>Logged in with the TasteWP link; installed <b>Video Background Block 3.0.1</b> from WordPress.org (Plugins → Add New) and activated it. 3.0.1 redirected to its freemius opt-in page on activation (checklist ADM-1).</li>
+	<li>Built pages with 3.0.1: "Agency Landing" (self-hosted video hero, YouTube and Vimeo sections, CTA), "Showcase with nested sections" (nested section, YouTube embed, search form), a template imported from the Template Library, and 10 old-user pages (1.0.x content, string-saved attributes, every Pro option, Pro YouTube/Vimeo, tablet-only values, empty block, Pro and legacy layers with a Google font, shortcode).</li>
+	<li>Captured every page (HTML, computed CSS of every element, videos, iframes, console, screenshots) and the admin screens.</li>
+	<li>Uploaded the fixed zip: "Plugin updated successfully", still active.</li>
+	<li>Captured everything again and compared.</li>
+</ol>
+
+<h2>Difference 1: pages (frontend and editor)</h2>
+<table>
+	<tr><th>Page</th><th>What changed</th><th>Why</th></tr>
+	<tr><td>legacy1x, legacyString, emptyBlock, legacyRgbaLayer, shortcode</td><td>Nothing</td><td>—</td></tr>
+	<tr><td>Showcase with nested sections</td><td>The inner section's video now plays; the YouTube embed now shows (page gets taller)</td><td>Approved fixes #1 (nested sections) and #2 (embeds inside a section)</td></tr>
+	<tr><td>tabletOnly (mobile), Pro Vimeo/YouTube (mobile)</td><td>Phone uses the tablet height, padding, video, poster and URL</td><td>Approved fix #4 (mobile → tablet → desktop)</td></tr>
+	<tr><td>Agency Landing, imported template</td><td><code>--vbb-poster-color</code> on sections without a poster colour; attribute order in the HTML</td><td>Approved fix #6; inner HTML is no longer re-filtered by <code>wp_kses_post</code> (fix #2), so attribute order stays as saved. Same look</td></tr>
+	<tr><td>layersPro</td><td>Attribute order in the HTML only</td><td>Same reason; word split, counter ring, Roboto font, hover and repeat all work</td></tr>
+	<tr><td>proSelfFull (noise overlay)</td><td>Gradient written as <code>… 0px, …</code> instead of <code>…, …</code></td><td>Same gradient; draws identically</td></tr>
+	<tr><td>Editor (all pages)</td><td>Two WordPress deprecation warnings gone; WP 7.2's InnerBlocks <code>template</code> notice shows</td><td>Approved fix #14 (template kept for WP older than 7.2)</td></tr>
+</table>
+<p>Screenshots: 9 of 52 pixel-identical, most others under 0.5% (video frame timing). The larger ones are the screenshot tool (admin bar caught mid-page, YouTube still loading in the "before" shot) and the approved fixes above.</p>
+<div class="pair">
+	<figure><img src="img/landing-before.jpg" alt=""><figcaption>Agency Landing: 3.0.1</figcaption></figure>
+	<figure><img src="img/landing-after.jpg" alt=""><figcaption>fixed (YouTube loaded; admin bar position is the screenshot tool)</figcaption></figure>
+	<figure><img src="img/nested-before.jpg" alt=""><figcaption>Nested sections: 3.0.1 (inner video and embed missing)</figcaption></figure>
+	<figure><img src="img/nested-after.jpg" alt=""><figcaption>fixed (fixes #1, #2)</figcaption></figure>
+	<figure><img src="img/layers-before.jpg" alt=""><figcaption>Pro + legacy layers: 3.0.1</figcaption></figure>
+	<figure><img src="img/layers-after.jpg" alt=""><figcaption>fixed</figcaption></figure>
+	<figure><img src="img/template-before.jpg" alt=""><figcaption>Imported template: 3.0.1</figcaption></figure>
+	<figure><img src="img/template-after.jpg" alt=""><figcaption>fixed</figcaption></figure>
+	<figure><img src="img/tabletonly-mobile-before.jpg" alt=""><figcaption>Tablet values, phone: 3.0.1 (desktop values)</figcaption></figure>
+	<figure><img src="img/tabletonly-mobile-after.jpg" alt=""><figcaption>fixed (tablet values, fix #4)</figcaption></figure>
+</div>
+
+<h2>Difference 2: admin screens</h2>
+<table>
+	<tr><th>Screen</th><th>3.0.1</th><th>Fixed</th></tr>
+	<tr><td>Activation</td><td>Redirects to the freemius opt-in page</td><td>No redirect (freemius-lite removed)</td></tr>
+	<tr><td>Plugins row</td><td>Opt In · Deactivate · Upgrade to Pro</td><td>Deactivate · Upgrade to Pro</td></tr>
+	<tr><td>Pricing, Feature Comparison</td><td>Call <code>api.bplugins.com</code></td><td>No outside call (bundled data); 3 rows that are free in both plans gone</td></tr>
+	<tr><td>Our Plugins</td><td>Lists bPlugins plugins from api.wordpress.org</td><td>Removed; old link opens Welcome</td></tr>
+	<tr><td>Welcome</td><td>Promises YouTube/Vimeo/overlays as Free</td><td>Free = self-hosted video, layers, templates; YouTube/Vimeo/advanced overlays = Pro</td></tr>
+	<tr><td>Settings</td><td>Danger Zone only</td><td>New "Load Google Fonts" card, <b>ON</b> here because a saved section uses Roboto, so the fonts still load</td></tr>
+	<tr><td>Template Library</td><td>Opens and loads templates from templates.bplugins.com at once</td><td>"Connect to the Template Library" screen first; nothing is sent before Connect</td></tr>
+	<tr><td>Editor sidebar and toolbar</td><td colspan="2">Same panels (Help, Video Sources, Poster, Audio, Display Conditions, Advanced; layer panels Typography … Responsive) and same toolbar</td></tr>
+</table>
+<div class="pair">
+	<figure><img src="img/plugins-before.jpg" alt=""><figcaption>Plugins: 3.0.1</figcaption></figure>
+	<figure><img src="img/plugins-after.jpg" alt=""><figcaption>fixed</figcaption></figure>
+	<figure><img src="img/settings-before.jpg" alt=""><figcaption>Settings: 3.0.1</figcaption></figure>
+	<figure><img src="img/settings-after.jpg" alt=""><figcaption>fixed</figcaption></figure>
+	<figure><img src="img/library-before.jpg" alt=""><figcaption>Template Library: 3.0.1</figcaption></figure>
+	<figure><img src="img/library-after.jpg" alt=""><figcaption>fixed (Connect first)</figcaption></figure>
+	<figure><img src="img/editor-heading-before.jpg" alt=""><figcaption>Layer sidebar: 3.0.1</figcaption></figure>
+	<figure><img src="img/editor-heading-after.jpg" alt=""><figcaption>fixed</figcaption></figure>
+</div>
+
+<h2>Left on the site</h2>
+<p>The fixed build is installed and active (version number still 3.0.1). The test pages, one <code>vbb</code> post and the test media are still on the TasteWP site.</p>
+</main>
+</body>
+</html>

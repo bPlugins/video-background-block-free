@@ -1,0 +1,13 @@
+before: {"label":"after","when":"2026-12-14T05:03:16.510Z","base":"http://plugins.local","pluginCommit":"cc5e7ce","pluginDirty":65,"bplToolsCommit":"26a18fe"}
+after:  {"label":"after","when":"2026-12-14T08:24:11.636Z","base":"http://plugins.local","pluginCommit":"f48259d","pluginDirty":9,"bplToolsCommit":"26a18fe"}
+
+## legacy1x / editor logs
+ - ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["error: Failed to load resource: net::ERR_NETWORK_CHANGED","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## proSelfFull / desktop
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / tablet
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / mobile
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## site-486: only in before

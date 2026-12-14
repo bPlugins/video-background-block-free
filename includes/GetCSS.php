@@ -1,5 +1,7 @@
 <?php
-namespace VBB;
+namespace VBB; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg); the Pro plugin and saved sites rely on it.
+
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 class GetCSS{
 	static function isValidCSS($property, $value) {
@@ -67,16 +69,16 @@ class GetCSS{
 	}
 
 	static function getBackgroundCSS( $bg, $isSolid = true, $isGradient = true, $isImage = true ) {
-		extract( $bg );
-		$type = $type ?? 'solid';
-		$color = self::sanitizeColor( $color ?? '#000000b3', '#000000b3' );
-		$gradient = self::sanitizeColor( $gradient ?? 'linear-gradient(135deg, #0040E3, #18D4FD)', 'linear-gradient(135deg, #0040E3, #18D4FD)' );
-		$image = $image ?? [];
-		$position = self::sanitizeValue( $position ?? 'center center', 'center center' );
-		$attachment = self::sanitizeValue( $attachment ?? '' );
-		$repeat = self::sanitizeValue( $repeat ?? '' );
-		$size = self::sanitizeValue( $size ?? '' );
-		$overlayColor = self::sanitizeColor( $overlayColor ?? '' );
+		$bg = is_array( $bg ) ? $bg : [];
+		$type = $bg['type'] ?? 'solid';
+		$color = self::sanitizeColor( $bg['color'] ?? '#000000b3', '#000000b3' );
+		$gradient = self::sanitizeColor( $bg['gradient'] ?? 'linear-gradient(135deg, #0040E3, #18D4FD)', 'linear-gradient(135deg, #0040E3, #18D4FD)' );
+		$image = $bg['image'] ?? [];
+		$position = self::sanitizeValue( $bg['position'] ?? 'center center', 'center center' );
+		$attachment = self::sanitizeValue( $bg['attachment'] ?? '' );
+		$repeat = self::sanitizeValue( $bg['repeat'] ?? '' );
+		$size = self::sanitizeValue( $bg['size'] ?? '' );
+		$overlayColor = self::sanitizeColor( $bg['overlayColor'] ?? '' );
 
 		if ( 'gradient' === $type && $isGradient ) {
 			$styles = self::isValidCSS('background', $gradient);
@@ -97,14 +99,14 @@ class GetCSS{
 	}
 
 	static function getSpaceCSS( $space ) {
-		extract( $space );
-		$side = $side ?? 2;
-		$vertical = self::sanitizeLength( $vertical ?? '0px', '0px' );
-		$horizontal = self::sanitizeLength( $horizontal ?? '0px', '0px' );
-		$top = self::sanitizeLength( $top ?? '0px', '0px' );
-		$right = self::sanitizeLength( $right ?? '0px', '0px' );
-		$bottom = self::sanitizeLength( $bottom ?? '0px', '0px' );
-		$left = self::sanitizeLength( $left ?? '0px', '0px' );
+		$space = is_array( $space ) ? $space : [];
+		$side = $space['side'] ?? 2;
+		$vertical = self::sanitizeLength( $space['vertical'] ?? '0px', '0px' );
+		$horizontal = self::sanitizeLength( $space['horizontal'] ?? '0px', '0px' );
+		$top = self::sanitizeLength( $space['top'] ?? '0px', '0px' );
+		$right = self::sanitizeLength( $space['right'] ?? '0px', '0px' );
+		$bottom = self::sanitizeLength( $space['bottom'] ?? '0px', '0px' );
+		$left = self::sanitizeLength( $space['left'] ?? '0px', '0px' );
 	
 		$styles = ( 2 === $side ) ? "$vertical $horizontal" : "$top $right $bottom $left";
 

@@ -1,108 +1,52 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Block render template: WordPress includes this file inside a function (WP_Block::render()), so these variables are local, not global.
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 $id = wp_unique_id( 'vbbVideoBG-' );
 
-extract( $attributes );
+// The block's attributes (src/block.json). WordPress has already filled in the defaults; an attribute without one may be missing.
+$sourceType = $attributes['sourceType'] ?? null;
+$ytNoCookie = $attributes['ytNoCookie'] ?? null;
+$videoSources = $attributes['videoSources'] ?? [];
+$posterSources = $attributes['posterSources'] ?? [];
+$youtubeUrl = $attributes['youtubeUrl'] ?? null;
+$youtubeUrlTablet = $attributes['youtubeUrlTablet'] ?? null;
+$youtubeUrlMobile = $attributes['youtubeUrlMobile'] ?? null;
+$vimeoUrl = $attributes['vimeoUrl'] ?? null;
+$vimeoUrlTablet = $attributes['vimeoUrlTablet'] ?? null;
+$vimeoUrlMobile = $attributes['vimeoUrlMobile'] ?? null;
+$video = $attributes['video'] ?? null;
+$poster = $attributes['poster'] ?? null;
+$verticalAlign = $attributes['verticalAlign'] ?? null;
+$textAlign = $attributes['textAlign'] ?? null;
+$bgOverlay = $attributes['bgOverlay'] ?? null;
+$overlayOpacity = $attributes['overlayOpacity'] ?? null;
+$overlayBlendMode = $attributes['overlayBlendMode'] ?? null;
+$overlayPattern = $attributes['overlayPattern'] ?? null;
+$overlayPatternOpacity = $attributes['overlayPatternOpacity'] ?? null;
+$overlayAnimate = $attributes['overlayAnimate'] ?? null;
+$overlayNoise = $attributes['overlayNoise'] ?? null;
+$overlayVignette = $attributes['overlayVignette'] ?? null;
+$posterOptions = $attributes['posterOptions'] ?? [];
+$videoFit = $attributes['videoFit'] ?? null;
+$focusPoint = $attributes['focusPoint'] ?? null;
+$startTime = $attributes['startTime'] ?? null;
+$endTime = $attributes['endTime'] ?? null;
+$playbackRate = $attributes['playbackRate'] ?? null;
+$muted = $attributes['muted'] ?? null;
+$volume = $attributes['volume'] ?? null;
+$audioOnClick = $attributes['audioOnClick'] ?? null;
+$minHeight = $attributes['minHeight'] ?? null;
+$minHeightTablet = $attributes['minHeightTablet'] ?? null;
+$minHeightMobile = $attributes['minHeightMobile'] ?? null;
+$padding = $attributes['padding'] ?? null;
+$paddingTablet = $attributes['paddingTablet'] ?? null;
+$paddingMobile = $attributes['paddingMobile'] ?? null;
 
 // Google fonts picked in the Typography panel of blocks inside this section (src/Layers).
 if ( isset( $block ) && class_exists( 'VBB\Layers' ) ) {
 	VBB\Layers::enqueueFonts( $block );
 }
-
-if ( ! function_exists( 'vbb_has_space_value' ) ) {
-	function vbb_has_space_value( $space ) {
-		if ( empty( $space ) || ! is_array( $space ) ) {
-			return false;
-		}
-		$keys = [ 'vertical', 'horizontal', 'top', 'right', 'bottom', 'left' ];
-		foreach ( $keys as $key ) {
-			if ( ! empty( $space[ $key ] ) ) {
-				return true;
-			}
-		}
-		return false;
-	}
-}
-
-if ( ! function_exists( 'vbb_resolve_space' ) ) {
-	function vbb_resolve_space( $space, $fallback ) {
-		return vbb_has_space_value( $space ) ? $space : $fallback;
-	}
-}
-
-if ( ! function_exists( 'vbb_extract_youtube_id' ) ) {
-	function vbb_extract_youtube_id( $url ) {
-		if ( empty( $url ) ) {
-			return '';
-		}
-		if ( strpos( $url, 'youtu.be/' ) !== false ) {
-			$parts = explode( 'youtu.be/', $url );
-			return explode( '?', end( $parts ) )[0];
-		}
-		$parsed = wp_parse_url( $url );
-		if ( ! empty( $parsed['query'] ) ) {
-			parse_str( $parsed['query'], $query );
-			if ( ! empty( $query['v'] ) ) {
-				return $query['v'];
-			}
-		}
-		if ( ! empty( $parsed['path'] ) && strpos( $parsed['path'], '/embed/' ) !== false ) {
-			$parts = explode( '/embed/', $parsed['path'] );
-			return end( $parts );
-		}
-		return '';
-	}
-}
-
-if ( ! function_exists( 'vbb_extract_vimeo_id' ) ) {
-	function vbb_extract_vimeo_id( $url ) {
-		if ( empty( $url ) ) {
-			return '';
-		}
-		$parsed = wp_parse_url( $url );
-		$path = $parsed['path'] ?? '';
-		$segments = array_values( array_filter( explode( '/', $path ) ) );
-		$segments = array_reverse( $segments );
-		foreach ( $segments as $seg ) {
-			if ( ctype_digit( $seg ) ) {
-				return $seg;
-			}
-		}
-		return '';
-	}
-}
-
-if ( ! function_exists( 'vbb_build_youtube_embed' ) ) {
-	function vbb_build_youtube_embed( $url, $no_cookie = true ) {
-		$id = vbb_extract_youtube_id( $url );
-		if ( ! $id ) {
-			return '';
-		}
-		$base = $no_cookie ? 'https://www.youtube-nocookie.com/embed/' : 'https://www.youtube.com/embed/';
-		$params = 'autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=' . $id;
-		return $base . $id . '?' . $params;
-	}
-}
-
-if ( ! function_exists( 'vbb_build_vimeo_embed' ) ) {
-	function vbb_build_vimeo_embed( $url ) {
-		$id = vbb_extract_vimeo_id( $url );
-		if ( ! $id ) {
-			return '';
-		}
-		return 'https://player.vimeo.com/video/' . $id . '?autoplay=1&muted=1&loop=1&background=1&dnt=1';
-	}
-}
-
-$vbb_css = function( $prop, $val ) {
-	if ( $val === '' || $val === null ) {
-		return '';
-	}
-	return $prop . ': ' . $val . ';';
-};
-
-$videoSources = $videoSources ?? [];
-$posterSources = $posterSources ?? [];
-$posterOptions = $posterOptions ?? [];
 
 if ( ! is_array( $video ) && is_string( $video ) ) {
 	$video = [ 'id' => null, 'url' => $video, 'alt' => '', 'title' => '' ];
@@ -131,11 +75,6 @@ if ( empty( $posterSources['desktop']['url'] ) && ! empty( $poster['url'] ) ) {
 if ( ! is_array( $bgOverlay ) ) {
 	$bgOverlay = is_string( $bgOverlay ) ? [ 'color' => $bgOverlay ] : [ 'color' => '#000000b3' ];
 }
-$contentTypography = $contentTypography ?? [];
-$headingTypography = $headingTypography ?? [];
-$paragraphTypography = $paragraphTypography ?? [];
-$buttonTypography = $buttonTypography ?? [];
-$buttonStyle = $buttonStyle ?? [];
 
 $posterDesktop = $posterSources['desktop']['url'] ?? ( $poster['url'] ?? '' );
 $posterTablet = $posterSources['tablet']['url'] ?? '';
@@ -144,8 +83,8 @@ $posterMobile = $posterSources['mobile']['url'] ?? '';
 // Each device falls back to the next larger one: mobile → tablet → desktop (same order as the poster rules below and view.js).
 $minHeightTablet = $minHeightTablet ?: $minHeight;
 $minHeightMobile = $minHeightMobile ?: $minHeightTablet;
-$resolvedPaddingTablet = vbb_resolve_space( $paddingTablet ?? [], $padding ?? [] );
-$resolvedPaddingMobile = vbb_resolve_space( $paddingMobile ?? [], $resolvedPaddingTablet );
+$resolvedPaddingTablet = VBB\Render::resolveSpace( $paddingTablet ?? [], $padding ?? [] );
+$resolvedPaddingMobile = VBB\Render::resolveSpace( $paddingMobile ?? [], $resolvedPaddingTablet );
 
 $posterBlur = ! empty( $posterOptions['blur'] ) ? (int) ( $posterOptions['blurAmount'] ?? 12 ) : 0;
 $posterDisplay = isset( $posterOptions['show'] ) && ! $posterOptions['show'] ? 'none' : 'block';
@@ -291,11 +230,11 @@ $ytNoCookie = ! empty( $ytNoCookie );
 
 ?>
 <div
-	<?php echo get_block_wrapper_attributes( [ 'class' => $overlayNoise ? 'vbbOverlayNoise' : '' ] ); ?>
+	<?php echo get_block_wrapper_attributes( [ 'class' => $overlayNoise ? 'vbbOverlayNoise' : '' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes() ?>
 	id='<?php echo esc_attr( $id ); ?>'
-	data-poster-desktop='<?php echo esc_attr( $posterDesktop ); ?>'
-	data-poster-tablet='<?php echo esc_attr( $posterTablet ); ?>'
-	data-poster-mobile='<?php echo esc_attr( $posterMobile ); ?>'
+	data-poster-desktop='<?php echo esc_url( $posterDesktop ); ?>'
+	data-poster-tablet='<?php echo esc_url( $posterTablet ); ?>'
+	data-poster-mobile='<?php echo esc_url( $posterMobile ); ?>'
 	data-poster-color='<?php echo esc_attr( $posterColor ); ?>'
 	data-poster-auto='<?php echo $posterAuto ? '1' : '0'; ?>'
 	data-video-fit='<?php echo esc_attr( $videoFit ); ?>'
@@ -309,12 +248,12 @@ $ytNoCookie = ! empty( $ytNoCookie );
 	data-audio-on-click='<?php echo $audioOnClick ? '1' : '0'; ?>'
 	data-embed-type='<?php echo esc_attr( $sourceType ); ?>'
 	data-yt-no-cookie='<?php echo $ytNoCookie ? '1' : '0'; ?>'
-	data-youtube-url-desktop='<?php echo esc_attr( $youtubeUrl ); ?>'
-	data-youtube-url-tablet='<?php echo esc_attr( $youtubeUrlTablet ); ?>'
-	data-youtube-url-mobile='<?php echo esc_attr( $youtubeUrlMobile ); ?>'
-	data-vimeo-url-desktop='<?php echo esc_attr( $vimeoUrl ); ?>'
-	data-vimeo-url-tablet='<?php echo esc_attr( $vimeoUrlTablet ); ?>'
-	data-vimeo-url-mobile='<?php echo esc_attr( $vimeoUrlMobile ); ?>'
+	data-youtube-url-desktop='<?php echo esc_url( $youtubeUrl ); ?>'
+	data-youtube-url-tablet='<?php echo esc_url( $youtubeUrlTablet ); ?>'
+	data-youtube-url-mobile='<?php echo esc_url( $youtubeUrlMobile ); ?>'
+	data-vimeo-url-desktop='<?php echo esc_url( $vimeoUrl ); ?>'
+	data-vimeo-url-tablet='<?php echo esc_url( $vimeoUrlTablet ); ?>'
+	data-vimeo-url-mobile='<?php echo esc_url( $vimeoUrlMobile ); ?>'
 >
 	<style>
 		<?php echo esc_html( $styles ); ?>
@@ -329,30 +268,30 @@ $ytNoCookie = ! empty( $ytNoCookie );
 			loop
 			playsinline
 			class='vbbVideoPlayer'
-			poster='<?php echo esc_attr( $posterDesktop ); ?>'
+			poster='<?php echo esc_url( $posterDesktop ); ?>'
 			data-audio-on-click='<?php echo $audioOnClick ? '1' : '0'; ?>'
 			data-volume='<?php echo esc_attr( (string) $volume ); ?>'
 		>
 			<?php if ( $videoDesktopWebm || $videoTabletWebm || $videoMobileWebm ) : ?>
-				<source type='video/webm' src='<?php echo esc_attr( current( array_filter( [ $videoDesktopWebm, $videoTabletWebm, $videoMobileWebm ] ) ) ); ?>' data-src-desktop='<?php echo esc_attr( $videoDesktopWebm ); ?>' data-src-tablet='<?php echo esc_attr( $videoTabletWebm ); ?>' data-src-mobile='<?php echo esc_attr( $videoMobileWebm ); ?>' />
+				<source type='video/webm' src='<?php echo esc_url( current( array_filter( [ $videoDesktopWebm, $videoTabletWebm, $videoMobileWebm ] ) ) ); ?>' data-src-desktop='<?php echo esc_url( $videoDesktopWebm ); ?>' data-src-tablet='<?php echo esc_url( $videoTabletWebm ); ?>' data-src-mobile='<?php echo esc_url( $videoMobileWebm ); ?>' />
 			<?php endif; ?>
 			<?php if ( $videoDesktopOgg || $videoTabletOgg || $videoMobileOgg ) : ?>
-				<source type='video/ogg' src='<?php echo esc_attr( current( array_filter( [ $videoDesktopOgg, $videoTabletOgg, $videoMobileOgg ] ) ) ); ?>' data-src-desktop='<?php echo esc_attr( $videoDesktopOgg ); ?>' data-src-tablet='<?php echo esc_attr( $videoTabletOgg ); ?>' data-src-mobile='<?php echo esc_attr( $videoMobileOgg ); ?>' />
+				<source type='video/ogg' src='<?php echo esc_url( current( array_filter( [ $videoDesktopOgg, $videoTabletOgg, $videoMobileOgg ] ) ) ); ?>' data-src-desktop='<?php echo esc_url( $videoDesktopOgg ); ?>' data-src-tablet='<?php echo esc_url( $videoTabletOgg ); ?>' data-src-mobile='<?php echo esc_url( $videoMobileOgg ); ?>' />
 			<?php endif; ?>
 			<?php if ( $videoDesktopMp4 || $videoTabletMp4 || $videoMobileMp4 ) : ?>
-				<source type='video/mp4' src='<?php echo esc_attr( current( array_filter( [ $videoDesktopMp4, $videoTabletMp4, $videoMobileMp4 ] ) ) ); ?>' data-src-desktop='<?php echo esc_attr( $videoDesktopMp4 ); ?>' data-src-tablet='<?php echo esc_attr( $videoTabletMp4 ); ?>' data-src-mobile='<?php echo esc_attr( $videoMobileMp4 ); ?>' />
+				<source type='video/mp4' src='<?php echo esc_url( current( array_filter( [ $videoDesktopMp4, $videoTabletMp4, $videoMobileMp4 ] ) ) ); ?>' data-src-desktop='<?php echo esc_url( $videoDesktopMp4 ); ?>' data-src-tablet='<?php echo esc_url( $videoTabletMp4 ); ?>' data-src-mobile='<?php echo esc_url( $videoMobileMp4 ); ?>' />
 			<?php endif; ?>
 			Your browser does not support HTML5 video.
 		</video>
 	<?php endif; ?>
 
 <?php if ( 'youtube' === $sourceType ) : ?>
-		<?php $yt_embed = vbb_build_youtube_embed( $youtubeUrl, $ytNoCookie ); ?>
+		<?php $yt_embed = VBB\Render::youtubeEmbed( $youtubeUrl, $ytNoCookie ); ?>
 		<?php if ( $yt_embed ) : ?>
 			<iframe
 				class='vbbVideoEmbed'
 				title='YouTube background video'
-				src='<?php echo esc_attr( $yt_embed ); ?>'
+				src='<?php echo esc_url( $yt_embed ); ?>'
 				frameborder='0'
 				allow='autoplay; fullscreen; picture-in-picture'
 				allowfullscreen
@@ -361,12 +300,12 @@ $ytNoCookie = ! empty( $ytNoCookie );
 	<?php endif; ?>
 
 	<?php if ( 'vimeo' === $sourceType ) : ?>
-		<?php $vimeo_embed = vbb_build_vimeo_embed( $vimeoUrl ); ?>
+		<?php $vimeo_embed = VBB\Render::vimeoEmbed( $vimeoUrl ); ?>
 		<?php if ( $vimeo_embed ) : ?>
 			<iframe
 				class='vbbVideoEmbed'
 				title='Vimeo background video'
-				src='<?php echo esc_attr( $vimeo_embed ); ?>'
+				src='<?php echo esc_url( $vimeo_embed ); ?>'
 				frameborder='0'
 				allow='autoplay; fullscreen; picture-in-picture'
 				allowfullscreen
@@ -374,7 +313,7 @@ $ytNoCookie = ! empty( $ytNoCookie );
 		<?php endif; ?>
 	<?php endif; ?>
 
-	<div class='vbbVideoOverlay' style='<?php echo $overlayStyle; ?>'></div>
+	<div class='vbbVideoOverlay' style='<?php echo esc_attr( $overlayStyle ); ?>'></div>
 
 	<div class='vbbVideoContent'>
 		<?php

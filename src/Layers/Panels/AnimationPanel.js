@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { Button, SelectControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
-import { entryDelayOpt, entryEffectOpt, PLAN_LINK, PRO_ENTRY_EFFECTS } from '../options';
+import { AdvertiseCard } from '../../../../bpl-tools/ProControls/AdvertiseCard';
+import { entryDelayOpt, entryEffectOpt, PLAN_LINK } from '../options';
 import { isEffectName } from '../utils';
 
 /** The block's element on the editor canvas (iframed or not). */
@@ -44,35 +44,33 @@ const previewEntry = (clientId, effect) => {
 
 const PRESET_DELAYS = entryDelayOpt.map(o => o.value);
 
-/** Free version: the basic effects (plays once), "Start after" presets and Preview. Pro options → AdvertiseCard. */
-const freeEntryEffectOpt = entryEffectOpt.filter(o => !PRO_ENTRY_EFFECTS.includes(o.value));
-
+/** Entry effect (plays once), "Start after" presets and Preview, then the upgrade card. */
 const AnimationPanel = ({ layer, update, clientId }) => {
 	const entry = layer.entry || {};
 
 	return <>
 		<SelectControl
-			label={__('Entry animation', 'video-background')}
+			label={__('Entry animation', 'video-background-block')}
 			value={entry.effect || ''}
-			options={freeEntryEffectOpt}
+			options={entryEffectOpt}
 			onChange={val => update('entry', { effect: val })}
-			help={entry.effect ? __('Plays once, when the section scrolls into view.', 'video-background') : undefined}
+			help={entry.effect ? __('Plays once, when the section scrolls into view.', 'video-background-block') : undefined}
 		/>
 
 		{entry.effect && <>
 			<SelectControl
 				className='mt15'
-				label={__('Start after', 'video-background')}
+				label={__('Start after', 'video-background-block')}
 				value={String(PRESET_DELAYS.includes(entry.delay) ? entry.delay : 0)}
 				options={entryDelayOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('entry', { delay: parseFloat(val) || undefined })}
 			/>
 
 			<Button className='mt15' variant='secondary' onClick={() => previewEntry(clientId, entry.effect)}>
-				{__('Preview animation', 'video-background')}
+				{__('Preview animation', 'video-background-block')}
 			</Button>
 
-			<p className='vbbHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'video-background')}</p>
+			<p className='vbbHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'video-background-block')}</p>
 		</>}
 
 		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />

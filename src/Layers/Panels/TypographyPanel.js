@@ -10,7 +10,7 @@ const TypographyPanel = ({ layer, update }) => {
 	useEffect(() => loadEditorFont(typo), [typo.fontFamily, typo.fontVariant, typo.fontWeight, typo.fontStyle, typo.isUploadFont]);
 
 	return <Typography
-		label={__('Font', 'video-background')}
+		label={__('Font', 'video-background-block')}
 		value={typo}
 		onChange={val => {
 			let next = val;

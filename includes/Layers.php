@@ -1,5 +1,5 @@
 <?php
-namespace VBB;
+namespace VBB; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg); the Pro plugin and saved sites rely on it.
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -14,8 +14,112 @@ class Layers {
 	/** Mirrors LAYER_INCAPABLE_BLOCKS in src/Layers/allowedLayerBlocks.js — keep in sync. */
 	const INCAPABLE_BLOCKS = [ 'vbb/video-bg', 'core/shortcode', 'core/html', 'core/freeform', 'core/missing' ];
 
+	/** "Load Google Fonts" setting (dashboard → Settings). 1 = fonts chosen in a layer's Typography load from Google. */
+	const GOOGLE_FONTS_OPTION = 'video_background_block_google_fonts';
+
 	public static function init() {
 		add_filter( 'register_block_type_args', [ __CLASS__, 'addAttribute' ], 10, 2 );
+
+		// Google Fonts setting (off by default): first value, dashboard toggle, and the flag for the editor script
+		add_action( 'init', [ __CLASS__, 'maybeAddGoogleFontsOption' ], 5 );
+		add_action( 'wp_ajax_video_background_block_save_google_fonts', [ __CLASS__, 'saveGoogleFonts' ] );
+		add_action( 'enqueue_block_editor_assets', [ __CLASS__, 'printEditorGoogleFonts' ] );
+	}
+
+	/** Whether fonts chosen in a layer's Typography load from Google (fonts.googleapis.com). Off unless an administrator turned it on. */
+	public static function googleFonts() {
+		return (bool) get_option( self::GOOGLE_FONTS_OPTION, false );
+	}
+
+	/**
+	 * Runs until the option exists, i.e. once per site. A new site starts with Google Fonts off.
+	 * A site that used this plugin before the setting existed and already shows a Google font in a layer keeps it on,
+	 * so its pages look the same after the update. The setting can be changed in the dashboard's Settings.
+	 */
+	public static function maybeAddGoogleFontsOption() {
+		if ( null !== get_option( self::GOOGLE_FONTS_OPTION, null ) ) {
+			return;
+		}
+
+		add_option( self::GOOGLE_FONTS_OPTION, self::siteShowsGoogleFont() ? 1 : 0 );
+	}
+
+	/** True when a saved section (post, page, Shortcode, pattern, template or block widget) loads a Google font for a layer. */
+	private static function siteShowsGoogleFont() {
+		global $wpdb;
+
+		// One-time scan for the first value of the setting; only IDs of posts that contain the block are read.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type <> 'revision' AND post_status NOT IN ('trash', 'auto-draft') AND post_content LIKE %s", '%' . $wpdb->esc_like( '<!-- wp:vbb/video-bg' ) . '%' ) );
+
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			if ( $post && self::blocksShowGoogleFont( parse_blocks( $post->post_content ) ) ) {
+				return true;
+			}
+		}
+
+		foreach ( (array) get_option( 'widget_block', [] ) as $widget ) {
+			if ( is_array( $widget ) && ! empty( $widget['content'] ) && is_string( $widget['content'] ) && self::blocksShowGoogleFont( parse_blocks( $widget['content'] ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Same test as enqueueFonts(): a block inside a section whose layer Typography gives at least one Google Fonts URL. */
+	private static function blocksShowGoogleFont( $blocks ) {
+		foreach ( (array) $blocks as $block ) {
+			if ( isset( $block['blockName'] ) && 'vbb/video-bg' === $block['blockName'] && ! empty( $block['innerBlocks'] ) ) {
+				$urls = [];
+				self::collectFonts( $block['innerBlocks'], $urls );
+				if ( $urls ) {
+					return true;
+				}
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) && self::blocksShowGoogleFont( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Editor flag, printed before the block's editor script. The settings URL only for users who can change the setting. */
+	public static function printEditorGoogleFonts() {
+		$enabled = self::googleFonts();
+
+		wp_add_inline_script( 'vbb-video-bg-editor-script', 'window.videoBackgroundBlockGoogleFonts = ' . wp_json_encode( [
+			'enabled'     => $enabled,
+			'settingsUrl' => ! $enabled && current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=video-background-block-dashboard#/settings' ) : '',
+		] ) . ';', 'before' );
+	}
+
+	/** Saves the dashboard "Load Google Fonts" toggle: reads $_POST['nonce'] and $_POST['enabled']. */
+	public static function saveGoogleFonts() {
+		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+
+		if ( ! wp_verify_nonce( $nonce, 'video_background_block_save_google_fonts' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'video-background-block' ) ], 403 );
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'video-background-block' ) ], 403 );
+		}
+
+		$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
+		$enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
+
+		update_option( self::GOOGLE_FONTS_OPTION, $enabled ? 1 : 0 );
+
+		wp_send_json_success( [
+			'enabled' => $enabled,
+			'message' => $enabled
+				? __( 'Google Fonts are on. Fonts chosen in a layer now load from Google.', 'video-background-block' )
+				: __( 'Google Fonts are off. Nothing is loaded from Google.', 'video-background-block' ),
+		] );
 	}
 
 	/** Same attribute the editor adds in src/Layers/layerAttributes.js, so REST and dynamic blocks accept it. */
@@ -73,9 +177,9 @@ class Layers {
 		);
 	}
 
-	/** Enqueues the Google fonts chosen in the Typography panel of any block inside this section. */
+	/** Enqueues the Google fonts chosen in the Typography panel of any block inside this section (only while Google Fonts are on). */
 	public static function enqueueFonts( $block ) {
-		if ( ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
+		if ( ! self::googleFonts() || ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
 			return;
 		}
 
@@ -87,6 +191,7 @@ class Layers {
 			$handle = 'vbb-font-' . sanitize_title( preg_replace( '/^.*family=|&display=swap$/', '', $url ) );
 
 			if ( ! wp_style_is( $handle, 'registered' ) ) {
+				// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL: a ?ver= query is not needed and Google versions the files itself.
 				wp_register_style( $handle, $url, [], null );
 			}
 

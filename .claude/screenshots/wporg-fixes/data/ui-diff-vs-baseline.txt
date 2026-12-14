@@ -1,0 +1,23 @@
+~ library
+   - Video Background TemplatesPatternsFavoritesFilters & CategoriesAllFreeProCategoriesAll66App & Mobile2Automotive3Business & Corporate3Coming Soon & Launch2Construction & Industrial2Creative & Portfolio3Digital Agency2eCommerce & Products3Education & Courses3Entertainment & Media3Events & Conferences2Fashion & Beauty3Finance & Investment3Fitness & Wellness4Healthcare & Medical3Hotel & Hospitality2Nature & Environment3Nonprofit & Charity2Photography & Video2Real Estate & Architecture3Restaurant & Food4SaaS & Technology3Startup & Innovation2Travel & Tourism3Wedding1Templates load from templates.bplugins.com.DisconnectEvent & Wedding – Luxury Wedding PlanningImportTravel – Adventure & Trekking ToursGet AccessTravel – Tropical Island EscapeImportTravel & Tourism – Discover the MediterraneanImportStartup – Deep-Tech Innovation LabImportStartup – Idea to Launch StudioImportSaaS & Technology – Cybersecurity SolutionsGet AccessSaaS & Technology – Cloud Platform ShowcaseGet AccessTechnology & SaaS – AI Analytics PlatformImportLoad More
+   + Video Background TemplatesConnect to the Template LibraryReady-made templates are loaded from templates.bplugins.com, a service run by bPlugins. Nothing is sent to it until you connect.Shared while you browsePlugin name and versionTemplate type, category and results pageYour search keywordsTemplates you import or favoriteOnly with usage trackingThumbnails, loaded in your browserThe server sees your IP address, as any website does.Never shared: your site address or any of your content.ConnectYou can disconnect at any time from the bottom of the library's sidebar.Terms of service·Privacy policy
+~ admin/dashboard#//headings
+   - Add Overlays
+   - Style & Publish
+   + Add Your Content
+   + Align & Publish
+~ admin/dashboard#/welcome/headings
+   - Add Overlays
+   - Style & Publish
+   + Add Your Content
+   + Align & Publish
+~ admin/dashboard#/settings/headings
+   + Load Google Fonts
+~ admin/dashboard#/settings/controls
+   + checkbox=true
+~ admin/plugins/links
+   - Opt In → admin.php?page=video-background-block-free-opt-in
+   - Deactivate → plugins.php?action=deactivate&plugin=video-background-block-free%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=…
+   + Deactivate → plugins.php?action=deactivate&plugin=video-background-block-free%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=…
++ admin/shortcodes-new/innerBlocks: core/heading · core/paragraph · core/buttons
++ admin/shortcodes-new/sectionLock: all

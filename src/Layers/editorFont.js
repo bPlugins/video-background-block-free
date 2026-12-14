@@ -1,10 +1,14 @@
 import { fontUrls } from './utils';
+import { isGoogleFontsOn } from './googleFonts';
 
 /**
  * Loads a layer's Google font (family + chosen weight/italic) into the editor: the top document and the
  * iframed canvas, once per URL. The frontend is handled by VBB\Layers::enqueueFonts() from render.php.
+ * Nothing is loaded while the "Load Google Fonts" setting is off (./googleFonts.js).
  */
 export const loadEditorFont = typo => {
+	if (!isGoogleFontsOn()) return;
+
 	const urls = fontUrls(typo);
 	if (!urls.length) return;
 

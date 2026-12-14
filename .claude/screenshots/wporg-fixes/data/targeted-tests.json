@@ -1,0 +1,240 @@
+{
+ "dashboard": {
+  "welcome": {
+   "hash": "#/welcome",
+   "h": [
+    "Video Background Block",
+    "Welcome to Video Background Block",
+    "Getting Started",
+    "Add the Block",
+    "Set Your Video",
+    "Add Your Content"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon.svg",
+     "ok": true
+    }
+   ],
+   "rows": 0,
+   "external": [
+    "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g"
+   ],
+   "console": []
+  },
+  "demos": {
+   "hash": "#/demos",
+   "h": [
+    "Video Background Block",
+    "See the Video Background Block in action",
+    "Default",
+    "Pattern Overly",
+    "Blend Mode",
+    "Animated Overly"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    }
+   ],
+   "rows": 0,
+   "external": [],
+   "console": []
+  },
+  "pricing": {
+   "hash": "#/pricing",
+   "h": [
+    "Video Background Block",
+    "Pick the plan that fits your project",
+    "Single Site",
+    "3 Sites",
+    "Unlimited Sites",
+    "Everything you get, on every license"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    }
+   ],
+   "rows": 0,
+   "external": [],
+   "console": []
+  },
+  "feature-comparison": {
+   "hash": "#/feature-comparison",
+   "h": [
+    "Video Background Block",
+    "Free vs Pro at a glance",
+    "Free",
+    "Pro",
+    "Feature breakdown",
+    "Want the Pro features?"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    }
+   ],
+   "rows": 45,
+   "external": [],
+   "console": []
+  },
+  "settings": {
+   "hash": "#/settings",
+   "h": [
+    "Video Background Block",
+    "Manage plugin preferences",
+    "Your data is protected",
+    "Load Google Fonts",
+    "Delete plugin data on uninstall"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    }
+   ],
+   "rows": 0,
+   "external": [],
+   "console": []
+  },
+  "our-plugins": {
+   "hash": "#/welcome",
+   "h": [
+    "Video Background Block",
+    "Welcome to Video Background Block",
+    "Getting Started",
+    "Add the Block",
+    "Set Your Video",
+    "Add Your Content"
+   ],
+   "imgs": [
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=28&d=mm&r=g",
+     "ok": true
+    },
+    {
+     "src": "https://secure.gravatar.com/avatar/33e54dec0cd79fc4b5e911c15f836c46ec8d0e452ecd3ca5f707bce0a3540a3b?s=64&d=mm&r=g",
+     "ok": false
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon-128x128.png",
+     "ok": true
+    },
+    {
+     "src": "http://plugins.local/wp-content/plugins/video-background-block-free/assets/images/icon.svg",
+     "ok": true
+    }
+   ],
+   "rows": 0,
+   "external": [],
+   "console": []
+  }
+ },
+ "fonts": {
+  "cardFound": 1,
+  "initial": true,
+  "startOn": true,
+  "frontOn": {
+   "links": [
+    "http://fonts.googleapis.com/",
+    "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap",
+    "https://fonts.googleapis.com/css2?family=Pacifico&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap"
+   ],
+   "reqs": 13
+  },
+  "afterOff": {
+   "checked": false,
+   "label": "Google Fonts are OFF\nGoogle Fonts are off. Nothing is loaded from Google."
+  },
+  "frontOff": {
+   "links": [],
+   "reqs": 0
+  },
+  "afterOn": {
+   "checked": true
+  },
+  "frontOnAgain": {
+   "links": [
+    "http://fonts.googleapis.com/",
+    "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap",
+    "https://fonts.googleapis.com/css2?family=Pacifico&display=swap",
+    "https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap"
+   ],
+   "reqs": 13
+  },
+  "badNonce": 403
+ },
+ "editor": {
+  "off": {
+   "flag": {
+    "enabled": false,
+    "settingsUrl": "http://plugins.local/wp-admin/admin.php?page=video-background-block-dashboard#/settings"
+   },
+   "links": 0
+  },
+  "on": {
+   "flag": {
+    "enabled": true,
+    "settingsUrl": ""
+   },
+   "links": 14
+  }
+ }
+}

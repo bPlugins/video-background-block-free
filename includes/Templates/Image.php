@@ -1,6 +1,6 @@
 <?php
 
-namespace VBB\Templates;
+namespace VBB\Templates; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg).
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -81,7 +81,7 @@ class Image {
 		if ( empty( $post_id ) ) {
 			$filename = basename( (string) wp_parse_url( $attachment['url'], PHP_URL_PATH ) );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once per image on import; no core API finds an attachment by file name.
-			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $filename . '%' ) );
+			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like( $filename ) . '%' ) );
 		}
 
 		if ( $post_id ) {
@@ -178,8 +178,7 @@ class Image {
 			'.bplugins.com' !== substr( $host, -13 ) &&
 			'bblockswp.com' !== $host && // template demo media (posters); videos are never imported, see the extension check below
 			'.bblockswp.com' !== substr( $host, -14 ) &&
-			$site_host !== $host &&
-			'video-background-new-features.local' !== $host
+			$site_host !== $host
 		) {
 			return false;
 		}
