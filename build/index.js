@@ -59074,66 +59074,6 @@ const paletteCSS = palette => `:root{${paletteColors(palette).map(({
 
 /***/ },
 
-/***/ "../bpl-tools/ProControls/AboutProModal/AboutProModal.js"
-/*!***************************************************************!*\
-  !*** ../bpl-tools/ProControls/AboutProModal/AboutProModal.js ***!
-  \***************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _AboutProModal_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AboutProModal.scss */ "../bpl-tools/ProControls/AboutProModal/AboutProModal.scss");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-/**
-	* AboutProModal Component
-	*
-	* @props isProModalOpen (required): Controls modal visibility (Boolean)
-	* @props setIsProModalOpen (required): Modal open state setter (Function)
-	* @props link (required): Upgrade link URL (String)
-	* @props children (optional): Feature list items rendered inside the modal (Node)
-	*/
-
-
-
-
-
-
-const AboutProModal = ({
-  isProModalOpen,
-  setIsProModalOpen,
-  link,
-  children
-}) => isProModalOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Modal, {
-  className: "bplAboutProModal",
-  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade to PRO'),
-  onRequestClose: () => setIsProModalOpen(false),
-  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Explore new features in Pro')
-  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-    className: "features",
-    children: children
-  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h4", {
-    className: "text",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('To unlock those features! Upgrade to Pro')
-  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("br", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    href: link,
-    target: "_blank",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade Now')
-  })]
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AboutProModal);
-
-/***/ },
-
 /***/ "../bpl-tools/ProControls/AdvertiseCard/index.js"
 /*!*******************************************************!*\
   !*** ../bpl-tools/ProControls/AdvertiseCard/index.js ***!
@@ -59204,794 +59144,6 @@ const AdvertiseCard = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdvertiseCard);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/BControlPro/BControlPro.js"
-/*!***********************************************************!*\
-  !*** ../bpl-tools/ProControls/BControlPro/BControlPro.js ***!
-  \***********************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _BControlPro_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BControlPro.scss */ "../bpl-tools/ProControls/BControlPro/BControlPro.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
-
-
-/**
- * BControlPro Component
- * 
- * @props label (required): (String|Node)
- * @props className (optional): '' (String)
- * @props onChange (required): (Function)
- * @props isPremium (optional): false (Boolean)
- * @props Component (required): (Component)
- * @props setIsProModalOpen (optional): (Function)
- */
-
-
-
-const BControlPro = ({
-  label,
-  className,
-  onChange,
-  isPremium = false,
-  Component,
-  setIsProModalOpen = () => {},
-  ...restProps
-}) => {
-  const labelMiddleWare = label => isPremium ? label : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-      className: "bplOpacity75",
-      children: label
-    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-      className: "labelPro",
-      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Pro')
-    })]
-  });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Component, {
-    className: `${className} ${isPremium ? '' : 'bplProIdentifier'}`,
-    label: labelMiddleWare(label),
-    onChange: val => isPremium ? onChange(val) : setIsProModalOpen(true)
-    // isPremium={isPremium}
-    ,
-    ...restProps
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BControlPro);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.js"
-/*!***********************************************************!*\
-  !*** ../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.js ***!
-  \***********************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _BtnGroupPro_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BtnGroupPro.scss */ "../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.scss");
-/* harmony import */ var _Components_Label_Label__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
-/**
- * @props className (optional): 'mt20' (String)
- * @props value (String)
- * @props onChange: (Function)
- * @return Value (String)
- */
-
-
-
-
-
-const BtnGroupPro = props => {
-  const {
-    className,
-    label,
-    value,
-    onChange,
-    options,
-    isIcon = false,
-    isTextIcon = false,
-    size = 'compact',
-    isPremium = false,
-    setIsProModalOpen = () => {},
-    proValues
-  } = props;
-  const newOptions = options.map(o => ({
-    ...o,
-    className: proValues?.includes(o.value) && !isPremium ? 'bplProGroupBtn' : ''
-  }));
-  const Buttons = ({
-    className = ''
-  }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-    role: "group",
-    className: `components-button-group bPlBtnGroup ${className || ''}`,
-    children: newOptions?.map(obj => {
-      const {
-        className = '',
-        value: val,
-        icon = '',
-        label = '',
-        def = ''
-      } = obj;
-      const isActive = value === val;
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Button, {
-        className: className,
-        label: label,
-        showTooltip: true,
-        tooltipPosition: "top",
-        icon: isIcon ? icon : null,
-        variant: isActive ? 'primary' : '',
-        "aria-pressed": isActive,
-        size: size,
-        onClick: () => isPremium ? onChange(val, def && def) : proValues?.includes(val) ? setIsProModalOpen(true) : onChange(val, def && def),
-        children: isTextIcon ? icon : isIcon ? '' : label
-      }, val);
-    })
-  });
-  return label ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.PanelRow, {
-    className: className,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Components_Label_Label__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      className: "",
-      children: label
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(Buttons, {})]
-  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(Buttons, {
-    className: className
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BtnGroupPro);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js"
-/*!*****************************************************************!*\
-  !*** ../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js ***!
-  \*****************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _FrontShortCode_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FrontShortCode.scss */ "../bpl-tools/ProControls/FrontShortCode/FrontShortCode.scss");
-/* harmony import */ var _Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
-/**
-	* FrontShortCode Component
-	*
-	* @props postType (required): Post type this shortcode belongs to (String)
-	* @props shortCode (required): Shortcode string to display and copy (String)
-	* @props currentPostType (required): Current editor post type, injected via withSelect (String)
-	*/
-
-
-
-
-
-
-
-const FrontShortCode = ({
-  postType,
-  shortCode,
-  currentPostType
-}) => {
-  const tooltip = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  const handleCopyShortCode = e => {
-    const input = e.target;
-    input.select();
-    input.setSelectionRange(0, 30);
-    document.execCommand('copy');
-    tooltip.current.innerHTML = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copied Successfully!');
-    setTimeout(() => {
-      tooltip.current.innerHTML = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy To Clipboard');
-    }, 1500);
-  };
-  return postType === currentPostType && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-    className: "bPlFrontShortCode",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      className: "mb5",
-      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy the shortcode and use it anywhere.')
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-      className: "bPlFrontShortCodeInput",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("input", {
-        onClick: handleCopyShortCode,
-        value: shortCode
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-        ref: tooltip,
-        className: "tooltip",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy To Clipboard')
-      })]
-    })]
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
-  return {
-    currentPostType: select('core/editor').getCurrentPostType()
-  };
-})(FrontShortCode));
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/PremiumPanel/PremiumBadge.js"
-/*!*************************************************************!*\
-  !*** ../bpl-tools/ProControls/PremiumPanel/PremiumBadge.js ***!
-  \*************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _Components_Badge__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Components/Badge */ "../bpl-tools/Components/Badge/index.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
-/**
- * PremiumBadge Component
- * 
- * @props label (optional): 'Pro' (String)
- * @props className (optional): (String)
- */
-
-
-
-
-
-const PremiumBadge = ({
-  label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Pro'),
-  className = ''
-}) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Components_Badge__WEBPACK_IMPORTED_MODULE_1__["default"], {
-    className: className,
-    label: label,
-    icon: _utils_icons__WEBPACK_IMPORTED_MODULE_2__.crownIcon,
-    size: "medium",
-    color: "#fff",
-    background: "#FF7A00",
-    borderColor: "#FF7A00"
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PremiumBadge);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/PremiumPanel/index.js"
-/*!******************************************************!*\
-  !*** ../bpl-tools/ProControls/PremiumPanel/index.js ***!
-  \******************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/ProControls/PremiumPanel/style.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-/**
- * PremiumPanel Component
- * 
- * @props title (optional): (String)
- * @props description (optional): (String)
- * @props pricingUrl (required): (String)
- * @props demoUrl (optional): (String)
- * @props buttonLabel (optional): 'Get Pro' (String)
- */
-
-
-
-
-
-
-const PremiumPanel = ({
-  title,
-  description,
-  pricingUrl,
-  demoUrl = '',
-  buttonLabel = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Get Pro'),
-  children
-}) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-    className: "bPlPremiumPanel",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-      className: "icon",
-      children: _utils_icons__WEBPACK_IMPORTED_MODULE_2__.crownIcon
-    }), title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-      className: demoUrl ? 'hasDemo' : '',
-      children: demoUrl ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("a", {
-          href: demoUrl,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          children: [title, _utils_icons__WEBPACK_IMPORTED_MODULE_2__.externalIcon]
-        })
-      }) : title
-    }), description && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-      children: description
-    }), children, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_1__["default"], {
-      href: pricingUrl,
-      variant: "secondary",
-      size: "medium",
-      target: "_blank",
-      rel: "noopener noreferrer",
-      children: [_utils_icons__WEBPACK_IMPORTED_MODULE_2__.crownIcon, " ", buttonLabel]
-    })]
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PremiumPanel);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/ProAds/index.js"
-/*!************************************************!*\
-  !*** ../bpl-tools/ProControls/ProAds/index.js ***!
-  \************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/ProControls/ProAds/style.scss");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
-/**
-	* ProAds Component
-	*
-	* @props isPremium (required): Hides the ads when true (Boolean)
-	* @props list (optional): Feature list rendered by the membership ad variant (Array)
-	* @props link (required): Upgrade link URL (String)
-	*/
-
-
-
-
-
-
-
-const ProAds = ({
-  isPremium,
-  list,
-  link
-}) => {
-  if (isPremium) return null;
-  const ads = [{
-    type: 'lifetime',
-    badge: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Premium Deal'),
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Go Professional'),
-    description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Remove barriers and unlock premium features.'),
-    buttonText: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Get Pro Access'),
-    link
-  }, {
-    type: 'powerup',
-    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 448 448",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
-        d: "m445.6 6.3c-0.4-1.8-1.8-3.2-3.5-3.7-58.6-14.3-193.9 36.7-267.2 110-13.1 13-25 27.1-35.6 42.1-22.6-2-45.2-0.3-64.5 8.1-54.4 23.9-70.2 86.4-74.7 113.2-0.9 5.2 2.6 10.2 7.9 11.1 0.9 0.1 1.8 0.2 2.7 0.1l87.3-9.6c0.1 6.6 0.5 13.2 1.2 19.7 0.4 4.5 2.5 8.8 5.7 12l33.8 33.7c3.2 3.2 7.5 5.3 12 5.7 6.5 0.7 13 1.1 19.6 1.2l-9.6 87.2c-0.6 5.3 3.3 10.1 8.6 10.6 0.9 0.1 1.8 0.1 2.6-0.1 26.8-4.3 89.4-20.1 113.2-74.5 8.4-19.3 10.1-41.8 8.2-64.3 15.1-10.6 29.2-22.6 42.2-35.6 73.5-73.1 124.2-205.4 110.1-266.9zm-115.7 179.6c-18.7 18.7-49.1 18.8-67.8 0-18.8-18.7-18.8-49.1 0-67.9 18.7-18.8 49.1-18.8 67.9 0 18.7 18.8 18.7 49.2-0.1 67.9z"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
-        d: "m136.4 367.4c-5.5 5.5-14.3 7.6-24.9 9.5-23.8 4-44.8-16.5-40.5-40.5 1.6-9.1 6.5-21.9 9.5-24.9 1.7-1.7 1.8-4.5 0.1-6.2-1-1-2.3-1.5-3.7-1.3-13.3 1.6-25.7 7.7-35.1 17.1-23.6 23.6-25.8 110.9-25.8 110.9 0 0 87.4-2.2 110.9-25.8 9.5-9.5 15.5-21.8 17.1-35.2 0.4-4.1-4.7-6.6-7.6-3.6z"
-      })]
-    }),
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Power Up The Site'),
-    description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Get access to premium features and enhance your website.'),
-    buttonText: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Unlock Now'),
-    link
-  }, {
-    type: 'agency',
-    badge: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('RECOMMENDED'),
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Premium Plan'),
-    description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Use every premium features.'),
-    buttonText: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Go Premium'),
-    link
-  }, {
-    type: 'membership',
-    header: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('PRO SUBSCRIPTION'),
-    list,
-    buttonText: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Upgrade Now'),
-    link
-  }];
-  const ad = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => ads[Math.floor(Math.random() * ads.length)], []);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-    className: `bPlProAds ad-type-${ad.type}`,
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-      className: "bPlProAds-content",
-      children: [ad.badge && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-        className: "ad-badge",
-        children: ad.badge
-      }), ad.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-        className: "ad-icon-wrapper",
-        children: ad.icon
-      }), ad.header && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h4", {
-        className: "ad-header",
-        children: ad.header
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
-        className: "ad-title",
-        children: ad.title
-      }), ad.description && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
-        className: "ad-description",
-        children: ad.description
-      }), ad.list && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("ul", {
-        className: "ad-list",
-        children: ad.list.map((item, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("li", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-            className: "list-icon",
-            children: _utils_icons__WEBPACK_IMPORTED_MODULE_4__.checkIcon
-          }), item]
-        }, index))
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-        className: "ad-action",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-          variant: "primary",
-          href: ad.link,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          children: ad.buttonText
-        })
-      })]
-    })
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProAds);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/ProModal/index.js"
-/*!**************************************************!*\
-  !*** ../bpl-tools/ProControls/ProModal/index.js ***!
-  \**************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/ProControls/ProModal/style.scss");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-/**
-	* ProModal Component
-	*
-	* @props isProModalOpen (required): Controls modal visibility (Boolean)
-	* @props setIsProModalOpen (required): Modal open state setter (Function)
-	* @props link (optional): '' Upgrade link URL (String)
-	* @props title (optional): Modal title, supports HTML (String)
-	* @props description (optional): Modal description, supports HTML (String)
-	* @props features (optional): List of feature strings (max 6 shown) (Array)
-	*/
-
-
-
-
-
-
-const ProModal = ({
-  isProModalOpen,
-  setIsProModalOpen,
-  link = '',
-  title = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Unlock More with Plugin Pro!'),
-  description = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('The free features of Plugin do a lot-still, without PRO, you\'re holding yourself back from getting more.'),
-  features = [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gain full access to all pro campaigns'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create unlimited discount offers'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No campaign feature restrictions'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Fast support guaranteed'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Access New Pro features at launch'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Fluid experience ensured')]
-}) => {
-  if (!isProModalOpen) {
-    return null;
-  }
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Modal, {
-    className: "bplProModal",
-    onRequestClose: () => setIsProModalOpen(false),
-    shouldCloseOnClickOutside: true,
-    overlayClassName: "bplProModalOverlay",
-    __experimentalHideHeader: true,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-      className: "left",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "illustration",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("svg", {
-          xmlns: "http://www.w3.org/2000/svg",
-          fillRule: "evenodd",
-          viewBox: "0 0 512 512",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-            d: "m320.9 491.64h-266.93c-29.74 0-53.94-24.2-53.94-53.94v-168.46c0-29.74 24.2-53.94 53.94-53.94h266.93c3.78 0 7.52.4 11.18 1.18.06 9.37 1.52 18.77 4.39 27.92l-3.99 6.93c-4.84 8.38-6.13 18.28-3.62 27.63 1.06 3.96 2.74 7.65 4.97 10.96l-66.83 115.75c-2.38 4.11-3.03 9.03-1.81 13.61l9.7 36.55c2.09 7.89 9.24 13.38 17.39 13.38 2.39 0 1.94.06 4.3-.52l32.59-8.01c4.7-1.16 8.74-4.16 11.2-8.32 2.33-3.94 3.06-8.63 2.07-13.07 4.17-1.39 7.69-4.26 9.9-8.08s2.93-8.33 2.04-12.63c4.17-1.38 7.71-4.25 9.92-8.08 2.21-3.82 2.93-8.33 2.04-12.63 3.37-1.12 6.32-3.2 8.5-5.98v45.81c0 29.74-24.2 53.94-53.94 53.94zm-133.46-49.19c-12.97 0-23.52-10.55-23.52-23.51v-64.84c-14.92-8.43-24.37-24.41-24.37-41.72 0-26.4 21.48-47.89 47.89-47.89 26.4 0 47.88 21.48 47.88 47.89 0 17.31-9.45 33.29-24.38 41.72v64.84c0 12.96-10.54 23.51-23.5 23.51zm0-165.95c-19.79 0-35.89 16.09-35.89 35.88 0 13.96 8.2 26.76 20.89 32.61 2.12.98 3.48 3.1 3.48 5.45v68.5c0 6.34 5.17 11.51 11.51 11.51 6.35 0 11.51-5.17 11.51-11.51v-68.5c0-2.35 1.37-4.47 3.49-5.45 12.69-5.85 20.89-18.65 20.89-32.61 0-19.79-16.1-35.88-35.88-35.88z"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-            d: "m250.57 203.3v-50.24c0-34.82-28.32-63.14-63.14-63.14-34.81 0-63.13 28.32-63.13 63.14v50.24h-69.57v-50.24c0-73.17 59.53-132.7 132.7-132.7h.01c73.17 0 132.7 59.53 132.7 132.7v50.24z"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-            d: "m413.54 322.58c-4.26 0-8.47-1.13-12.16-3.26l-49.57-28.62c-5.64-3.25-9.67-8.52-11.36-14.84s-.84-12.9 2.42-18.53l6.73-11.67c-9.01-23.7-6.96-49.69 5.78-71.75 14.95-25.89 42.83-41.98 72.76-41.98 14.64 0 29.13 3.89 41.88 11.26 40.08 23.14 53.86 74.57 30.72 114.64-12.73 22.06-34.21 36.84-59.25 40.88l-6.73 11.67c-4.35 7.53-12.48 12.2-21.22 12.2zm14.48-60.58c-8.05 0-16.01-2.13-23.02-6.18-22.03-12.72-29.6-40.98-16.88-63.01 8.21-14.23 23.53-23.07 39.98-23.07 8.05 0 16.01 2.14 23.02 6.18 10.67 6.17 18.31 16.11 21.5 28.01 3.18 11.91 1.55 24.34-4.61 35.01-8.22 14.22-23.54 23.06-39.99 23.06zm.08-80.26c-12.17 0-23.51 6.54-29.59 17.07-9.41 16.3-3.81 37.21 12.49 46.62 5.19 2.99 11.07 4.57 17.02 4.57 12.18 0 23.52-6.54 29.6-17.07 9.4-16.29 3.8-37.21-12.5-46.61-5.18-3-11.07-4.58-17.02-4.58z"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-            d: "m292.28 457.21c-2.66 0-5.08-1.77-5.79-4.46l-9.7-36.54c-.41-1.54-.2-3.17.6-4.54l64.98-112.56 56.45 32.59-5.64 9.76c-.79 1.38-2.1 2.38-3.64 2.79l-13.94 3.74 2.83 10.54c.41 1.53.19 3.17-.61 4.55-.79 1.38-2.1 2.38-3.64 2.8l-10.54 2.82 2.83 10.54c.41 1.54.19 3.17-.6 4.55-.8 1.38-2.11 2.38-3.65 2.8l-10.54 2.82 2.83 10.54c.41 1.53.2 3.17-.6 4.55s-2.11 2.38-3.64 2.79l-10.54 2.83 2.82 10.54c.41 1.53.2 3.17-.6 4.55-.79 1.38-2.1 2.38-3.64 2.79l-10.54 2.83 2.9 10.82c.42 1.56.19 3.22-.63 4.6-.82 1.39-2.17 2.39-3.73 2.78l-32.6 8.01c-.47.12-.96.17-1.43.17z"
-          })]
-        })
-      })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-      className: "right",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h2", {
-        dangerouslySetInnerHTML: {
-          __html: title
-        }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-        dangerouslySetInnerHTML: {
-          __html: description
-        }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('With PRO, You’ll Get:')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-        children: features?.slice(0, 6).map((feature, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("li", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("svg", {
-            xmlns: "http://www.w3.org/2000/svg",
-            viewBox: "0 0 15 15",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-              fillRule: "evenodd",
-              d: "M7.5 15C8.48491 15 9.46018 14.806 10.3701 14.4291C11.2801 14.0522 12.1069 13.4997 12.8033 12.8033C13.4997 12.1069 14.0522 11.2801 14.4291 10.3701C14.806 9.46018 15 8.48491 15 7.5C15 6.51509 14.806 5.53982 14.4291 4.62987C14.0522 3.71993 13.4997 2.89314 12.8033 2.1967C12.1069 1.50026 11.2801 0.947814 10.3701 0.570903C9.46018 0.193993 8.48491 -1.46764e-08 7.5 0C5.51088 2.96403e-08 3.60322 0.790176 2.1967 2.1967C0.790176 3.60322 0 5.51088 0 7.5C0 9.48912 0.790176 11.3968 2.1967 12.8033C3.60322 14.2098 5.51088 15 7.5 15ZM7.30667 10.5333L11.4733 5.53333L10.1933 4.46667L6.61 8.76583L4.75583 6.91083L3.5775 8.08917L6.0775 10.5892L6.7225 11.2342L7.30667 10.5333Z"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-            dangerouslySetInnerHTML: {
-              __html: feature
-            }
-          })]
-        }, index))
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-        href: link,
-        target: "_blank",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade Now')
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-      className: "close",
-      onClick: () => setIsProModalOpen(false),
-      "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close modal'),
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 32 32",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-          d: "M16 2C8.2 2 2 8.2 2 16C2 23.8 8.2 30 16 30C23.8 30 30 23.8 30 16C30 8.2 23.8 2 16 2ZM16 28C9.4 28 4 22.6 4 16C4 9.4 9.4 4 16 4C22.6 4 28 9.4 28 16C28 22.6 22.6 28 16 28Z"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
-          d: "M21.4 23L16 17.6L10.6 23L9 21.4L14.4 16L9 10.6L10.6 9L16 14.4L21.4 9L23 10.6L17.6 16L23 21.4L21.4 23Z"
-        })]
-      })
-    })]
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProModal);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/RadioControlPro/RadioControlPro.js"
-/*!*******************************************************************!*\
-  !*** ../bpl-tools/ProControls/RadioControlPro/RadioControlPro.js ***!
-  \*******************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Components_Label_Label__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _RadioControlPro_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./RadioControlPro.scss */ "../bpl-tools/ProControls/RadioControlPro/RadioControlPro.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-/**
-	* RadioControlPro Component
-	*
-	* @props label (required): Control label (Node)
-	* @props onChange (required): Change handler invoked for premium users (Function)
-	* @props className (optional): Additional CSS classes (String)
-	* @props isPremium (optional): false (Boolean)
-	* @props setIsProModalOpen (optional): Opens the pro modal for non-premium users (Function)
-	* @props gap (optional): '130px' (String)
-	* @props direction (optional): 'row' (String)
-	*/
-
-
-
-
-
-
-const prefix = "radioControl";
-const RadioControlPro = ({
-  label,
-  onChange,
-  className,
-  isPremium = false,
-  setIsProModalOpen,
-  gap = "130px",
-  direction = 'row',
-  ...restProps
-}) => {
-  const labelMiddleWare = label => isPremium ? label : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-    className: `${prefix}labelContainer`,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-      className: `${prefix}bplOpacity75`,
-      children: label
-    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-      className: `${prefix}labelPro`,
-      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pro')
-    })]
-  });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Flex, {
-    align: "start",
-    direction: direction,
-    gap: gap,
-    className: `${prefix}RadioControlPro ${className}`,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Components_Label_Label__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      children: labelMiddleWare(label)
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.RadioControl, {
-      className: `${className} ${isPremium ? '' : 'bplProIdentifier'}`,
-      label: "",
-      onChange: val => isPremium ? onChange(val) : setIsProModalOpen(true),
-      isPremium: isPremium,
-      ...restProps
-    })]
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (RadioControlPro);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/SelectControlPro/SelectControlPro.js"
-/*!*********************************************************************!*\
-  !*** ../bpl-tools/ProControls/SelectControlPro/SelectControlPro.js ***!
-  \*********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _SelectControlPro_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./SelectControlPro.scss */ "../bpl-tools/ProControls/SelectControlPro/SelectControlPro.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-/**
-	* SelectControlPro Component
-	*
-	* @props className (optional): Additional CSS classes (String)
-	* @props onChange (required): Change handler invoked for allowed selections (Function)
-	* @props isPremium (optional): false (Boolean)
-	* @props setIsProModalOpen (optional): () => {} Opens the pro modal for gated values (Function)
-	* @props options (optional): [] Select options (Array)
-	* @props proValues (optional): [] Option values that require pro access (Array)
-	*/
-
-
-
-
-
-
-const SelectControlPro = ({
-  className,
-  onChange,
-  isPremium = false,
-  setIsProModalOpen = () => {},
-  options = [],
-  proValues = [],
-  ...restProps
-}) => {
-  const newOptions = options.map(o => ({
-    ...o,
-    label: proValues?.includes(o.value) && !isPremium ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)(/* translators: %s: Option label. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s - Pro'), o.label) : o.label
-  }));
-  const selectRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
-  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    const selectEl = selectRef?.current;
-    if (selectEl && !isPremium) {
-      const optEls = selectEl?.childNodes;
-      optEls?.forEach(optEl => {
-        if (proValues?.includes(optEl.value)) {
-          optEl.classList.add('proOption');
-        }
-      });
-    }
-  }, [selectRef, proValues]);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
-    ref: selectRef,
-    className: `${className} ${isPremium ? '' : 'bplPorSelect'}`,
-    onChange: val => isPremium ? onChange(val) : proValues?.includes(val) ? setIsProModalOpen(true) : onChange(val),
-    options: newOptions,
-    ...restProps
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SelectControlPro);
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/index.js"
-/*!*****************************************!*\
-  !*** ../bpl-tools/ProControls/index.js ***!
-  \*****************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   AboutProModal: () => (/* reexport safe */ _AboutProModal_AboutProModal__WEBPACK_IMPORTED_MODULE_1__["default"]),
-/* harmony export */   AdvertiseCard: () => (/* reexport safe */ _AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__["default"]),
-/* harmony export */   BControlPro: () => (/* reexport safe */ _BControlPro_BControlPro__WEBPACK_IMPORTED_MODULE_3__["default"]),
-/* harmony export */   BtnGroupPro: () => (/* reexport safe */ _BtnGroupPro_BtnGroupPro__WEBPACK_IMPORTED_MODULE_4__["default"]),
-/* harmony export */   FrontShortCode: () => (/* reexport safe */ _FrontShortCode_FrontShortCode__WEBPACK_IMPORTED_MODULE_5__["default"]),
-/* harmony export */   PremiumBadge: () => (/* reexport safe */ _PremiumPanel_PremiumBadge__WEBPACK_IMPORTED_MODULE_8__["default"]),
-/* harmony export */   PremiumPanel: () => (/* reexport safe */ _PremiumPanel__WEBPACK_IMPORTED_MODULE_9__["default"]),
-/* harmony export */   ProAds: () => (/* reexport safe */ _ProAds__WEBPACK_IMPORTED_MODULE_6__["default"]),
-/* harmony export */   ProModal: () => (/* reexport safe */ _ProModal__WEBPACK_IMPORTED_MODULE_7__["default"]),
-/* harmony export */   RadioControlPro: () => (/* reexport safe */ _RadioControlPro_RadioControlPro__WEBPACK_IMPORTED_MODULE_10__["default"]),
-/* harmony export */   SelectControlPro: () => (/* reexport safe */ _SelectControlPro_SelectControlPro__WEBPACK_IMPORTED_MODULE_11__["default"])
-/* harmony export */ });
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/ProControls/style.scss");
-/* harmony import */ var _AboutProModal_AboutProModal__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AboutProModal/AboutProModal */ "../bpl-tools/ProControls/AboutProModal/AboutProModal.js");
-/* harmony import */ var _AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
-/* harmony import */ var _BControlPro_BControlPro__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BControlPro/BControlPro */ "../bpl-tools/ProControls/BControlPro/BControlPro.js");
-/* harmony import */ var _BtnGroupPro_BtnGroupPro__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BtnGroupPro/BtnGroupPro */ "../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.js");
-/* harmony import */ var _FrontShortCode_FrontShortCode__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./FrontShortCode/FrontShortCode */ "../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js");
-/* harmony import */ var _ProAds__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./ProAds */ "../bpl-tools/ProControls/ProAds/index.js");
-/* harmony import */ var _ProModal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./ProModal */ "../bpl-tools/ProControls/ProModal/index.js");
-/* harmony import */ var _PremiumPanel_PremiumBadge__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./PremiumPanel/PremiumBadge */ "../bpl-tools/ProControls/PremiumPanel/PremiumBadge.js");
-/* harmony import */ var _PremiumPanel__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./PremiumPanel */ "../bpl-tools/ProControls/PremiumPanel/index.js");
-/* harmony import */ var _RadioControlPro_RadioControlPro__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./RadioControlPro/RadioControlPro */ "../bpl-tools/ProControls/RadioControlPro/RadioControlPro.js");
-/* harmony import */ var _SelectControlPro_SelectControlPro__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./SelectControlPro/SelectControlPro */ "../bpl-tools/ProControls/SelectControlPro/SelectControlPro.js");
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /***/ },
 
@@ -62276,7 +61428,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
 /* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../utils/icons */ "./src/utils/icons.js");
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
 
@@ -62379,7 +61531,7 @@ const Settings = ({
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
         className: "bPlPanelBody",
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Video Sources', 'video-background'),
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
           planLink: "/wp-admin/admin.php?page=video-background-block-dashboard#/pricing"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
@@ -62494,24 +61646,24 @@ const Settings = ({
           types: ['image'],
           onChange: val => updatePosterSource('desktop', val),
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Enter image URL', 'video-background')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
           planLink: "/wp-admin/admin.php?page=video-background-block-dashboard#/pricing"
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
         className: "bPlPanelBody",
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Audio', 'video-background'),
         initialOpen: false,
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
           planLink: "/wp-admin/admin.php?page=video-background-block-dashboard#/pricing"
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
         className: "bPlPanelBody",
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Display Conditions', 'video-background'),
         initialOpen: false,
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
           planLink: "/wp-admin/admin.php?page=video-background-block-dashboard#/pricing"
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_5__.AdvertiseCard, {
         planLink: "/wp-admin/admin.php?page=video-background-block-dashboard#/pricing"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.BlockControls, {
@@ -63026,7 +62178,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../options */ "./src/Layers/options.js");
 /* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils */ "./src/Layers/utils.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -63073,8 +62225,7 @@ const previewEntry = (clientId, effect) => {
 };
 const PRESET_DELAYS = _options__WEBPACK_IMPORTED_MODULE_3__.entryDelayOpt.map(o => o.value);
 
-/** Free version: the basic effects (plays once), "Start after" presets and Preview. Pro options → AdvertiseCard. */
-const freeEntryEffectOpt = _options__WEBPACK_IMPORTED_MODULE_3__.entryEffectOpt.filter(o => !_options__WEBPACK_IMPORTED_MODULE_3__.PRO_ENTRY_EFFECTS.includes(o.value));
+/** Entry effect (plays once), "Start after" presets and Preview, then the upgrade card. */
 const AnimationPanel = ({
   layer,
   update,
@@ -63085,7 +62236,7 @@ const AnimationPanel = ({
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Entry animation', 'video-background'),
       value: entry.effect || '',
-      options: freeEntryEffectOpt,
+      options: _options__WEBPACK_IMPORTED_MODULE_3__.entryEffectOpt,
       onChange: val => update('entry', {
         effect: val
       }),
@@ -63111,7 +62262,7 @@ const AnimationPanel = ({
         className: "vbbHint",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Animations play on the published page. The editor stays still so the block remains editable.', 'video-background')
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
       className: "mt15",
       planLink: _options__WEBPACK_IMPORTED_MODULE_3__.PLAN_LINK
     })]
@@ -63132,7 +62283,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../options */ "./src/Layers/options.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
@@ -63141,7 +62292,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /** Number Counter is a Pro feature: the free version shows the AdvertiseCard. */
 
-const CountPanel = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_0__.AdvertiseCard, {
+const CountPanel = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_0__.AdvertiseCard, {
   planLink: _options__WEBPACK_IMPORTED_MODULE_1__.PLAN_LINK
 });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CountPanel);
@@ -63163,7 +62314,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../options */ "./src/Layers/options.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
@@ -63250,7 +62401,7 @@ const InteractivityPanel = ({
       }),
       placeholder: "#contact",
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('A CSS selector, usually the HTML anchor of a block, like #contact.', 'video-background')
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
       className: "mt15",
       planLink: _options__WEBPACK_IMPORTED_MODULE_3__.PLAN_LINK
     })]
@@ -63275,7 +62426,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../options */ "./src/Layers/options.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
@@ -63284,21 +62435,19 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-/** Free version: Pulse, Bounce and Speed. Pro options (more effects, loop count) → AdvertiseCard. */
+/** Loop effect and speed, then the upgrade card. */
 
-const freeLoopEffectOpt = _options__WEBPACK_IMPORTED_MODULE_3__.loopEffectOpt.filter(o => !_options__WEBPACK_IMPORTED_MODULE_3__.PRO_LOOP_EFFECTS.includes(o.value));
 const LoopPanel = ({
   layer,
   update
 }) => {
   const loop = layer.loop || {};
   const entry = layer.entry || {};
-  const repeatsForever = 'repeat' === entry.play && !(entry.repeat > 0);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Loop animation', 'video-background'),
       value: loop.effect || '',
-      options: freeLoopEffectOpt,
+      options: _options__WEBPACK_IMPORTED_MODULE_3__.loopEffectOpt,
       onChange: val => update('loop', {
         effect: val
       })
@@ -63316,9 +62465,9 @@ const LoopPanel = ({
         })
       }), entry.effect && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
         className: "vbbHint",
-        children: repeatsForever ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('The entry animation repeats forever, so this loop never gets its turn. Set a repeat count, or change Play.', 'video-background') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Starts after the entry animation finishes.', 'video-background')
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Starts after the entry animation finishes.', 'video-background')
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_2__.AdvertiseCard, {
       className: "mt15",
       planLink: _options__WEBPACK_IMPORTED_MODULE_3__.PLAN_LINK
     })]
@@ -63555,7 +62704,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls */ "../bpl-tools/ProControls/index.js");
+/* harmony import */ var _bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../bpl-tools/ProControls/AdvertiseCard */ "../bpl-tools/ProControls/AdvertiseCard/index.js");
 /* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../options */ "./src/Layers/options.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
@@ -63564,7 +62713,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /** Word by Word is a Pro feature: the free version shows the AdvertiseCard. */
 
-const WordStaggerPanel = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_bpl_tools_ProControls__WEBPACK_IMPORTED_MODULE_0__.AdvertiseCard, {
+const WordStaggerPanel = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_bpl_tools_ProControls_AdvertiseCard__WEBPACK_IMPORTED_MODULE_0__.AdvertiseCard, {
   planLink: _options__WEBPACK_IMPORTED_MODULE_1__.PLAN_LINK
 });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (WordStaggerPanel);
@@ -64162,19 +63311,14 @@ const withLayerProps = (0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_2__.create
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DEVICES: () => (/* binding */ DEVICES),
-/* harmony export */   DIRECTIONAL_ENTRY_EFFECTS: () => (/* binding */ DIRECTIONAL_ENTRY_EFFECTS),
 /* harmony export */   HOVER_RANGE: () => (/* binding */ HOVER_RANGE),
 /* harmony export */   PLAN_LINK: () => (/* binding */ PLAN_LINK),
-/* harmony export */   PRO_ENTRY_EFFECTS: () => (/* binding */ PRO_ENTRY_EFFECTS),
-/* harmony export */   PRO_LOOP_EFFECTS: () => (/* binding */ PRO_LOOP_EFFECTS),
-/* harmony export */   PRO_PLAY_MODES: () => (/* binding */ PRO_PLAY_MODES),
 /* harmony export */   clickActionOpt: () => (/* binding */ clickActionOpt),
 /* harmony export */   entryDelayOpt: () => (/* binding */ entryDelayOpt),
 /* harmony export */   entryEffectOpt: () => (/* binding */ entryEffectOpt),
 /* harmony export */   hoverEffectOpt: () => (/* binding */ hoverEffectOpt),
 /* harmony export */   loopEffectOpt: () => (/* binding */ loopEffectOpt),
-/* harmony export */   loopSpeedOpt: () => (/* binding */ loopSpeedOpt),
-/* harmony export */   playModeOpt: () => (/* binding */ playModeOpt)
+/* harmony export */   loopSpeedOpt: () => (/* binding */ loopSpeedOpt)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
@@ -64220,40 +63364,9 @@ const entryEffectOpt = [{
 }, {
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip In', 'video-background'),
   value: 'flipInX'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Rotate In Top Left', 'video-background'),
-  value: 'vbbRotateInTopLeft'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Rotate In Top Right', 'video-background'),
-  value: 'vbbRotateInTopRight'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Rotate In Bottom Left', 'video-background'),
-  value: 'vbbRotateInBottomLeft'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Rotate In Bottom Right', 'video-background'),
-  value: 'vbbRotateInBottomRight'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Spin In Up', 'video-background'),
-  value: 'vbbSpinInUp'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip In Right', 'video-background'),
-  value: 'vbbFlipInRight'
 }];
 
-/** Effects that travel, so a Distance control means something. */
-const DIRECTIONAL_ENTRY_EFFECTS = ['fadeInUp', 'fadeInDown', 'fadeInLeft', 'fadeInRight', 'slideInUp', 'slideInDown', 'slideInLeft', 'slideInRight', 'vbbSpinInUp'];
-
-/*
- * Free / Pro split, matching B Slider 2.2.5 (checked on an unlicensed site, 2026-11-14).
- * Free: the basic entry effects, "Start after" presets, Pulse/Bounce loops, loop speed, hover effects, click actions,
- * Typography, Fit to Content, Position, Responsive. Pro: the effects below, Fine-tune timing, Word by Word, Number
- * Counter, hover colours. VBB-only controls follow the same rule: "Once" is free; every-time/repeat and loop count are Pro.
- */
-const PRO_ENTRY_EFFECTS = ['vbbRotateInTopLeft', 'vbbRotateInTopRight', 'vbbRotateInBottomLeft', 'vbbRotateInBottomRight', 'vbbSpinInUp', 'vbbFlipInRight'];
-const PRO_LOOP_EFFECTS = ['vbbFloat', 'flash', 'headShake', 'swing'];
-const PRO_PLAY_MODES = ['every', 'repeat'];
-
-/** Free delay presets; exact delay / duration / distance are behind Pro "Fine-tune timing". */
+/** "Start after" presets. */
 const entryDelayOpt = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None', 'video-background'),
   value: 0
@@ -64267,16 +63380,6 @@ const entryDelayOpt = [{
   label: '1s',
   value: 1
 }];
-const playModeOpt = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Once, when it scrolls into view', 'video-background'),
-  value: 'once'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Every time it scrolls into view', 'video-background'),
-  value: 'every'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Repeat', 'video-background'),
-  value: 'repeat'
-}];
 const loopEffectOpt = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None', 'video-background'),
   value: ''
@@ -64286,18 +63389,6 @@ const loopEffectOpt = [{
 }, {
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Bounce', 'video-background'),
   value: 'bounce'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Float', 'video-background'),
-  value: 'vbbFloat'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flash', 'video-background'),
-  value: 'flash'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Shake', 'video-background'),
-  value: 'headShake'
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Swing', 'video-background'),
-  value: 'swing'
 }];
 const loopSpeedOpt = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Slow', 'video-background'),
@@ -64854,140 +63945,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ "../bpl-tools/ProControls/AboutProModal/AboutProModal.scss"
-/*!*****************************************************************!*\
-  !*** ../bpl-tools/ProControls/AboutProModal/AboutProModal.scss ***!
-  \*****************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
 /***/ "../bpl-tools/ProControls/AdvertiseCard/style.scss"
 /*!*********************************************************!*\
   !*** ../bpl-tools/ProControls/AdvertiseCard/style.scss ***!
   \*********************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/BControlPro/BControlPro.scss"
-/*!*************************************************************!*\
-  !*** ../bpl-tools/ProControls/BControlPro/BControlPro.scss ***!
-  \*************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.scss"
-/*!*************************************************************!*\
-  !*** ../bpl-tools/ProControls/BtnGroupPro/BtnGroupPro.scss ***!
-  \*************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/FrontShortCode/FrontShortCode.scss"
-/*!*******************************************************************!*\
-  !*** ../bpl-tools/ProControls/FrontShortCode/FrontShortCode.scss ***!
-  \*******************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/PremiumPanel/style.scss"
-/*!********************************************************!*\
-  !*** ../bpl-tools/ProControls/PremiumPanel/style.scss ***!
-  \********************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/ProAds/style.scss"
-/*!**************************************************!*\
-  !*** ../bpl-tools/ProControls/ProAds/style.scss ***!
-  \**************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/ProModal/style.scss"
-/*!****************************************************!*\
-  !*** ../bpl-tools/ProControls/ProModal/style.scss ***!
-  \****************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/RadioControlPro/RadioControlPro.scss"
-/*!*********************************************************************!*\
-  !*** ../bpl-tools/ProControls/RadioControlPro/RadioControlPro.scss ***!
-  \*********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/SelectControlPro/SelectControlPro.scss"
-/*!***********************************************************************!*\
-  !*** ../bpl-tools/ProControls/SelectControlPro/SelectControlPro.scss ***!
-  \***********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ },
-
-/***/ "../bpl-tools/ProControls/style.scss"
-/*!*******************************************!*\
-  !*** ../bpl-tools/ProControls/style.scss ***!
-  \*******************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

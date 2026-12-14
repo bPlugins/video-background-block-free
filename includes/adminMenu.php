@@ -8,108 +8,11 @@ class VBB_Admin_Menu {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
 		add_action( 'init', [ $this, 'onInit' ] );
-		add_action( 'wp_ajax_get_license_status', [ $this, 'getLicenseStatus' ] );
-		add_action( 'wp_ajax_activate_freemius_license', [ $this, 'activateFreemiusLicense' ] );
-		add_action( 'wp_ajax_deactivate_freemius_license', [ $this, 'deactivateFreemiusLicense' ] );
 		add_action( 'wp_ajax_vbbSaveUninstallOption', [ $this, 'vbbSaveUninstallOption' ] );
 		add_shortcode( 'vbb', [ $this, 'onAddShortcode' ] );
 		add_filter( 'manage_vbb_posts_columns', [ $this, 'managePostsColumns' ], 10 );
 		add_action( 'manage_vbb_posts_custom_column', [ $this, 'managePostsCustomColumns' ], 10, 2 );
 		add_filter( 'use_block_editor_for_post', [ $this, 'useBlockEditorForPost' ], 999, 2 );
-	}
-
-	private function getFreemiusInstance() {
-		if ( ! function_exists( 'bvbb_fs' ) ) {
-			return null;
-		}
-
-		$fs = bvbb_fs();
-		return is_object( $fs ) ? $fs : null;
-	}
-
-	private function getLicenseData( $fs ) {
-		$license_key = '';
-		if ( method_exists( $fs, '_get_license' ) ) {
-			$license = $fs->_get_license();
-			if ( is_object( $license ) && ! empty( $license->secret_key ) ) {
-				$license_key = (string) $license->secret_key;
-			}
-		}
-
-		$is_activated = method_exists( $fs, 'can_use_premium_code' ) ? (bool) $fs->can_use_premium_code() : false;
-
-		return [
-			'is_activated' => $is_activated,
-			'license_key'  => $license_key,
-		];
-	}
-
-	public function getLicenseStatus() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized request.', 'video-background' ) ], 403 );
-		}
-
-		check_ajax_referer( 'vbb_license_nonce', 'nonce' );
-
-		$fs = $this->getFreemiusInstance();
-		if ( ! $fs ) {
-			wp_send_json_success( [ 'is_activated' => false, 'license_key' => '' ] );
-		}
-
-		wp_send_json_success( $this->getLicenseData( $fs ) );
-	}
-
-	public function activateFreemiusLicense() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized request.', 'video-background' ) ], 403 );
-		}
-
-		check_ajax_referer( 'vbb_license_nonce', 'nonce' );
-
-		$license_key = isset( $_POST['license_key'] ) ? sanitize_text_field( wp_unslash( $_POST['license_key'] ) ) : '';
-		$product_id  = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
-
-		if ( empty( $license_key ) ) {
-			wp_send_json_error( [ 'message' => __( 'Please enter a license key.', 'video-background' ) ] );
-		}
-
-		$fs = $this->getFreemiusInstance();
-		if ( ! $fs || ! method_exists( $fs, 'activate_migrated_license' ) ) {
-			wp_send_json_error( [ 'message' => __( 'License activation is not available.', 'video-background' ) ] );
-		}
-
-		$result = $fs->activate_migrated_license( $license_key, null, $product_id ?: null );
-		if ( empty( $result['success'] ) ) {
-			$message = ! empty( $result['error'] ) ? $result['error'] : __( 'Activation failed.', 'video-background' );
-			wp_send_json_error( [ 'message' => $message ] );
-		}
-
-		wp_send_json_success( $this->getLicenseData( $fs ) );
-	}
-
-	public function deactivateFreemiusLicense() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized request.', 'video-background' ) ], 403 );
-		}
-
-		check_ajax_referer( 'vbb_license_nonce', 'nonce' );
-
-		$fs = $this->getFreemiusInstance();
-		if ( ! $fs ) {
-			wp_send_json_error( [ 'message' => __( 'License deactivation is not available.', 'video-background' ) ] );
-		}
-
-		if ( ! method_exists( $fs, '_deactivate_license' ) ) {
-			wp_send_json_error( [ 'message' => __( 'License deactivation is not supported.', 'video-background' ) ] );
-		}
-
-		$deactivate = \Closure::bind( function() {
-			$this->_deactivate_license( false );
-		}, $fs, get_class( $fs ) );
-
-		$deactivate();
-
-		wp_send_json_success( [ 'is_activated' => false, 'license_key' => '' ] );
 	}
 
 	public function adminMenu() {
@@ -141,7 +44,6 @@ class VBB_Admin_Menu {
 			id="video-background-block-dashboard"
 			data-info="<?php echo esc_attr( wp_json_encode( [
 				'version'   => ( function_exists( 'get_plugin_data' ) ? get_plugin_data( dirname( __DIR__ ) . '/index.php', false, false )['Version'] : '' ) ?: '3.0.0',
-				'licenseActiveNonce' => wp_create_nonce('vbbLicenseActive'),
 				'adminUrl'  => admin_url(),
 				'deleteDataOnUninstall' => (bool) get_option( 'vbbDeleteDataOnUninstall', false ),
 				'uninstallNonce' => wp_create_nonce( 'vbb_save_uninstall_option' ),
@@ -275,9 +177,6 @@ class VBB_Admin_Menu {
 				$deps  = array_unique( array_merge( $asset['dependencies'], [ 'wp-util' ] ) );
 				wp_enqueue_style( 'vbb-admin-dashboard', VBB_DIR_URL . 'build/admin-dashboard.css', [], VBB_VERSION );
 				wp_enqueue_script( 'vbb-admin-dashboard', VBB_DIR_URL . 'build/admin-dashboard.js', $deps, $asset['version'], true );
-				wp_localize_script( 'vbb-admin-dashboard', 'apbAdmin', [
-					'nonce' => wp_create_nonce( 'vbb_license_nonce' ),
-				] );
 				wp_set_script_translations( 'vbb-admin-dashboard', 'video-background', VBB_DIR_PATH . 'languages' );
 			}
 			return;

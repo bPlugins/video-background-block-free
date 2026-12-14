@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { Button, SelectControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
-import { entryDelayOpt, entryEffectOpt, PLAN_LINK, PRO_ENTRY_EFFECTS } from '../options';
+import { AdvertiseCard } from '../../../../bpl-tools/ProControls/AdvertiseCard';
+import { entryDelayOpt, entryEffectOpt, PLAN_LINK } from '../options';
 import { isEffectName } from '../utils';
 
 /** The block's element on the editor canvas (iframed or not). */
@@ -44,9 +44,7 @@ const previewEntry = (clientId, effect) => {
 
 const PRESET_DELAYS = entryDelayOpt.map(o => o.value);
 
-/** Free version: the basic effects (plays once), "Start after" presets and Preview. Pro options → AdvertiseCard. */
-const freeEntryEffectOpt = entryEffectOpt.filter(o => !PRO_ENTRY_EFFECTS.includes(o.value));
-
+/** Entry effect (plays once), "Start after" presets and Preview, then the upgrade card. */
 const AnimationPanel = ({ layer, update, clientId }) => {
 	const entry = layer.entry || {};
 
@@ -54,7 +52,7 @@ const AnimationPanel = ({ layer, update, clientId }) => {
 		<SelectControl
 			label={__('Entry animation', 'video-background')}
 			value={entry.effect || ''}
-			options={freeEntryEffectOpt}
+			options={entryEffectOpt}
 			onChange={val => update('entry', { effect: val })}
 			help={entry.effect ? __('Plays once, when the section scrolls into view.', 'video-background') : undefined}
 		/>

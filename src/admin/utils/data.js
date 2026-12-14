@@ -3,7 +3,7 @@ import { __, sprintf } from '@wordpress/i18n';
 const slug = "video-background-block";
 
 export const dashboardInfo = (info) => {
-  const { version, licenseActiveNonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+  const { version, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
 
 
 
@@ -33,7 +33,6 @@ export const dashboardInfo = (info) => {
       plan_id: 33454,
       public_key: "pk_c450cd26984f6b711540a633d4fa1",
     },
-    licenseActiveNonce,
     adminUrl,
     deleteDataOnUninstall,
     uninstallNonce,

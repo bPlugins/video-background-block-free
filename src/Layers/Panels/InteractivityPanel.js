@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { RangeControl, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
+import { AdvertiseCard } from '../../../../bpl-tools/ProControls/AdvertiseCard';
 import { clickActionOpt, HOVER_RANGE, hoverEffectOpt, PLAN_LINK } from '../options';
 
 /**

@@ -6179,7 +6179,6 @@ const slug = "video-background-block";
 const dashboardInfo = info => {
   const {
     version,
-    licenseActiveNonce,
     adminUrl,
     deleteDataOnUninstall,
     uninstallNonce
@@ -6208,7 +6207,6 @@ const dashboardInfo = info => {
       plan_id: 33454,
       public_key: "pk_c450cd26984f6b711540a633d4fa1"
     },
-    licenseActiveNonce,
     adminUrl,
     deleteDataOnUninstall,
     uninstallNonce,

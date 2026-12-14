@@ -14,29 +14,10 @@ export const entryEffectOpt = [
 	{ label: __('Slide In Left', 'video-background'), value: 'slideInLeft' },
 	{ label: __('Slide In Right', 'video-background'), value: 'slideInRight' },
 	{ label: __('Bounce In', 'video-background'), value: 'bounceIn' },
-	{ label: __('Flip In', 'video-background'), value: 'flipInX' },
-	{ label: __('Rotate In Top Left', 'video-background'), value: 'vbbRotateInTopLeft' },
-	{ label: __('Rotate In Top Right', 'video-background'), value: 'vbbRotateInTopRight' },
-	{ label: __('Rotate In Bottom Left', 'video-background'), value: 'vbbRotateInBottomLeft' },
-	{ label: __('Rotate In Bottom Right', 'video-background'), value: 'vbbRotateInBottomRight' },
-	{ label: __('Spin In Up', 'video-background'), value: 'vbbSpinInUp' },
-	{ label: __('Flip In Right', 'video-background'), value: 'vbbFlipInRight' }
+	{ label: __('Flip In', 'video-background'), value: 'flipInX' }
 ];
 
-/** Effects that travel, so a Distance control means something. */
-export const DIRECTIONAL_ENTRY_EFFECTS = ['fadeInUp', 'fadeInDown', 'fadeInLeft', 'fadeInRight', 'slideInUp', 'slideInDown', 'slideInLeft', 'slideInRight', 'vbbSpinInUp'];
-
-/*
- * Free / Pro split, matching B Slider 2.2.5 (checked on an unlicensed site, 2026-11-14).
- * Free: the basic entry effects, "Start after" presets, Pulse/Bounce loops, loop speed, hover effects, click actions,
- * Typography, Fit to Content, Position, Responsive. Pro: the effects below, Fine-tune timing, Word by Word, Number
- * Counter, hover colours. VBB-only controls follow the same rule: "Once" is free; every-time/repeat and loop count are Pro.
- */
-export const PRO_ENTRY_EFFECTS = ['vbbRotateInTopLeft', 'vbbRotateInTopRight', 'vbbRotateInBottomLeft', 'vbbRotateInBottomRight', 'vbbSpinInUp', 'vbbFlipInRight'];
-export const PRO_LOOP_EFFECTS = ['vbbFloat', 'flash', 'headShake', 'swing'];
-export const PRO_PLAY_MODES = ['every', 'repeat'];
-
-/** Free delay presets; exact delay / duration / distance are behind Pro "Fine-tune timing". */
+/** "Start after" presets. */
 export const entryDelayOpt = [
 	{ label: __('None', 'video-background'), value: 0 },
 	{ label: '0.2s', value: 0.2 },
@@ -44,20 +25,10 @@ export const entryDelayOpt = [
 	{ label: '1s', value: 1 }
 ];
 
-export const playModeOpt = [
-	{ label: __('Once, when it scrolls into view', 'video-background'), value: 'once' },
-	{ label: __('Every time it scrolls into view', 'video-background'), value: 'every' },
-	{ label: __('Repeat', 'video-background'), value: 'repeat' }
-];
-
 export const loopEffectOpt = [
 	{ label: __('None', 'video-background'), value: '' },
 	{ label: __('Pulse', 'video-background'), value: 'pulse' },
-	{ label: __('Bounce', 'video-background'), value: 'bounce' },
-	{ label: __('Float', 'video-background'), value: 'vbbFloat' },
-	{ label: __('Flash', 'video-background'), value: 'flash' },
-	{ label: __('Shake', 'video-background'), value: 'headShake' },
-	{ label: __('Swing', 'video-background'), value: 'swing' }
+	{ label: __('Bounce', 'video-background'), value: 'bounce' }
 ];
 
 export const loopSpeedOpt = [

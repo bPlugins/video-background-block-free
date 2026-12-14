@@ -5,7 +5,7 @@
 						import { Label, BBlocksAds, HelpPanel, InlineMediaUpload, Device } from '../../../../../bpl-tools/Components';
 					
 						import { verticalTopIcon, verticalCenterIcon, verticalBottomIcon } from '../../../utils/icons';
-						import { AdvertiseCard } from "../../../../../bpl-tools/ProControls";
+						import { AdvertiseCard } from "../../../../../bpl-tools/ProControls/AdvertiseCard";
 						
 
 						const Settings = ({ attributes, setAttributes,deviceT }) => {

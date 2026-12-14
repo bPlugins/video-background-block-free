@@ -3,7 +3,7 @@ import { useState, useRef, useLayoutEffect, useEffect } from '@wordpress/element
 import { Modal } from '@wordpress/components';
 
 import BPLTemplateLibrary from '../../../bpl-tools/TemplateLibrary';
-import { AdvertiseCard } from '../../../bpl-tools/ProControls';
+import { AdvertiseCard } from '../../../bpl-tools/ProControls/AdvertiseCard';
 
 import { videoBGIcon } from '../utils/icons';
 
