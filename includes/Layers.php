@@ -1,5 +1,5 @@
 <?php
-namespace VBB;
+namespace VBB; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg); the Pro plugin and saved sites rely on it.
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -191,6 +191,7 @@ class Layers {
 			$handle = 'vbb-font-' . sanitize_title( preg_replace( '/^.*family=|&display=swap$/', '', $url ) );
 
 			if ( ! wp_style_is( $handle, 'registered' ) ) {
+				// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL: a ?ver= query is not needed and Google versions the files itself.
 				wp_register_style( $handle, $url, [], null );
 			}
 

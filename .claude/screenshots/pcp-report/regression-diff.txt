@@ -1,0 +1,53 @@
+before: {"label":"after","when":"2026-12-14T05:03:16.510Z","base":"http://plugins.local","pluginCommit":"cc5e7ce","pluginDirty":65,"bplToolsCommit":"26a18fe"}
+after:  {"label":"after","when":"2026-12-14T06:47:33.090Z","base":"http://plugins.local","pluginCommit":"f48259d","pluginDirty":9,"bplToolsCommit":"26a18fe"}
+
+## proSelfFull / desktop
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / tablet
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / mobile
+ - css ock-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## layersPro / desktop
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer: height 54px → 57px; box 1380x54 → 1380x57
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 136.688px → 147.969px; box 137x54 → 148x54
+ - css full>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong: box 93x58 → 112x68
+ - css deoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong>span.vbb-word: width 93.4219px → 111.641px; box 93x54 → 112x54
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 95.4688px → 101px; box 95x54 → 101x54
+ - assets ["https://fonts.googleapis.com/css2?family=Roboto&display=swap","https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]
+## layersPro / tablet
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer: height 36px → 37px; box 840x36 → 840x37
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 90.9688px → 98.4844px; box 91x36 → 98x36
+ - css full>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong: box 62x38 → 74x45
+ - css deoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong>span.vbb-word: width 62.1562px → 74.2969px; box 62x36 → 74x36
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 63.5156px → 67.2031px; box 64x36 → 67x36
+ - assets ["https://fonts.googleapis.com/css2?family=Roboto&display=swap","https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]
+## layersPro / mobile
+ - css t.alignfull>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer: height 22.5px → 23.5px; box 330x23 → 330x24
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 56.6719px → 61.3594px; box 57x23 → 61x23
+ - css full>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong: box 39x24 → 46x28
+ - css deoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>strong>span.vbb-word: width 38.7031px → 46.2812px; box 39x23 → 46x23
+ - css v#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>h2.wp-block-heading.vbb-layer>span.vbb-word: width 39.5469px → 41.8594px; box 40x23 → 42x23
+ - assets ["https://fonts.googleapis.com/css2?family=Roboto&display=swap","https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]
+## site-486: only in before
+## site-350 / desktop
+ - css ull>div#vbbVideoBG-5.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div.wp-block-group.has-global-padding: height 333.906px → 411.656px; box 1267x334 → 1267x412
+ - css block-vbb-video-bg>div.vbbVideoContent>div.wp-block-group.has-global-padding>div.wp-block-group.is-layout-flow: height 333.906px → 411.656px; box 860x334 → 860x412
+ - css ent>div.wp-block-group.has-global-padding>div.wp-block-group.is-layout-flow>h1.wp-block-heading.has-text-color: height 77.75px → 155.5px; box 860x78 → 860x156
+ - assets ["https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","https://fonts.googleapis.com/css2?family=Nunito&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap","https://fonts.googleapis.com/css2?family=Pacifico&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]
+## site-350 / tablet
+ - assets ["https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","https://fonts.googleapis.com/css2?family=Nunito&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap","https://fonts.googleapis.com/css2?family=Pacifico&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]
+## site-350 / mobile
+ - css 0:: height 1532.58px → 1577.38px; box 390x1533 → 390x1577
+ - css 1:div.wp-block-group.alignfull: height 1532.58px → 1577.38px; box 390x1533 → 390x1577
+ - css 3:div.wp-block-group.alignfull>div.entry-content.alignfull: height 1373.92px → 1418.72px; box 390x1374 → 390x1419
+ - css 4:div.wp-block-group.alignfull>div.entry-content.alignfull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 714.734px → 759.531px; box 390x715 → 390x760
+ - css roup.alignfull>div.entry-content.alignfull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 714.734px → 759.531px; box 410x750 → 410x798
+ - css up.alignfull>div.entry-content.alignfull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 714.734px → 759.531px; box 390x715 → 390x760
+ - css oup.alignfull>div.entry-content.alignfull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 714.734px → 759.531px; box 390x715 → 390x760
+ - css oup.alignfull>div.entry-content.alignfull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 714.734px → 759.531px; box 390x715 → 390x760
+ - css ull>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div.wp-block-group.has-global-padding: height 554.734px → 599.531px; box 346x555 → 346x600
+ - css block-vbb-video-bg>div.vbbVideoContent>div.wp-block-group.has-global-padding>div.wp-block-group.is-layout-flow: height 554.734px → 599.531px; box 346x555 → 346x600
+ - css ideoContent>div.wp-block-group.has-global-padding>div.wp-block-group.is-layout-flow>p.has-text-color.vbb-layer: height 44.7969px → 89.5938px; box 346x45 → 346x90
+ - css ull>div#vbbVideoBG-5.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div.wp-block-group.has-global-padding: height 431.156px → 446.547px; box 346x431 → 346x447
+ - … 2 more element differences
+ - assets ["https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap","https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap","/wp-content/plugins/video-background-block-free/build/view.css?ver=*","https://fonts.googleapis.com/css2?family=Nunito&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap","https://fonts.googleapis.com/css2?family=Pacifico&display=swap","https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"] → ["/wp-content/plugins/video-background-block-free/build/view.css?ver=*","/wp-content/plugins/video-background-block-free/build/view.js?ver=*"]

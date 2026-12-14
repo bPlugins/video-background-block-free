@@ -97,6 +97,7 @@ if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( '
 			);
 		}
 
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only prefill of a new, unsaved page; values are sanitised, content needs edit_pages, and nothing is stored until the user saves.
 		function defaultTitle( $title, $post ) {
 			if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
 				return sanitize_text_field( wp_unslash( $_GET['title'] ) );
@@ -110,6 +111,7 @@ if ( ! ( in_array( 'video-background-block-pro/index.php', (array) get_option( '
 			}
 			return $content;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		function pluginActionLinks( $links, $file ) {
 			if( plugin_basename( __FILE__ ) === $file ) {

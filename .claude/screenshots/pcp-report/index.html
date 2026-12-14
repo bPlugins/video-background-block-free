@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin Check report: Video Background Block</title>
+<style>
+	body { margin:0; font:15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#1d2327; background:#f6f7f9; }
+	main { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+	h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:21px; margin:34px 0 10px; padding-top:8px; border-top:1px solid #e3e6ea; }
+	.sub { color:#5b6470; margin:0 0 18px; }
+	.ok { background:#e7f6ec; border:1px solid #b9e3c7; border-radius:10px; padding:14px 18px; }
+	.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+	.tile { background:#fff; border:1px solid #e3e6ea; border-radius:10px; padding:12px 16px; }
+	.tile b { display:block; font-size:28px; line-height:1.2; } .tile span { color:#5b6470; font-size:13px; }
+	table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e3e6ea; font-size:14px; margin:8px 0 16px; }
+	th, td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid #e3e6ea; } th { background:#f0f2f5; }
+	td.n { text-align:right; white-space:nowrap; }
+	code { background:#eef0f3; padding:1px 5px; border-radius:4px; font-size:13px; word-break:break-word; }
+	.tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; white-space:nowrap; }
+	.keep { background:#eef0f3; color:#3c434a; } .fp { background:#e7f0fb; color:#1d4f91; } .fix { background:#fff4e0; color:#8a5300; }
+	@media (max-width:700px){ .tiles { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>Plugin Check (PCP) report: Video Background Block</h1>
+<p class="sub">Plugin Check 2.2.0 (WordPress.org) · local site, WordPress 7.2, PHP 8.2 · 2026-12-14 · code: <code>development</code> <code>f48259d</code>, production <code>build/</code>.<br>
+Checked the release package (the 34 files <code>npm run zip</code> ships: assets, build, includes, languages, index.php, uninstall.php, readme.txt) in a folder named after the wp.org slug <code>video-background-block</code>, with every static check plus low-severity and experimental checks. Runtime checks (script/style size, scope, loading strategy) ran on the active plugin.</p>
+
+<div class="ok"><b>No errors.</b> Plugin Check found 0 errors and 124 warnings. Warnings do not block a WordPress.org submission. 117 of them come from names (<code>vbb</code>/<code>VBB</code>) that old sites depend on, or are false positives; the other 7 are small and optional.</div>
+
+<h2>Latest run</h2>
+<div class="ok"><b>0 errors, 1 warning.</b> Plugin Check 2.2.0 on the 34-file release package: default checks and all checks (with low-severity and experimental) both give only <code>mismatched_plugin_name</code> (readme title vs plugin header name). Runtime checks on the active plugin (script/style size, scope, loading strategy, enqueue): "No errors found". Code unchanged since the fix below. Files: <a href="pcp-static-rerun.txt">pcp-static-rerun.txt</a> · <a href="pcp-runtime-rerun.txt">pcp-runtime-rerun.txt</a></div>
+
+<h2>Old-user re-test (latest)</h2>
+<div class="ok"><b>No change for old users.</b> 21 pages (19 old-user fixtures + the site's 2 published pages) × desktop/tablet/mobile = 63 front-end views, plus all 21 in the editor (0 invalid blocks) and the full UI capture, compared with both committed baselines.</div>
+<ul>
+	<li><b>Code proof:</b> in all 9 changed PHP files, the PHP token stream with comments and whitespace removed is identical to the committed code (<code>f48259d</code>). Only comments were added. JS/CSS build unchanged (<code>view.asset.php</code> hash <code>5394ac1ac0c44065b6b9</code>, no <code>.map</code> files).</li>
+	<li><b>vs WP.org-fix baseline:</b> only the noise gradient's <code>0px</code> form (that baseline predates the <code>cssnano.config.js</code> fix; it matches the older <code>d79f865</code> baseline), one <code>ERR_NETWORK_CHANGED</code> network blip in one editor log, and page 486, which no longer exists. UI: only a WordPress nonce.</li>
+	<li><b>vs <code>d79f865</code> baseline:</b> only the approved SEC-3 <code>esc_url</code> change on invalid URLs in <code>data-*</code> attributes (badEmbeds, hostile; same page output), the bblockswp.com CORS log on page 350, and editor deprecation notices.</li>
+	<li>"Load Google Fonts" was switched on for the run, so font pages match the baseline, then put back to <code>0</code> as the site had it. Test pages, the <code>vbb</code> post and media were deleted (site: 23 pages, 3 media, 0 <code>vbb</code>).</li>
+</ul>
+<p>Files: <a href="retest-diff-vs-wporg-baseline.txt">retest-diff-vs-wporg-baseline.txt</a> · <a href="retest-diff-vs-d79f865.txt">retest-diff-vs-d79f865.txt</a> · <a href="retest-ui-diff.txt">retest-ui-diff.txt</a></p>
+
+<h2>After the fix (2026-12-14)</h2>
+<div class="ok"><b>124 warnings → 1. Old users: no change.</b> Plugin Check now reports 0 errors and 1 warning (the readme/header name, which needs a naming decision). Runtime checks: "No errors found".</div>
+<table>
+	<tr><th>Warning</th><th class="n">Before</th><th class="n">After</th><th>How it was fixed</th></tr>
+	<tr><td>Variables in <code>render.php</code></td><td class="n">110</td><td class="n">0</td><td><code>phpcs:disable</code> comment at the top of <code>src/render.php</code> (copied to <code>build/render.php</code>) explaining the file runs inside a function</td></tr>
+	<tr><td><code>VBB</code> namespace</td><td class="n">5</td><td class="n">0</td><td><code>phpcs:ignore</code> on each <code>namespace</code> line; names kept</td></tr>
+	<tr><td>Hook names</td><td class="n">2</td><td class="n">0</td><td><code>phpcs:ignore</code> on <code>the_content</code> (core filter) and <code>vbb_template_library_api</code> (own prefix); names kept</td></tr>
+	<tr><td>Nonce on new-page prefill</td><td class="n">5</td><td class="n">0</td><td><code>phpcs:disable</code>/<code>enable</code> around <code>defaultTitle</code>/<code>defaultContent</code> with the reason; behaviour and sanitising unchanged</td></tr>
+	<tr><td>Google Fonts version</td><td class="n">1</td><td class="n">0</td><td><code>phpcs:ignore</code> with the reason; URL unchanged</td></tr>
+	<tr><td>Readme/header name</td><td class="n">1</td><td class="n">1</td><td>Not changed: renaming changes either the wordpress.org title or the name in the Plugins list</td></tr>
+</table>
+<p>Only comments were added (8 PHP files + the <code>render.php</code> copy). The production build is otherwise byte-identical (<code>view.asset.php</code> hash <code>5394ac1ac0c44065b6b9</code> unchanged).</p>
+<p><b>Regression test</b> (kit: 19 fixtures + the site's published pages, desktop/tablet/mobile + editor, and the UI capture), compared with the baseline from the WP.org fixes:</p>
+<ul>
+	<li>Every page: same HTML, computed CSS, videos, iframes and editor validity.</li>
+	<li>Font-using pages (layersPro, page 350) first differed because the site's "Load Google Fonts" setting had been switched off (option saved as <code>0</code>) after the baseline; the code change doesn't touch it. With the option on for a recapture, both pages matched the baseline exactly; the option was then put back to <code>0</code>.</li>
+	<li>proSelfFull noise gradient shows <code>0px</code>: identical to the older <code>d79f865</code> baseline (the WP.org baseline was taken before the <code>cssnano.config.js</code> fix).</li>
+	<li>UI: only that settings checkbox and a WordPress nonce differ. Page 486 no longer exists on the site.</li>
+	<li>PHP lint passes. Test pages and media were deleted afterwards.</li>
+</ul>
+<p>Files: <a href="pcp-static-after-fix.txt">pcp-static-after-fix.txt</a> · <a href="pcp-runtime-after-fix.txt">pcp-runtime-after-fix.txt</a> · <a href="regression-diff.txt">regression-diff.txt</a> · <a href="ui-diff.txt">ui-diff.txt</a></p>
+
+<h2>Before the fix</h2>
+<div class="tiles">
+	<div class="tile"><b>0</b><span>Errors</span></div>
+	<div class="tile"><b>124</b><span>Warnings</span></div>
+	<div class="tile"><b>0</b><span>Runtime problems (size, scope, loading)</span></div>
+	<div class="tile"><b>7</b><span>Warnings worth a look</span></div>
+</div>
+
+<h2>Warnings by type</h2>
+<table>
+	<tr><th>Check</th><th class="n">Count</th><th>Where</th><th>What it means here</th><th>Verdict</th></tr>
+	<tr>
+		<td><code>PrefixAllGlobals.NonPrefixedVariableFound</code></td><td class="n">110</td>
+		<td><code>build/render.php</code> (copy of <code>src/render.php</code>)</td>
+		<td>Plugin Check reads <code>render.php</code> as a top-level file. WordPress includes it inside the block's render function, so <code>$sourceType</code> and the other variables are local and never global.</td>
+		<td><span class="tag fp">False positive</span></td>
+	</tr>
+	<tr>
+		<td><code>PrefixAllGlobals.NonPrefixedNamespaceFound</code></td><td class="n">5</td>
+		<td><code>includes/Layers.php</code>, <code>GetCSS.php</code>, <code>Render.php</code>, <code>Templates/Image.php</code>, <code>Templates/Templates.php</code></td>
+		<td>The <code>VBB</code> namespace is not accepted as the plugin's prefix (it doesn't match the slug).</td>
+		<td><span class="tag keep">Keep</span> Renaming is possible but every class reference must change together; checklist STD-8 keeps the <code>vbb</code> names</td>
+	</tr>
+	<tr>
+		<td><code>PrefixAllGlobals.NonPrefixedHooknameFound</code></td><td class="n">2</td>
+		<td><code>includes/adminMenu.php:146</code> (<code>the_content</code>), <code>includes/Templates/Templates.php:93</code> (<code>vbb_template_library_api</code>)</td>
+		<td>The first is WordPress core's own filter, so it can't be prefixed. The second is the plugin's filter with the <code>vbb_</code> prefix.</td>
+		<td><span class="tag fp">False positive</span> / <span class="tag keep">Keep</span></td>
+	</tr>
+	<tr>
+		<td><code>Security.NonceVerification.Recommended</code></td><td class="n">5</td>
+		<td><code>index.php:101–109</code> (<code>defaultTitle</code>, <code>defaultContent</code>)</td>
+		<td>Reads <code>?title=</code> and <code>?content=</code> on the "new page" screen to prefill a page. Values are sanitised (<code>sanitize_text_field</code>, <code>wp_kses_post</code>); content needs <code>edit_pages</code>. Nothing is saved until the user saves.</td>
+		<td><span class="tag fix">Optional</span> Add a nonce check, or a <code>phpcs:ignore</code> comment explaining it. No link in the plugin uses these parameters today</td>
+	</tr>
+	<tr>
+		<td><code>EnqueuedResourceParameters.MissingVersion</code></td><td class="n">1</td>
+		<td><code>includes/Layers.php:194</code></td>
+		<td>Google Fonts stylesheet registered with version <code>null</code>. This is on purpose: a <code>?ver=</code> on a Google Fonts URL is useless and can break the request. Also found by the runtime check.</td>
+		<td><span class="tag fix">Optional</span> <code>phpcs:ignore</code> comment</td>
+	</tr>
+	<tr>
+		<td><code>mismatched_plugin_name</code></td><td class="n">1</td>
+		<td><code>readme.txt</code> line 1 vs <code>index.php</code> header</td>
+		<td>The readme title is "Video Background Block – Add Stunning Video Backgrounds to Any Section"; the plugin header says "Video Background Block". The readme title is shown on wordpress.org.</td>
+		<td><span class="tag fix">Optional</span> Make the two names the same</td>
+	</tr>
+</table>
+
+<h2>Checks that passed</h2>
+<p>No findings for: i18n usage, escaping (late_escaping), safe redirects, direct database queries, direct file access, plugin header fields, readme requirements (other than the name), file types (no hidden, VCS, compressed or AI-tool files), minified PHP, code obfuscation, custom updaters, uninstall, setting sanitisation, localhost URLs, unfiltered uploads, trademarks, offloaded files, writing to the plugin folder, admin menu links and icon, WordPress function compatibility with "Requires at least", React 19 usage, and the runtime checks for script/style size, scope (loaded on every page) and loading strategy.</p>
+
+<h2>If the optional warnings are fixed</h2>
+<p>None of the 7 optional fixes changes what visitors or editors see. No link inside the plugin opens "new page" with <code>?title=</code>/<code>?content=</code> today (the bpl-tools pattern for such links already passes <code>&amp;nonce=</code>), so a nonce check on the prefill (index.php) changes nothing for existing screens. Don't rename <code>VBB</code>/<code>vbb</code> names without moving every reference in the same change.</p>
+
+<h2>Raw output</h2>
+<p><a href="pcp-static.txt">pcp-static.txt</a> (all static checks on the release package) · <a href="pcp-runtime.txt">pcp-runtime.txt</a> (runtime checks on the active plugin)</p>
+</main>
+</body>
+</html>

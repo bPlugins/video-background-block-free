@@ -1,0 +1,4 @@
+
+FILE: readme.txt
+[{"line":0,"column":0,"type":"WARNING","code":"mismatched_plugin_name","message":"Plugin name \"Video Background Block \u2013 Add Stunning Video Backgrounds to Any Section\" is different from the name declared in plugin header \"Video Background Block\".","docs":"https:\/\/developer.wordpress.org\/plugins\/wordpress-org\/common-issues\/#incomplete-readme"}]
+

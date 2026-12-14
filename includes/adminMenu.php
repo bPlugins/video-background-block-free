@@ -143,7 +143,7 @@ class VBB_Admin_Menu {
 		$old_post        = $GLOBALS['post'] ?? null;
 		$GLOBALS['post'] = $post;
 		setup_postdata( $post );
-		$content = apply_filters( 'the_content', $post->post_content );
+		$content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
 		wp_reset_postdata();
 		$GLOBALS['post'] = $old_post;
 		return $content;

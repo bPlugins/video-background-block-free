@@ -1,6 +1,6 @@
 <?php
 
-namespace VBB\Templates;
+namespace VBB\Templates; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg).
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -90,6 +90,7 @@ class Templates {
 	}
 
 	private static function api() {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- vbb_ is this plugin's prefix; renaming the filter would break code that uses it.
 		return untrailingslashit( (string) apply_filters( 'vbb_template_library_api', self::API ) );
 	}
 

@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Block render template: WordPress includes this file inside a function (WP_Block::render()), so these variables are local, not global.
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 $id = wp_unique_id( 'vbbVideoBG-' );

@@ -1,5 +1,5 @@
 <?php
-namespace VBB;
+namespace VBB; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- VBB is this plugin's prefix (vbb/video-bg); the Pro plugin and saved sites rely on it.
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
