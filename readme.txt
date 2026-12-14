@@ -156,7 +156,7 @@ The **Buy Now** buttons on the dashboard's Pricing and Feature Comparison pages 
 
 The JavaScript and CSS files in the plugin's `build` folder are compiled. Their human-readable source is public:
 
-* **Plugin source:** [github.com/bPlugins/video-background-block-free](https://github.com/bPlugins/video-background-block-free). The `src` folder holds the block, editor, admin dashboard and template library source; `build/render.php` is a copy of `src/render.php`.
+* **Plugin source:** [github.com/bPlugins/video-background-block-free](https://github.com/bPlugins/video-background-block-free), this release is tag [3.0.2](https://github.com/bPlugins/video-background-block-free/tree/3.0.2). The `src` folder holds the block, editor, admin dashboard and template library source; `build/render.php` is a copy of `src/render.php`.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
 
 To build the plugin yourself, put both repositories side by side in one folder, with bpl-tools checked out at the version named above, and run (Node.js 18.12 or newer). Replace `vX.Y.Z` with the bpl-tools version named above:
@@ -164,6 +164,7 @@ To build the plugin yourself, put both repositories side by side in one folder, 
 `git clone https://github.com/bPlugins/bpl-tools.git`
 `git -C bpl-tools checkout vX.Y.Z`
 `git clone https://github.com/bPlugins/video-background-block-free.git`
+`git -C video-background-block-free checkout 3.0.2`
 `cd bpl-tools && npm install && cd ..`
 `cd video-background-block-free && npm install && npm run build`
 
