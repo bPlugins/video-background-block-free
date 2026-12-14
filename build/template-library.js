@@ -1952,6 +1952,7 @@ __webpack_require__.r(__webpack_exports__);
 	* @props children (optional): Footer content rendered below the gallery (Node)
 	* @props nonce (required): Nonce for the import AJAX request (String)
 	* @props ajaxActionImport (optional): 'prefix_template_import' (String)
+	* @props sendContent (optional): true. Whether the import request carries the template's markup (Boolean)
 	* @props pricingUrl (optional): 'https://bplugins.com/pricing/' (String)
 	*/
 
@@ -1979,6 +1980,7 @@ const Templates = ({
   children,
   nonce,
   ajaxActionImport,
+  sendContent = true,
   pricingUrl = 'https://bplugins.com/pricing/',
   favorites,
   toggleFavorite
@@ -2023,16 +2025,23 @@ const Templates = ({
             onClick: () => {
               setIsLoading(ID);
               wp.ajax
-              // id and type let the plugin report the import to the pattern library
+              // id and type let the plugin report the import to the pattern library. The markup is
+              // sent only when the plugin's PHP works on it (e.g. copies its images to the media library)
               .post(ajaxActionImport, {
                 _wpnonce: nonce,
-                original_content,
                 id: ID,
-                type: itemType
+                type: itemType,
+                ...(sendContent ? {
+                  original_content
+                } : {})
               }).done(res => {
                 setIsLoading(false);
-                if (res) {
-                  const content = res.replaceAll('\\"', '"').replaceAll(`\\\\u003cbr\\\\u003e`, '<br/>').replaceAll(`\\\\u003cstrong\\\\u003e`, '<strong>').replaceAll(`\\\\u003c/strong\\\\u003e`, '</strong>').replaceAll(`\\\\u003cem\\\\u003e`, '<em>').replaceAll(`\\\\u003c/em\\\\u003e`, '</em>');
+
+                // The PHP answers with the markup to insert; when it answers without any, the copy
+                // already in the browser is inserted
+                const markup = 'string' === typeof res && res ? res : original_content;
+                if (markup) {
+                  const content = markup.replaceAll('\\"', '"').replaceAll(`\\\\u003cbr\\\\u003e`, '<br/>').replaceAll(`\\\\u003cstrong\\\\u003e`, '<strong>').replaceAll(`\\\\u003c/strong\\\\u003e`, '</strong>').replaceAll(`\\\\u003cem\\\\u003e`, '<em>').replaceAll(`\\\\u003c/em\\\\u003e`, '</em>');
                   try {
                     const blocks = (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_3__.parse)(content);
                     wp.data.dispatch('core/block-editor').insertBlocks(blocks);
@@ -2108,14 +2117,14 @@ const Templates = ({
                   })
                 })
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("a", {
-                className: `templateImportBtn ${hasAccess ? '' : 'isPro'} ${isLoading === ID ? 'disabled' : ''}`,
+                className: `templateImportBtn ${hasAccess ? '' : 'toPricing'} ${isLoading === ID ? 'disabled' : ''}`,
                 ...linkProps,
                 children: isLoading === ID ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Spinner, {
                   className: "bPlSpinner"
                 }) : hasAccess ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
                   children: [_utils_icons__WEBPACK_IMPORTED_MODULE_6__.plusIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Import')]
                 }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
-                  children: [_utils_icons__WEBPACK_IMPORTED_MODULE_6__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro')]
+                  children: [_utils_icons__WEBPACK_IMPORTED_MODULE_6__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Access')]
                 })
               })]
             })]
@@ -2499,7 +2508,8 @@ __webpack_require__.r(__webpack_exports__);
  * @param {string}		props.ajaxActionTemplates	- AJAX action for templates (default: 'prefix_templates')
  * @param {string}		props.ajaxActionImport		- AJAX action for import (default: 'prefix_template_import')
  * @param {string}		props.ajaxActionCounts		- AJAX action for counts (default: 'prefix_template_counts')
- * @param {string}		props.pricingUrl			- URL for "Get Pro" button
+ * @param {boolean}		props.sendContent			- Whether the import request carries the template's markup (default: true). Set false when the plugin's PHP only reports the import: it then answers without markup and the copy in the browser is inserted
+ * @param {string}		props.pricingUrl			- URL for "Get Access" button
  * @param {string}		props.importButtonLabel		- Button text for import (default: 'Import')
  * @param {array}		props.types			- Array of tab names to display (default: ['patterns', 'pages'])
  */
@@ -2516,6 +2526,7 @@ const TemplateLibrary = ({
   ajaxActionTemplates = 'prefix_templates',
   ajaxActionImport = 'prefix_template_import',
   ajaxActionCounts = 'prefix_template_counts',
+  sendContent = true,
   pricingUrl = 'https://bplugins.com/pricing/',
   types = ['patterns', 'pages'],
   perPage = 9
@@ -2599,9 +2610,9 @@ const TemplateLibrary = ({
     };
     favTemplates.forEach(item => {
       const cats = item.category || [];
-      const isPro = cats.includes('pro');
+      const inProCategory = cats.includes('pro');
       counts.all++;
-      counts[isPro ? 'pro' : 'free']++;
+      counts[inProCategory ? 'pro' : 'free']++;
       cats.forEach(cat => {
         if ('free' === cat || 'pro' === cat) return;
         counts.categories[cat] = counts.categories[cat] || {
@@ -2610,7 +2621,7 @@ const TemplateLibrary = ({
           pro: 0
         };
         counts.categories[cat].total++;
-        counts.categories[cat][isPro ? 'pro' : 'free']++;
+        counts.categories[cat][inProCategory ? 'pro' : 'free']++;
       });
     });
     return counts;
@@ -2693,6 +2704,7 @@ const TemplateLibrary = ({
         nonce,
         modalTitle,
         ajaxActionImport,
+        sendContent,
         pricingUrl,
         perPage,
         favorites,
