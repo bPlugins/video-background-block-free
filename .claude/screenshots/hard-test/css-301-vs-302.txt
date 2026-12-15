@@ -1,0 +1,15 @@
+modifier animate__infinite same
+modifier animate__repeat-1 same
+modifier animate__repeat-2 same
+modifier animate__repeat-3 same
+modifier animate__delay-1s same
+modifier animate__delay-2s same
+modifier animate__faster same
+modifier animate__fast same
+modifier animate__slow same
+modifier animate__slower same
+non-animate rules old 52 new 51 missing-in-new 2 extra-in-new 1
+:root{--animate-duration:1s;--animate-delay:1s;--animate-repeat:1}
+.wp-block-vbb-video-bg.vbbOverlayNoise.vbbVideoOverlay:before{background-image:repeating-linear-gradient(0deg,hsla(0,0%,100%,.03),hsla(0,0%,100%,.03)1px,transparent0,transparent2px);mix-blend-mode:overlay}
+.wp-block-vbb-video-bg.vbbOverlayNoise.vbbVideoOverlay:before{background-image:repeating-linear-gradient(0deg,hsla(0,0%,100%,.03)0,hsla(0,0%,100%,.03)1px,transparent1px,transparent2px);mix-blend-mode:overlay}
+animate keyframes in old not kept: 80 bad 0

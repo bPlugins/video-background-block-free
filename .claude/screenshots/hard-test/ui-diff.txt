@@ -1,0 +1,153 @@
+~ editor/Tablet/Video Sources/controls
+   + A separate tablet video is a Pro feature. Without one, tablets play the desktop video.
+~ editor/Mobile/Video Sources/controls
+   + A separate mobile video is a Pro feature. Without one, phones play the tablet video, or the desktop video if there is no tablet video.
+~ toolbar/section
+   + Vertical alignment
+~ library
+   - Video Background TemplatesPatternsFavoritesFilters & CategoriesAllFreeProCategoriesAll66App & Mobile2Automotive3Business & Corporate3Coming Soon & Launch2Construction & Industrial2Creative & Portfolio3Digital Agency2eCommerce & Products3Education & Courses3Entertainment & Media3Events & Conferences2Fashion & Beauty3Finance & Investment3Fitness & Wellness4Healthcare & Medical3Hotel & Hospitality2Nature & Environment3Nonprofit & Charity2Photography & Video2Real Estate & Architecture3Restaurant & Food4SaaS & Technology3Startup & Innovation2Travel & Tourism3Wedding1
+   + Video Background TemplatesPatternsFavoritesFilters & CategoriesAllFreeProCategoriesAll66App & Mobile2Automotive3Business & Corporate3Coming Soon & Launch2Construction & Industrial2Creative & Portfolio3Digital Agency2eCommerce & Products3Education & Courses3Entertainment & Media3Events & Conferences2Fashion & Beauty3Finance & Investment3Fitness & Wellness4Healthcare & Medical3Hotel & Hospitality2Nature & Environment3Nonprofit & Charity2Photography & Video2Real Estate & Architecture3Restaurant & Food4SaaS & Technology3Startup & Innovation2Travel & Tourism3Wedding1Templates load from templates.bplugins.com.DisconnectEvent & Wedding – Luxury Wedding PlanningImportTravel – Adventure & Trekking ToursGet AccessTravel – Tropical Island EscapeImportTravel & Tourism – Discover the MediterraneanImportStartup – Deep-Tech Innovation LabImportStartup – Idea to Launch StudioImportSaaS & Technology – Cybersecurity SolutionsGet AccessSaaS & Technology – Cloud Platform ShowcaseGet AccessTechnology & SaaS – AI Analytics PlatformImportLoad More
+~ admin/dashboard#//headings
+   - Add Overlays
+   - Style & Publish
+   - Go Video Background Block Pro & Unlock More!
+   + Add Your Content
+   + Align & Publish
+   + Go Video Background Block Pro & Unlock Everything!
+~ admin/dashboard#/welcome/headings
+   - Add Overlays
+   - Style & Publish
+   - Go Video Background Block Pro & Unlock More!
+   + Add Your Content
+   + Align & Publish
+   + Go Video Background Block Pro & Unlock Everything!
+~ admin/dashboard#/demos/headings
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/dashboard#/demos/nav
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/dashboard#/demos/controls
+   - Pattern Overly
+   - Blend Mode
+   - Animated Overly
+   - Cinematic Vignette
+   - PlayBack Speed(2x) And Poster Loader
+   - DefaultDefaultPreview
+   - Pattern OverlyPattern OverlyPreview
+   - Blend ModeBlend ModePreview
+   - Animated OverlyAnimated OverlyPreview
+   - Cinematic VignetteCinematic VignettePreview
+   - PlayBack Speed(2x) And Poster LoaderPlayBack Speed(2x) And Poster LoaderPreview
+   - Essential CollectionEvent & Wedding – Luxury Wedding PlanningPreview
+   - Essential CollectionTravel – Tropical Island EscapePreview
+   - Essential CollectionTravel & Tourism – Discover the MediterraneanPreview
+   - Essential CollectionStartup – Deep-Tech Innovation LabPreview
+   - Essential CollectionStartup – Idea to Launch StudioPreview
+   - Essential CollectionTechnology & SaaS – AI Analytics PlatformPreview
+   - Essential CollectionRestaurant – Wine Bar & Tasting RoomPreview
+   - Essential CollectionRestaurant – Artisan Bakery & PatisseriePreview
+   - Essential CollectionRestaurant – Elegant Fine DiningPreview
+   - Essential CollectionPhotography – Portrait & Fashion StudioPreview
+   - Essential CollectionEnvironment – Ocean & Reef ProtectionPreview
+   - Essential CollectionEnvironment – Forest Conservation TrustPreview
+   - Essential CollectionHospitality – Boutique Hotel SuitesPreview
+   - Essential CollectionHealthcare – Medical Research LaboratoryPreview
+   - Essential CollectionWellness – Yoga & Meditation StudioPreview
+   - Essential CollectionFashion – Clean Beauty & Skincare BrandPreview
+   - Essential CollectionFashion – Runway Collection LaunchPreview
+   - Essential CollectionFashion & Lifestyle – New Season CollectionPreview
+   - Essential CollectionEvents – Music Festival Line-UpPreview
+   - Essential CollectionMedia – Film Production CompanyPreview
+   - Essential CollectioneCommerce – Fine Jewelry CollectionPreview
+   - Essential CollectioneCommerce – Seasonal Online SalePreview
+   - Essential CollectionPortfolio – Fine Artist & PainterPreview
+   - Essential CollectionCreative Studio – Brand & Type DesignPreview
+   - Essential CollectionComing Soon – Grand Opening CelebrationPreview
+   - Essential CollectionBusiness – Executive Leadership & CulturePreview
+   - Essential CollectionConstruction – General Contractor & BuildersPreview
+   - Essential CollectionAutomotive – Motorcycle Tours & Custom BikesPreview
+   - Essential CollectionAutomotive – Electric Vehicle & ChargingPreview
+   - Essential CollectionApp – Wearable Health TrackerPreview
+   - Premium CollectionTravel – Adventure & Trekking ToursPreview
+   - Premium CollectionSaaS & Technology – Cybersecurity SolutionsPreview
+   - Premium CollectionSaaS & Technology – Cloud Platform ShowcasePreview
+   - Premium CollectionRestaurant – Specialty Coffee HousePreview
+   - Premium CollectionArchitecture – Design & Planning StudioPreview
+   - Premium CollectionReal Estate – Luxury Villa ListingPreview
+   - Premium CollectionReal Estate – Luxury Property ShowcasePreview
+   - Premium CollectionVideography – Wedding & Brand FilmPreview
+   - Premium CollectionNonprofit – Community Food Bank DonationPreview
+   - Premium CollectionNonprofit – Mental Health CharityPreview
+   - Premium CollectionEnvironment – Renewable Solar EnergyPreview
+   - Premium CollectionHospitality – Beach Resort & SpaPreview
+   - Premium CollectionHealthcare – Specialist Hospital & ImagingPreview
+   - Premium CollectionHealthcare – Family Medical ClinicPreview
+   - Premium CollectionWellness – Day Spa & Skin ClinicPreview
+   - Premium CollectionFitness – Boxing & Combat ClubPreview
+   - Premium CollectionFitness & Gym – Strength and Conditioning ClubPreview
+   - Premium CollectionFinance – Accounting & Tax AdvisoryPreview
+   - Premium CollectionFinance – Crypto Exchange & Fintech AppPreview
+   - Premium CollectionFinance – Wealth & Investment ManagementPreview
+   - Premium CollectionEvents – Business & Leadership SummitPreview
+   - Premium CollectionMedia – Esports & Gaming CommunityPreview
+   - Premium CollectionMedia – Podcast Show & New EpisodesPreview
+   - Premium CollectionEducation – Kids STEM & Coding CampPreview
+   - Premium CollectionEducation – University AdmissionsPreview
+   - Premium CollectionEducation & Online Courses – Learn Without LimitsPreview
+   - Premium CollectioneCommerce – Luxury Watch Product LaunchPreview
+   - Premium CollectionDigital Agency – Performance MarketingPreview
+   - Premium CollectionDigital Agency – Full-Service StudioPreview
+   - Premium CollectionPersonal Brand – Keynote Speaker & CoachPreview
+   - Premium CollectionIndustrial – Manufacturing & Metal FabricationPreview
+   - Premium CollectionConstruction – General Contractor & BuildersPreview
+   - Premium CollectionComing Soon – Product Launch CountdownPreview
+   - Premium CollectionBusiness – Global Company IntroductionPreview
+   + Pattern Overly (Pro)
+   + Blend Mode (Pro)
+   + Animated Overly (Pro)
+   + Cinematic Vignette (Pro)
+   + PlayBack Speed(2x) And Poster Loader (Pro)
+~ admin/dashboard#/pricing/controls
+   - Buy Now ➜
+~ admin/dashboard#/feature-comparison/headings
+   - Ready to unlock everything?
+   + Want the Pro features?
+~ admin/dashboard#/feature-comparison/controls
+   - Get Pro →
+   - Get Pro now →
+~ admin/dashboard#/settings/headings
+   - Your data is protected
+   + Data deletion is enabled
+   + Load Google Fonts
+~ admin/dashboard#/settings/controls
+   - checkbox=false
+   + checkbox=true
+~ admin/shortcodes-new/sectionLock
+   - all
+   + false
+~ admin/shortcodes-new/canInsertParagraphInside
+   - false
+   + true
+~ admin/plugins/links
+   - Opt In → admin.php?page=video-background-block-opt-in
+   - Deactivate → plugins.php?action=deactivate&plugin=video-background-block%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=f46ab3351c
+   + Deactivate → plugins.php?action=deactivate&plugin=video-background-block%2Findex.php&plugin_status=all&paged=1&s&_wpnonce=53505dbb9b
+~ logs
+   - warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio

@@ -1,0 +1,31 @@
+{
+ "overlay": {
+  "before": "vbbOverlayFloat",
+  "after": "vbbOverlayPulse",
+  "sec": "alignfull wp-block-vbb-video-bg"
+ },
+ "editor-739": {
+  "type": "vbb",
+  "blocks": 2,
+  "invalid": [],
+  "dirty": false,
+  "canInsertInside": true,
+  "canRemoveSection": false
+ },
+ "editor-731": {
+  "type": "vbb",
+  "blocks": 7,
+  "invalid": [],
+  "dirty": false,
+  "canInsertInside": true,
+  "canRemoveSection": false
+ },
+ "editor-732": {
+  "type": "page",
+  "blocks": 5,
+  "invalid": [],
+  "dirty": false,
+  "canInsertInside": true,
+  "canRemoveSection": true
+ }
+}

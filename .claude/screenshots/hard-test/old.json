@@ -1,0 +1,3324 @@
+{
+ "label": "old",
+ "pages": {
+  "entry": {
+   "id": 762,
+   "early": {
+    "rows": [
+     {
+      "text": "entry bounce",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry bounceIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInDown",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry flash",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry flipInX",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry headShake",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry pulse",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInDown",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry swing",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry zoomIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbFlipInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbFloat",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInBottomLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInBottomRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInTopLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInTopRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbSpinInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "entry bounce",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry bounceIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInDown",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry flash",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry flipInX",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry headShake",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry pulse",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInDown",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry slideInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry swing",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry zoomIn",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbFlipInRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbFloat",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInBottomLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInBottomRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInTopLeft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbRotateInTopRight",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry vbbSpinInUp",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [],
+   "editor": {
+    "blocks": 25,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "loop": {
+   "id": 763,
+   "early": {
+    "rows": [
+     {
+      "text": "loop bounce",
+      "anim": "bounce",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop flash",
+      "anim": "flash",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.63393",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop headShake",
+      "anim": "headShake",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop pulse",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop swing",
+      "anim": "swing",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop vbbFloat",
+      "anim": "vbbFloat",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop fadeIn",
+      "anim": "fadeIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.590996",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop zoomIn",
+      "anim": "zoomIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.933352",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop bounce",
+      "anim": "bounce",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop flash",
+      "anim": "flash",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.166263",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop headShake",
+      "anim": "headShake",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop pulse",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop swing",
+      "anim": "swing",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop vbbFloat",
+      "anim": "vbbFloat",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop fadeIn",
+      "anim": "fadeIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.576327",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop zoomIn",
+      "anim": "zoomIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.444958",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "loop bounce",
+      "anim": "bounce",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop flash",
+      "anim": "flash",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.689187",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop headShake",
+      "anim": "headShake",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop pulse",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop swing",
+      "anim": "swing",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop vbbFloat",
+      "anim": "vbbFloat",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop fadeIn",
+      "anim": "fadeIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.606777",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop zoomIn",
+      "anim": "zoomIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.941801",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop bounce",
+      "anim": "bounce",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop flash",
+      "anim": "flash",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.136024",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop headShake",
+      "anim": "headShake",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop pulse",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop swing",
+      "anim": "swing",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop vbbFloat",
+      "anim": "vbbFloat",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop fadeIn",
+      "anim": "fadeIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.592538",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry+loop zoomIn",
+      "anim": "zoomIn",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.483646",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [],
+   "editor": {
+    "blocks": 17,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "modes": {
+   "id": 764,
+   "early": {
+    "rows": [
+     {
+      "text": "Word by word heading here",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 5
+     },
+     {
+      "text": "play every",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "play repeat 2",
+      "anim": "bounceIn",
+      "dur": "0.3s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Counter 2,500+",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "Word by word heading here",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 5
+     },
+     {
+      "text": "play every",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "play repeat 2",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Counter 2,500+",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [],
+   "editor": {
+    "blocks": 5,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "overlay": {
+   "id": 765,
+   "early": {
+    "rows": [
+     {
+      "text": "overlay animate",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "overlay animate",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [],
+   "editor": {
+    "blocks": 2,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "custom": {
+   "id": 766,
+   "early": {
+    "rows": [
+     {
+      "text": "outside bounce",
+      "anim": "bounce",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "outside fadeIn infinite",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.933305",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop pulse (default speed)",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInUp (default duration)",
+      "anim": "vbbFadeInUp",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.925048",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "inside user class bounce",
+      "anim": "bounce",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "outside bounce",
+      "anim": "bounce",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "outside fadeIn infinite",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "0.941844",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "loop pulse (default speed)",
+      "anim": "pulse",
+      "dur": "2s",
+      "delay": "0s",
+      "iter": "infinite",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "entry fadeInUp (default duration)",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "inside user class bounce",
+      "anim": "bounce",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [],
+   "editor": {
+    "blocks": 7,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "tplold1": {
+   "id": 769,
+   "early": {
+    "rows": [
+     {
+      "text": "Your love story, beautifully told",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "From intimate garden ceremonies to grand",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "★★★★★  “They made our day absolutely per",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1.7s",
+      "iter": "1",
+      "opacity": "0.998772",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "7 NIGHTS · ALL-INCLUSIVE · FROM $1,890",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Overwater villas, coral-reef snorkelling",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Maldives · Bora Bora · Seychelles · Fiji",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "✈ DISCOVER THE MEDITERRANEAN",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sail hidden coves, swim in turquoise bay",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Santorini  ·  Amalfi Coast  ·  Dubrovnik",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "HELIX LABS · R&D",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We combine computational biology, machin",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Genomics · Protein Design · Lab Automati",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "FOUNDER PROGRAMME · COHORT 09",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "A 12-week programme that pairs first-tim",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Applications close March 31 · 92 compani",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "✨ New: Nexora Copilot 2.0 is now live →",
+      "anim": "vbbFadeInDown",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.896547",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Nexora connects every data source you us",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0.9s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "No credit card required · 14-day free tr",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1.5s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "Your love story, beautifully told",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "From intimate garden ceremonies to grand",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "★★★★★  “They made our day absolutely per",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "7 NIGHTS · ALL-INCLUSIVE · FROM $1,890",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Overwater villas, coral-reef snorkelling",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Maldives · Bora Bora · Seychelles · Fiji",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "✈ DISCOVER THE MEDITERRANEAN",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sail hidden coves, swim in turquoise bay",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Santorini  ·  Amalfi Coast  ·  Dubrovnik",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "HELIX LABS · R&D",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We combine computational biology, machin",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Genomics · Protein Design · Lab Automati",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "FOUNDER PROGRAMME · COHORT 09",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "A 12-week programme that pairs first-tim",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Applications close March 31 · 92 compani",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "✨ New: Nexora Copilot 2.0 is now live →",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Nexora connects every data source you us",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "No credit card required · 14-day free tr",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-saas-mixkit-51214-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow-Orig",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-wedding-mixkit-40601-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow-O",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "editor": {
+    "blocks": 64,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "tplold2": {
+   "id": 770,
+   "early": {
+    "rows": [
+     {
+      "text": "VINOTECA ROSSO",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Over 300 wines from small family estates",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Open Tue – Sun from 5 pm · Private event",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "HANDMADE DAILY SINCE 1998",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Celebration cakes, French pastries and s",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Same-day pickup · Local delivery · Glute",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "EST. 2009 · MICHELIN-STARRED FRENCH CUIS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Seasonal tasting menus by Chef Laurent D",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Tuesday – Sunday · 6 pm – 11 pm  ·  42 R",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "LENS & LIGHT STUDIO",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Editorial, fashion and personal-brand ph",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Editorial · Fashion · Headshots · Brand ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "BLUE REEF FOUNDATION",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Coral reefs are disappearing twice as fa",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "12 restoration sites · 380,000 corals re",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "THE GREENWOOD TRUST",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.896502",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We have protected 48,000 hectares of anc",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0.5s",
+      "iter": "1",
+      "opacity": "0.122992",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "1 tree planted for every $1 donated",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "VINOTECA ROSSO",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Over 300 wines from small family estates",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Open Tue – Sun from 5 pm · Private event",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "HANDMADE DAILY SINCE 1998",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Celebration cakes, French pastries and s",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Same-day pickup · Local delivery · Glute",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "EST. 2009 · MICHELIN-STARRED FRENCH CUIS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Seasonal tasting menus by Chef Laurent D",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Tuesday – Sunday · 6 pm – 11 pm  ·  42 R",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "LENS & LIGHT STUDIO",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Editorial, fashion and personal-brand ph",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Editorial · Fashion · Headshots · Brand ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "BLUE REEF FOUNDATION",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Coral reefs are disappearing twice as fa",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "12 restoration sites · 380,000 corals re",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "THE GREENWOOD TRUST",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We have protected 48,000 hectares of anc",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "1 tree planted for every $1 donated",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-food-wine-mixkit-41257-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-nature-forest-mixkit-50847-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-A",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-food-wine-mixkit-41257-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "editor": {
+    "blocks": 61,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "tplold3": {
+   "id": 771,
+   "early": {
+    "rows": [
+     {
+      "text": "HOTEL ALBA · OLD TOWN",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Twenty-four light-filled suites, a rooft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Best rate guaranteed when you book direc",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "CLINICAL RESEARCH · DIAGNOSTICS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "GLP-certified laboratories, 40 clinical ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "ISO 15189 accredited · CAP certified · 2",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "BREATHE · MOVE · RESTORE",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Vinyasa, yin and guided meditation class",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "New student offer: 14 days unlimited for",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "LUMÉ SKINCARE",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Clinically proven serums made with 98% n",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Vegan · Cruelty-free · Dermatologist tes",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "AUTUMN / WINTER 2027 — PARIS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sculpted tailoring, soft wool and a pale",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Available online and in Paris · London ·",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "MAISON NOIR — NEW SEASON",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.91629",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sculpted tailoring, fluid silhouettes an",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0.6s",
+      "iter": "1",
+      "opacity": "0.0335577",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free worldwide shipping  ·  Complimentar",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1.3s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "HOTEL ALBA · OLD TOWN",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Twenty-four light-filled suites, a rooft",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Best rate guaranteed when you book direc",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "CLINICAL RESEARCH · DIAGNOSTICS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "GLP-certified laboratories, 40 clinical ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "ISO 15189 accredited · CAP certified · 2",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "BREATHE · MOVE · RESTORE",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Vinyasa, yin and guided meditation class",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "New student offer: 14 days unlimited for",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "LUMÉ SKINCARE",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Clinically proven serums made with 98% n",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Vegan · Cruelty-free · Dermatologist tes",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "AUTUMN / WINTER 2027 — PARIS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sculpted tailoring, soft wool and a pale",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Available online and in Paris · London ·",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "MAISON NOIR — NEW SEASON",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Sculpted tailoring, fluid silhouettes an",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free worldwide shipping  ·  Complimentar",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-fashion-mixkit-805-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Allow-Ori",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-hotel-boutique-mixkit-4046-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-A",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "editor": {
+    "blocks": 66,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "tplold4": {
+   "id": 772,
+   "early": {
+    "rows": [
+     {
+      "text": "JULY 18–20 · RIVERSIDE PARK",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "3 nights · 4 stages · 60+ artists. Headl",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Weekend passes from $149 · Camping avail",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "NORTHLIGHT PICTURES",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Feature films, documentaries and brand c",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Official selection · Sundance · Berlinal",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "THE ETERNA COLLECTION",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Ethically sourced diamonds, hand-set in ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Complimentary engraving · Lifetime warra",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "🔥 SPRING SALE · ENDS SUNDAY",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Fresh styles, home essentials and tech a",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free returns within 30 days · Secure che",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "MAYA ORTEGA · CONTEMPORARY PAINTER",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Large-scale oil paintings exploring coas",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Exhibitions · Commissions · Limited Prin",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "STUDIO NORTHFORM — INDEPENDENT DESIGN",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.90666",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We design identities, type systems and p",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "0.5s",
+      "iter": "1",
+      "opacity": "0.153285",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Identity · Typography · Packaging · Art ",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "JULY 18–20 · RIVERSIDE PARK",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "3 nights · 4 stages · 60+ artists. Headl",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Weekend passes from $149 · Camping avail",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "NORTHLIGHT PICTURES",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Feature films, documentaries and brand c",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Official selection · Sundance · Berlinal",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "THE ETERNA COLLECTION",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Ethically sourced diamonds, hand-set in ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Complimentary engraving · Lifetime warra",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "🔥 SPRING SALE · ENDS SUNDAY",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Fresh styles, home essentials and tech a",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free returns within 30 days · Secure che",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "MAYA ORTEGA · CONTEMPORARY PAINTER",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Large-scale oil paintings exploring coas",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Exhibitions · Commissions · Limited Prin",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "STUDIO NORTHFORM — INDEPENDENT DESIGN",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We design identities, type systems and p",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Identity · Typography · Packaging · Art ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-creative-studio-mixkit-50598-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-event-festival-mixkit-4185-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-A",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "editor": {
+    "blocks": 66,
+    "invalid": [],
+    "dirty": false
+   }
+  },
+  "tplold5": {
+   "id": 773,
+   "early": {
+    "rows": [
+     {
+      "text": "YOU’RE INVITED",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Join us on Friday, 12 December from 7 pm",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "22 Market Square · Free entry · All ages",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "OUR LEADERSHIP",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Our leadership team brings 120+ years of",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "“",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We measure success by the people we grow",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Elena Marquez — Chief Executive Officer",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "STERLING & HART CONSULTING",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "For more than two decades we have helped",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "IRON ROAD MOTORCYCLE CO.",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Custom builds, certified pre-owned bikes",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Custom Builds · Service & Parts · Guided",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "ALL-ELECTRIC · ZERO EMISSIONS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Up to 610 km of range, 10–80% charging i",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "0% APR financing · 8-year battery warran",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "PULSE 3 · SMART HEALTH TRACKER",
+      "anim": "vbbFadeInRight",
+      "dur": "1s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0.916241",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Heart-rate, sleep and recovery insights ",
+      "anim": "vbbFadeInRight",
+      "dur": "1s",
+      "delay": "0.5s",
+      "iter": "1",
+      "opacity": "0.186601",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free shipping · 60-day trial · Works wit",
+      "anim": "fadeIn",
+      "dur": "1s",
+      "delay": "1s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "late": {
+    "rows": [
+     {
+      "text": "YOU’RE INVITED",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Join us on Friday, 12 December from 7 pm",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "22 Market Square · Free entry · All ages",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "OUR LEADERSHIP",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Our leadership team brings 120+ years of",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "“",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "We measure success by the people we grow",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Elena Marquez — Chief Executive Officer",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "STERLING & HART CONSULTING",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "For more than two decades we have helped",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "IRON ROAD MOTORCYCLE CO.",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Custom builds, certified pre-owned bikes",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Custom Builds · Service & Parts · Guided",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "ALL-ELECTRIC · ZERO EMISSIONS",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Up to 610 km of range, 10–80% charging i",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "0% APR financing · 8-year battery warran",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "0",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "PULSE 3 · SMART HEALTH TRACKER",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Heart-rate, sleep and recovery insights ",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     },
+     {
+      "text": "Free shipping · 60-day trial · Works wit",
+      "anim": "none",
+      "dur": "0s",
+      "delay": "0s",
+      "iter": "1",
+      "opacity": "1",
+      "visibility": "visible",
+      "kfOk": true,
+      "words": 0
+     }
+    ],
+    "overlayAnims": []
+   },
+   "errors": [
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-app-wearable-mixkit-39779-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-Al",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to image at 'https://bblockswp.com/wp-content/uploads/2026/11/vbb-soon-opening-mixkit-4064-poster.jpg' from origin 'http://plugins.local' has been blocked by CORS policy: No 'Access-Control-All",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "editor": {
+    "blocks": 75,
+    "invalid": [],
+    "dirty": false
+   }
+  }
+ }
+}
