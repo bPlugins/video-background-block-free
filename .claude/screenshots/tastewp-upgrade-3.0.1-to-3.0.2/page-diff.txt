@@ -1,0 +1,696 @@
+before: {"label":"before","when":"2026-12-17T04:15:35.040Z","base":"https://frightenedpicture.s6-tastewp.com","pluginCommit":"","pluginDirty":0,"bplToolsCommit":""}
+after:  {"label":"after","when":"2026-12-17T04:35:50.379Z","base":"https://frightenedpicture.s6-tastewp.com","pluginCommit":"","pluginDirty":0,"bplToolsCommit":""}
+
+## legacy1x / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## legacyString / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## freeUi / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## proSelfFull / desktop
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / tablet
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / mobile
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.vbbOverlayNoise.alignfull>div.vbbVideoOverlay: before repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0 → repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 25
+## proSelfFull / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## overlayVariants / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## proYoutube / tablet
+ - logs ["warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"] → ["warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## proYoutube / mobile
+ - logs ["warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"] → ["warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## proYoutube / editor Mobile
+ - [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=aqz-KE-bpKQ"}]
+   ⇢ [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=ScMzIvxBSi4"}]
+## proYoutube / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## ytTablet / mobile
+ - HTML differs: …ass="vbbVideoEmbed" frameborder="0" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&amp;mute=1&amp;loop=1&amp;controls=0&amp;playsinline=1&amp;modestbranding=1&amp;rel=0&amp;playlis…
+   ⇢ …ass="vbbVideoEmbed" frameborder="0" src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&amp;mute=1&amp;loop=1&amp;controls=0&amp;playsinline=1&amp;modestbranding=1&amp;rel=0&amp;playlis…
+ - iframes ["https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=aqz-KE-bpKQ"] → ["https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=ScMzIvxBSi4"]
+## ytTablet / editor Tablet
+ - [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=aqz-KE-bpKQ"}]
+   ⇢ [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=ScMzIvxBSi4"}]
+## ytTablet / editor Mobile
+ - [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=aqz-KE-bpKQ"}]
+   ⇢ [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=ScMzIvxBSi4"}]
+## ytTablet / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## proVimeo / desktop
+ - logs ["warning: Allow attribute will take precedence over 'allowfullscreen'.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."] → ["warning: Allow attribute will take precedence over 'allowfullscreen'.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."]
+## proVimeo / mobile
+ - HTML differs: …en="" class="vbbVideoEmbed" frameborder="0" src="https://player.vimeo.com/video/76979871?autoplay=1&amp;muted=1&amp;loop=1&amp;background=1&amp;dnt=1" title="Vimeo background video"></iframe>
+			
+	<di…
+   ⇢ …en="" class="vbbVideoEmbed" frameborder="0" src="https://player.vimeo.com/video/22439234?autoplay=1&amp;muted=1&amp;loop=1&amp;background=1&amp;dnt=1" title="Vimeo background video"></iframe>
+			
+	<di…
+ - iframes ["https://player.vimeo.com/video/76979871?autoplay=1&muted=1&loop=1&background=1&dnt=1"] → ["https://player.vimeo.com/video/22439234?autoplay=1&muted=1&loop=1&background=1&dnt=1"]
+ - logs ["warning: Allow attribute will take precedence over 'allowfullscreen'.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."] → ["warning: Allow attribute will take precedence over 'allowfullscreen'.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."]
+## proVimeo / editor Tablet
+ - [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://player.vimeo.com/video/76979871?autoplay=1&muted=1&loop=1&background=1&dnt=1"}]
+   ⇢ [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://player.vimeo.com/video/22439234?autoplay=1&muted=1&loop=1&background=1&dnt=1"}]
+## proVimeo / editor Mobile
+ - [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://player.vimeo.com/video/76979871?autoplay=1&muted=1&loop=1&background=1&dnt=1"}]
+   ⇢ [{"minH":"700px","h":700,"pad":"20px 30px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":null,"iframe":"https://player.vimeo.com/video/22439234?autoplay=1&muted=1&loop=1&background=1&dnt=1"}]
+## proVimeo / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","error: Permissions policy violation: encrypted-media is not allowed in this document.","warning: Encrypted Media access has been blocked because of a Feature Policy applied to the current document. See https://crbug.com/414348233 for more details."]
+## badEmbeds / desktop
+ - HTML differs: …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="not a url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-po…
+   ⇢ …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="http://not%20a%20url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" styl…
+## badEmbeds / tablet
+ - HTML differs: …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="not a url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-po…
+   ⇢ …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="http://not%20a%20url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" styl…
+## badEmbeds / mobile
+ - HTML differs: …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="not a url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-po…
+   ⇢ …rl-mobile="" data-vimeo-url-tablet="" data-volume="1" data-youtube-url-desktop="http://not%20a%20url" data-youtube-url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" styl…
+## badEmbeds / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: Allow attribute will take precedence over 'allowfullscreen'.","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## tabletOnly / desktop
+ - HTML differs: …oster-green.jpg);
+	}
+}
+@media (max-width: 767px){
+	#vbbVideoBG-2{
+		min-height: 500px;
+	}
+	#vbbVideoBG-2 .vbbVideoContent{
+		min-height: 500px;
+		padding: 40px 40px;
+	}
+	#vbbVideoBG-2 .vbbPosterLayer{…
+   ⇢ …oster-green.jpg);
+	}
+}
+@media (max-width: 767px){
+	#vbbVideoBG-2{
+		min-height: 400px;
+	}
+	#vbbVideoBG-2 .vbbVideoContent{
+		min-height: 400px;
+		padding: 20px 20px;
+	}
+	#vbbVideoBG-2 .vbbPosterLayer{…
+## tabletOnly / tablet
+ - HTML differs: …oster-green.jpg);
+	}
+}
+@media (max-width: 767px){
+	#vbbVideoBG-2{
+		min-height: 500px;
+	}
+	#vbbVideoBG-2 .vbbVideoContent{
+		min-height: 500px;
+		padding: 40px 40px;
+	}
+	#vbbVideoBG-2 .vbbPosterLayer{…
+   ⇢ …oster-green.jpg);
+	}
+}
+@media (max-width: 767px){
+	#vbbVideoBG-2{
+		min-height: 400px;
+	}
+	#vbbVideoBG-2 .vbbVideoContent{
+		min-height: 400px;
+		padding: 20px 20px;
+	}
+	#vbbVideoBG-2 .vbbPosterLayer{…
+## tabletOnly / mobile
+ - HTML differs: …ablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: rgb(254, 0, 0);">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 500px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-o…
+   ⇢ …ablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: rgb(0, 129, 0);">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 500px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-o…
+ - css 0:: height 693.297px → 593.297px; box 390x693 → 390x593
+ - css 3:div.entry-content.wp-block-post-content: height 500px → 400px; box 390x500 → 390x400
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg: minHeight 500px → 400px; height 500px → 400px; box 390x500 → 390x400
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 500px → 400px; backgroundColor rgb(254, 0, 0) → rgb(0, 129, 0); backgroundImage url("https://frightenedpicture.s6-tastewp.com/wp-content/uploads/2026/12/vbbtest-poster-red.jpg") → url("https://frightenedpicture.s6-tastewp.com/wp-content/uploads/2026/12/vbbtest-poster-green.jpg"); box 410x525 → 410x420
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 500px → 400px; box 390x500 → 390x400
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 500px → 400px; box 390x500 → 390x400
+ - css 0:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: minHeight 500px → 400px; height 500px → 400px; paddingTop 40px → 20px; paddingRight 40px → 20px; paddingBottom 40px → 20px; paddingLeft 40px → 20px; box 390x500 → 390x400
+ - css p-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.wp-block-paragraph: width 310px → 350px; box 310x26 → 350x26
+ - videos [{"src":"vbbtest-red.mp4","muted":true,"rate":1,"vol":1}] → [{"src":"vbbtest-green.mp4","muted":true,"rate":1,"vol":1}]
+## tabletOnly / editor Mobile
+ - [{"minH":"500px","h":500,"pad":"40px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"vbbtest-poster-red.jpg\")","video":"vbbtest-red.mp4","iframe":null}]
+   ⇢ [{"minH":"400px","h":400,"pad":"20px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"vbbtest-poster-red.jpg\")","video":"vbbtest-red.mp4","iframe":null}]
+## tabletOnly / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## multiNested / desktop
+ - HTML differs: … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	
+
+	<div class="vbbPosterLayer"></div>
+
+			<video autoplay="" class="vbbVideoPlayer" data-audio-on-click="0" data-vbb-dev…
+   ⇢ … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 200px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend: n…
+ - css 0:: height 1069.89px → 969.891px; box 1440x1070 → 1440x970
+ - css 3:div.entry-content.wp-block-post-content: height 762.703px → 662.703px; box 1440x763 → 1440x663
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 488.703px → 388.703px; box 1440x489 → 1440x389
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 488.703px → 388.703px; box 1512x513 → 1512x408
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 488.703px → 388.703px; box 1440x489 → 1440x389
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 488.703px → 388.703px; box 1440x489 → 1440x389
+ - css 0:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 488.703px → 388.703px; box 1440x489 → 1440x389
+ - css VideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div#vbbVideoBG-2.alignwide.wp-block-vbb-video-bg: minHeight auto → 200px; height 300px → 200px; box 1380x300 → 1380x200
+ - … 25 more element differences
+## multiNested / tablet
+ - HTML differs: … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	
+
+	<div class="vbbPosterLayer"></div>
+
+			<video autoplay="" class="vbbVideoPlayer" data-audio-on-click="0" data-vbb-dev…
+   ⇢ … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 200px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend: n…
+ - css 0:: height 943.656px → 843.656px; box 900x944 → 900x844
+ - css 3:div.entry-content.wp-block-post-content: height 762.703px → 662.703px; box 900x763 → 900x663
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 488.703px → 388.703px; box 900x489 → 900x389
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 488.703px → 388.703px; box 945x513 → 945x408
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 488.703px → 388.703px; box 900x489 → 900x389
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 488.703px → 388.703px; box 900x489 → 900x389
+ - css 0:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 488.703px → 388.703px; box 900x489 → 900x389
+ - css VideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div#vbbVideoBG-2.alignwide.wp-block-vbb-video-bg: minHeight auto → 200px; height 300px → 200px; box 840x300 → 840x200
+ - … 25 more element differences
+## multiNested / mobile
+ - HTML differs: … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	
+
+	<div class="vbbPosterLayer"></div>
+
+			<video autoplay="" class="vbbVideoPlayer" data-audio-on-click="0" data-vbb-dev…
+   ⇢ … data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 200px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend: n…
+ - css 0:: height 927.406px → 827.406px; box 390x927 → 390x827
+ - css 3:div.entry-content.wp-block-post-content: height 734.109px → 634.109px; box 390x734 → 390x634
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 460.109px → 360.109px; box 390x460 → 390x360
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 460.109px → 360.109px; box 410x483 → 410x378
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 460.109px → 360.109px; box 390x460 → 390x360
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 460.109px → 360.109px; box 390x460 → 390x360
+ - css 0:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 460.109px → 360.109px; box 390x460 → 390x360
+ - css VideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>div#vbbVideoBG-2.alignwide.wp-block-vbb-video-bg: minHeight auto → 200px; height 300px → 200px; box 330x300 → 330x200
+ - … 25 more element differences
+## multiNested / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","error: Failed to load resource: net::ERR_CONNECTION_CLOSED","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## kses / desktop
+ - HTML differs: …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+
+</div></figure>
+
+<label class="wp-block-search__label" for="wp-block-search__input-2">Search</label><div class="wp-bloc…
+   ⇢ …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allo…
+ - css 0:: height 537.594px → 763.578px; box 1440x538 → 1440x764
+ - css 3:div.entry-content.wp-block-post-content: height 300px → 525.984px; box 1440x300 → 1440x526
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 300px → 525.984px; box 1440x300 → 1440x526
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 300px → 525.984px; box 1512x315 → 1512x552
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 300px → 525.984px; box 1440x300 → 1440x526
+ - css 8:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 300px → 525.984px; box 1440x300 → 1440x526
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 300px → 525.984px; box 1440x300 → 1440x526
+ - css ntent>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video: height 0px → 288.797px; box 1380x0 → 1380x289
+ - css full.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video>div.wp-block-embed__wrapper: height 0px → 288.797px; box 1380x0 → 1380x289
+ - … 12 more element differences
+ - iframes [] → ["https://www.youtube.com/embed/aqz-KE-bpKQ?feature=oembed"]
+ - logs [] → ["warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## kses / tablet
+ - HTML differs: …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+
+</div></figure>
+
+<label class="wp-block-search__label" for="wp-block-search__input-2">Search</label><div class="wp-bloc…
+   ⇢ …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allo…
+ - css 0:: height 480.953px → 698.422px; box 900x481 → 900x698
+ - css 3:div.entry-content.wp-block-post-content: height 300px → 517.469px; box 900x300 → 900x517
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 300px → 517.469px; box 900x300 → 900x517
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 300px → 517.469px; box 945x315 → 945x543
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 300px → 517.469px; box 900x300 → 900x517
+ - css 8:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 300px → 517.469px; box 900x300 → 900x517
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 300px → 517.469px; box 900x300 → 900x517
+ - css ntent>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video: height 0px → 287.688px; box 840x0 → 840x288
+ - css full.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video>div.wp-block-embed__wrapper: height 0px → 287.688px; box 840x0 → 840x288
+ - … 12 more element differences
+ - iframes [] → ["https://www.youtube.com/embed/aqz-KE-bpKQ?feature=oembed"]
+ - logs [] → ["warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## kses / mobile
+ - HTML differs: …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+
+</div></figure>
+
+<label class="wp-block-search__label" for="wp-block-search__input-2">Search</label><div class="wp-bloc…
+   ⇢ …-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allo…
+ - css 0:: height 451.844px → 657.062px; box 390x452 → 390x657
+ - css 3:div.entry-content.wp-block-post-content: height 300px → 505.219px; box 390x300 → 390x505
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg: height 300px → 505.219px; box 390x300 → 390x505
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 300px → 505.219px; box 410x315 → 410x530
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 300px → 505.219px; box 390x300 → 390x505
+ - css 8:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 300px → 505.219px; box 390x300 → 390x505
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: height 300px → 505.219px; box 390x300 → 390x505
+ - css ntent>div#vbbVideoBG-3.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video: height 0px → 287.844px; box 330x0 → 330x288
+ - css full.wp-block-vbb-video-bg>div.vbbVideoContent>figure.wp-block-embed.is-type-video>div.wp-block-embed__wrapper: height 0px → 287.844px; box 330x0 → 330x288
+ - … 12 more element differences
+ - iframes [] → ["https://www.youtube.com/embed/aqz-KE-bpKQ?feature=oembed"]
+ - logs [] → ["warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## kses / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"]
+## hostile / desktop
+ - HTML differs: …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg) no-repeat;}" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-desk…
+   ⇢ …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg)%20no-repeat;" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-des…
+ - logs ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"] → ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"]
+## hostile / tablet
+ - HTML differs: …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg) no-repeat;}" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-desk…
+   ⇢ …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg)%20no-repeat;" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-des…
+ - logs ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"] → ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"]
+## hostile / mobile
+ - HTML differs: …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg) no-repeat;}" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-desk…
+   ⇢ …r-auto="0" data-poster-color="#000000" data-poster-desktop="http://x.test/a.jpg)%20no-repeat;" data-poster-mobile="" data-poster-tablet="" data-start-time="0" data-video-fit="cover" data-vimeo-url-des…
+ - css 0:: height 851.844px → 985.844px; box 390x852 → 390x986
+ - css 3:div.entry-content.wp-block-post-content: height 700px → 834px; box 390x700 → 390x834
+ - css 4:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg: minHeight 700px → 834px; height 700px → 834px; box 390x700 → 390x834
+ - css 6:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbPosterLayer: height 700px → 834px; box 410x735 → 410x876
+ - css :div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>video.vbbVideoPlayer: height 700px → 834px; box 390x700 → 390x834
+ - css 8:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoOverlay: height 700px → 834px; box 390x700 → 390x834
+ - css 9:div.entry-content.wp-block-post-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent: minHeight 700px → 834px; height 700px → 834px; box 390x700 → 390x834
+ - logs ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;%7D'. This req","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"] → ["warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED","warning: Mixed Content: The page at 'https://frightenedpicture.s6-tastewp.com/?page_id=26&preview=true' was loaded over HTTPS, but requested an insecure element 'http://x.test/a.jpg)%20no-repeat;'. This reques","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"]
+## hostile / editor Desktop
+ - [{"minH":"700px","h":700,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+   ⇢ [{"minH":"700px","h":700,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+## hostile / editor Tablet
+ - [{"minH":"719px","h":719,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+   ⇢ [{"minH":"719px","h":719,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+## hostile / editor Mobile
+ - [{"minH":"700px","h":700,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+   ⇢ [{"minH":"627px","h":627,"pad":"0px 2px","jc":"center","ta":"center","overlay":"rgba(0, 0, 0, 0.7) none","op":"1","poster":"url(\"\")","video":"","iframe":null}]
+## hostile / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: Mixed Content: The page at 'blob:https://frightenedpicture.s6-tastewp.com/380c6596-d906-4665-8001-7f70497ba30a' was loaded over HTTPS, but requested an insecure","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead.","warning: Mixed Content: The page at 'blob:https://frightenedpicture.s6-tastewp.com/df473a8a-fb93-4bdb-8239-2041ca163f5f' was loaded over HTTPS, but requested an insecure","error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"]
+## emptyBlock / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## legacyRgbaLayer / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## layersPro / desktop
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersPro / tablet
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersPro / mobile
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+## layersPro / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## layersFree / desktop
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+## layersFree / tablet
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.vbb-still-desktop: animationName zoomIn → vbb-zoomIn
+## layersFree / mobile
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.vbb-still-desktop: animationName zoomIn → vbb-zoomIn
+## layersFree / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## defaultInserted / desktop
+ - HTML differs: …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px)">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(14…
+   ⇢ …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px);">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(1…
+## defaultInserted / tablet
+ - HTML differs: …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px)">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(14…
+   ⇢ …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px);">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(1…
+## defaultInserted / mobile
+ - HTML differs: …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px)">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(14…
+   ⇢ …="color:#fff;font-size:clamp(24.034px, 1.502rem + ((1vw - 3.2px) * 1.814), 40px);">Video Background by bPlugins</h2>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#fff;font-size:clamp(1…
+## defaultInserted / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## shortcode / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J"]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J"]
+## site-46 / desktop
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName bounce → vbb-bounce
+## site-46 / tablet
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName bounce → vbb-bounce
+## site-46 / mobile
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-2" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-2{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName bounce → vbb-bounce
+## site-46 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-45 / desktop
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+## site-45 / tablet
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+## site-45 / mobile
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+ - css -global-padding>div.wp-block-group.is-layout-flow>div.wp-block-buttons.vbb-layer>div.wp-block-button.vbb-layer: animationName pulse → vbb-pulse
+## site-45 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-44 / desktop
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-44 / tablet
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-44 / mobile
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-44 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-43 / desktop
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-43 / tablet
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-43 / mobile
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 760px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-43 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-42 / desktop
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-42 / tablet
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-42 / mobile
+ - HTML differs: …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-overlay-opacity: 1;
+	--vbb-overlay-blend…
+   ⇢ …url-mobile="" data-youtube-url-tablet="" data-yt-no-cookie="1" id="vbbVideoBG-3" style="--vbb-poster-color: #000000;">
+	<style>
+		#vbbVideoBG-3{
+	min-height: 800px;
+	--vbb-video-fit: cover;
+	--vbb-ove…
+## site-42 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-39 / desktop
+ - css 4:div.entry-content.wp-block-post-content>p.animate__animated.animate__bounce: animationName bounce → none; transform matrix(1, 0, 0, 1, 0, 0) → none
+ - css 5:div.entry-content.wp-block-post-content>p.animate__animated.animate__fadeIn: opacity 0 → 1; animationName fadeIn → none
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ntent>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.animate__animated.animate__bounce: animationName bounce → vbb-bounce
+## site-39 / tablet
+ - css 4:div.entry-content.wp-block-post-content>p.animate__animated.animate__bounce: animationName bounce → none; transform matrix(1, 0, 0, 1, 0, 0) → none
+ - css 5:div.entry-content.wp-block-post-content>p.animate__animated.animate__fadeIn: opacity 0 → 1; animationName fadeIn → none
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ntent>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.animate__animated.animate__bounce: animationName bounce → vbb-bounce
+## site-39 / mobile
+ - css 4:div.entry-content.wp-block-post-content>p.animate__animated.animate__bounce: animationName bounce → none; transform matrix(1, 0, 0, 1, 0, 0) → none
+ - css 5:div.entry-content.wp-block-post-content>p.animate__animated.animate__fadeIn: opacity 0 → 1; animationName fadeIn → none
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ntent>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.animate__animated.animate__bounce: animationName bounce → vbb-bounce
+## site-39 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-38 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-37 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-36 / desktop
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName flash → vbb-flash
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName headShake → vbb-headShake
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName swing → vbb-swing
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName fadeIn → vbb-fadeIn
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName zoomIn → vbb-zoomIn
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName bounce → vbb-bounce
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName flash → vbb-flash
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName headShake → vbb-headShake
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName pulse → vbb-pulse
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName swing → vbb-swing
+ - … 2 more element differences
+## site-36 / tablet
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName flash → vbb-flash
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName headShake → vbb-headShake
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName swing → vbb-swing
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName fadeIn → vbb-fadeIn
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName zoomIn → vbb-zoomIn
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName bounce → vbb-bounce
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName flash → vbb-flash
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName headShake → vbb-headShake
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName pulse → vbb-pulse
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName swing → vbb-swing
+ - … 2 more element differences
+## site-36 / mobile
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName bounce → vbb-bounce
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName flash → vbb-flash
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName headShake → vbb-headShake
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName pulse → vbb-pulse
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName swing → vbb-swing
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName fadeIn → vbb-fadeIn
+ - css ost-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.animate__animated: animationName zoomIn → vbb-zoomIn
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName bounce → vbb-bounce
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName flash → vbb-flash
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName headShake → vbb-headShake
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName pulse → vbb-pulse
+ - css st-content>div#vbbVideoBG-2.alignfull.wp-block-vbb-video-bg>div.vbbVideoContent>p.vbb-layer.wp-block-paragraph: animationName swing → vbb-swing
+ - … 2 more element differences
+## site-36 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+## site-35 / editor logs
+ - ["warning: Block with API version 2 or lower is deprecated since version 6.9. See: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versio","warning: Using custom components as toolbar controls is deprecated since version 5.6. Please use ToolbarItem, ToolbarButton or ToolbarDropdownMenu components instead. Se","warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]
+   ⇢ ["warning: global-styles-css-custom-properties-inline-css was added to the iframe incorrectly. Please use block.json or enqueue_block_assets to add styles to the iframe. J","warning: The template prop of InnerBlocks and useInnerBlocksProps is deprecated since version 7.2. Please use a `template` declared in the block type settings instead."]

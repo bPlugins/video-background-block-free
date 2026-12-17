@@ -1,0 +1,66 @@
+## entry (3.0.1) vs entry (3.0.2): 1 differences
+   /errors | len 0 -> 1
+## loop (3.0.1) vs loop (3.0.2): 12 differences
+   /early/rows[1]/opacity | '0.728141' -> '0.728576'
+   /early/rows[6]/opacity | '0.618935' -> '0.619076'
+   /early/rows[7]/opacity | '0.947994' -> '0.948064'
+   /early/rows[9]/opacity | '0.139206' -> '0.139093'
+   /early/rows[14]/opacity | '0.590934' -> '0.590988'
+   /early/rows[15]/opacity | '0.479391' -> '0.479542'
+   /late/rows[1]/opacity | '0.780318' -> '0.742312'
+   /late/rows[6]/opacity | '0.636951' -> '0.623612'
+   /late/rows[7]/opacity | '0.956653' -> '0.950302'
+   /late/rows[9]/opacity | '0.107457' -> '0.130686'
+   /late/rows[14]/opacity | '0.609968' -> '0.59578'
+   /late/rows[15]/opacity | '0.524081' -> '0.490887'
+## modes (3.0.1) vs modes (3.0.2): 1 differences
+   /early/rows[2]/opacity | '0.983413' -> '0.99699'
+## overlay (3.0.1) vs overlay (3.0.2): 0 differences
+## custom (3.0.1) vs custom (3.0.2): 13 differences
+   /early/rows[0]/anim | 'bounce' -> 'none'
+   /early/rows[0]/dur | '1s' -> '0s'
+   /early/rows[1]/anim | 'fadeIn' -> 'none'
+   /early/rows[1]/dur | '1s' -> '0s'
+   /early/rows[1]/iter | 'infinite' -> '1'
+   /early/rows[1]/opacity | '0.940934' -> '1'
+   /early/rows[3]/opacity | '0.925151' -> '0.925357'
+   /late/rows[0]/anim | 'bounce' -> 'none'
+   /late/rows[0]/dur | '1s' -> '0s'
+   /late/rows[1]/anim | 'fadeIn' -> 'none'
+   /late/rows[1]/dur | '1s' -> '0s'
+   /late/rows[1]/iter | 'infinite' -> '1'
+   /late/rows[1]/opacity | '0.943327' -> '1'
+## tplold1 (3.0.1) vs tplold1 (3.0.2): 1 differences
+   /early/rows[15]/opacity | '0.906745' -> '0.896512'
+## tplold2 (3.0.1) vs tplold2 (3.0.2): 2 differences
+   /early/rows[15]/opacity | '0.906643' -> '0.896541'
+   /early/rows[16]/opacity | '0.153232' -> '0.123098'
+## tplold3 (3.0.1) vs tplold3 (3.0.2): 2 differences
+   /early/rows[15]/opacity | '0.916404' -> '0.906602'
+   /early/rows[16]/opacity | '0.0337542' -> '0.0192176'
+## tplold4 (3.0.1) vs tplold4 (3.0.2): 2 differences
+   /early/rows[15]/opacity | '0.916248' -> '0.90666'
+   /early/rows[16]/opacity | '0.186626' -> '0.153285'
+## tplold5 (3.0.1) vs tplold5 (3.0.2): 2 differences
+   /early/rows[16]/opacity | '0.896448' -> '0.906715'
+   /early/rows[17]/opacity | '0.122842' -> '0.153463'
+## tplold1 (3.0.1) vs tplnew1 (3.0.2): 2 differences
+   /early/rows[15]/opacity | '0.906745' -> '0.873886'
+   /errors | len 4 -> 0
+## tplold2 (3.0.1) vs tplnew2 (3.0.2): 3 differences
+   /early/rows[15]/opacity | '0.906643' -> '0.885521'
+   /early/rows[16]/opacity | '0.153232' -> '0.095461'
+   /errors | len 6 -> 0
+## tplold3 (3.0.1) vs tplnew3 (3.0.2): 3 differences
+   /early/rows[15]/opacity | '0.916404' -> '0.896514'
+   /early/rows[16]/opacity | '0.0337542' -> '0.00834602'
+   /errors | len 6 -> 0
+## tplold4 (3.0.1) vs tplnew4 (3.0.2): 3 differences
+   /early/rows[15]/opacity | '0.916248' -> '0.885563'
+   /early/rows[16]/opacity | '0.186626' -> '0.0955568'
+   /errors | len 4 -> 0
+## tplold5 (3.0.1) vs tplnew5 (3.0.2): 3 differences
+   /early/rows[16]/opacity | '0.896448' -> '0.8965'
+   /early/rows[17]/opacity | '0.122842' -> '0.122986'
+   /errors | len 4 -> 0
+TOTAL 50

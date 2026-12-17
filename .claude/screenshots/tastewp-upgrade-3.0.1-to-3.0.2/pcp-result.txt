@@ -1,0 +1,10 @@
+Checks complete. 1 warning found.
+
+FILE: readme.txt
+Line	Column	Type	Code	Message	Edit Link
+0	0	WARNING	mismatched_plugin_name	Plugin name "Video Background Block – Add Stunning Video Backgrounds to Any Section" is different from the name declared in plugin header "Video Background Block".
+Learn more 
+(opens in a new tab)
+	View in code editor 
+(opens in a new tab)
+
